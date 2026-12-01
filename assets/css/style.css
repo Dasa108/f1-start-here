@@ -559,7 +559,7 @@ html { scroll-behavior: smooth; }
 @keyframes drift3 { 50% { transform: translate(-20vw, -20vh) scale(1.1); } 100% { transform: translate(25vw, -8vh) scale(.9); } }
 
 /* keep normal page content above the background layer */
-#home, .game-wrap, .site-foot { position: relative; z-index: 1; }
+#home, #hub, .game-wrap, .site-foot { position: relative; z-index: 1; }
 .gate { background: radial-gradient(ellipse at 50% 120%, #2a0a1299 0%, transparent 60%); }
 
 /* each part of the guide gets its own highlight colour (buttons stay F1 red) */
@@ -604,6 +604,56 @@ body.chapter .nav { background: linear-gradient(transparent, rgba(6, 6, 10, .9) 
 .slide.active .aqua circle:first-of-type { animation: float 1.4s ease-in-out infinite alternate; }
 @keyframes float { to { transform: translateY(-4px); } }
 
+/* ---------- race strategy ---------- */
+.strat { max-width: 860px; padding: 16px; border-radius: 18px; background: rgba(18, 18, 26, .9); border: 1px solid var(--line); }
+.strat-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px 22px; margin-bottom: 10px; }
+.strat-row { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.strat-row .lbl { flex: none; width: 96px; color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+.strat-row .lbl b { color: var(--fg); font-family: var(--display); font-size: 1.05rem; }
+.strat-row input[type=range] { flex: 1; accent-color: var(--accent, var(--red)); }
+.strat .s2 { display: none; }
+.strat.two .s2 { display: flex; }
+.seg { display: flex; gap: 6px; }
+.seg button { padding: .35em .8em; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-weight: 600; font-size: .9rem; }
+.seg button.on { border-color: var(--accent, var(--red)); color: var(--fg); background: #ffffff0d; }
+.seg.tyres button { padding: 3px; border-radius: 50%; }
+.seg.tyres button .tyre-i { width: 30px; height: 30px; font-size: .8rem; }
+.seg.tyres button:not(.on) { opacity: .45; }
+.seg.tyres button.on { box-shadow: 0 0 0 2px var(--accent, var(--red)); }
+#s-chart { display: block; width: 100%; height: auto; max-height: 30vh; margin: 4px 0 6px; }
+body.chapter .strat .small { font-size: .85rem; margin: 0; }
+body.chapter .strat .explain-small { font-size: .95rem !important; margin: .4rem 0 .3rem !important; min-height: 0; }
+.strat-out { display: flex; gap: 28px; flex-wrap: wrap; }
+.strat-out span { display: block; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; }
+.strat-out b { font-family: var(--display); font-weight: 800; font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+.strat-out b.good { color: #3ddc84; } .strat-out b.bad { color: var(--red-2); }
+.uc { display: grid; gap: 6px; max-width: 760px; }
+.uc-row { display: grid; grid-template-columns: 48px 1fr 1fr 130px; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 12px; background: rgba(18, 18, 26, .82); border: 1px solid var(--line); font-size: .95rem; }
+.uc-row.head { background: none; border: 0; padding: 0 14px; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
+.uc-row span:first-child { font-family: var(--display); font-weight: 800; }
+.uc-row .good { color: #3ddc84; font-weight: 600; } .uc-row .bad { color: var(--red-2); font-weight: 600; }
+@media (max-width: 560px) { .uc-row { grid-template-columns: 34px 1fr 1fr; } .uc-row span:last-child { grid-column: 2 / -1; } }
+
+/* ---------- deep dive hub + home invitation ---------- */
+#hub { min-height: 100vh; }
+body.hub-page .kicker { color: var(--accent, var(--red-2)); }
+.hub-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 56px 0 24px; }
+@media (max-width: 900px) { .hub-hero { grid-template-columns: 1fr; } }
+.hub-hero h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(3rem, 7vw, 5.6rem); line-height: .92; margin: .3em 0 .35em; }
+.hub-hero h1 span { color: var(--accent, #27c2f4); }
+.hub-hero .lead { color: #cfcfd6; }
+.hub-art { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+.hub-note { margin-top: 1.4rem; color: var(--muted); font-size: .95rem; }
+.hub-note a { color: var(--fg); }
+#hub .route-list::before { background: linear-gradient(var(--accent, #27c2f4), #ffffff1a); }
+#hub .stop .num { border-color: var(--accent, #27c2f4); }
+.deeper-card { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 28px 32px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(39, 194, 244, .08), rgba(18, 18, 26, .9) 55%); text-decoration: none; transition: border-color .2s, transform .2s; }
+.deeper-card:hover { border-color: #27c2f4; transform: translateY(-2px); }
+.deeper-card h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; margin: .25em 0 .35em; }
+.deeper-card h2 span { color: #27c2f4; }
+.deeper-card p:not(.kicker) { color: #b4b4c0; max-width: 560px; line-height: 1.55; }
+.deeper-card .kicker { color: #27c2f4; }
+
 /* ---------- readability over the living background ---------- */
 /* Chapters & games: dimmer clouds, and a dark backdrop behind the reading area so colour stays at the edges */
 body.chapter .ambient .blob, body.game .ambient .blob { opacity: .11; }
@@ -622,8 +672,8 @@ body.game .lead { color: #e4e4ea; }
 /* Home: same idea behind the text column and the sections */
 .ambient[data-theme="home"] .blob { opacity: .15; }
 .ambient[data-theme="home"] .b3 { opacity: .1; }
-#home .hero-text, #home .section-head { text-shadow: 0 1px 14px rgba(6, 6, 10, .9); }
-#home .stop p, .hero-facts li { color: #b4b4c0; }
+#home .hero-text, #home .section-head, #hub .hub-hero, #hub .deeper-card { text-shadow: 0 1px 14px rgba(6, 6, 10, .9); }
+#home .stop p, #hub .stop p, .hero-facts li { color: #b4b4c0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

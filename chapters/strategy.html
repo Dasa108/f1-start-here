@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Race Strategy | F1 Start Here</title>
+  <meta name="description" content="A deep dive into Formula 1 race strategy: one stop vs two, the undercut in numbers, safety-car calls, pit windows, with a strategy simulator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="chapter" data-id="strategy" data-root="../">
+  <div class="progress"></div>
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker pop" data-guide-kicker></p>
+      <h2 class="pop" style="--i:1">Race <em>strategy</em></h2>
+      <p class="pop" style="--i:2">How teams plan a race before it starts, and tear up the plan when it doesn't go their way. There's a simulator in this chapter, so you can be the strategist.</p>
+      <button class="btn btn-primary pop" style="--i:3" data-next>Let's go →</button>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">The basic equation</p>
+      <h2>Fresh tyres <em>vs. lost time</em></h2>
+      <p>A race is won by the lowest total time. Two things pull in opposite directions:</p>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="card pop" style="--i:0"><h3>⏱️ Pitting costs time</h3><p>Driving through the pit lane and stopping loses around <strong>18 to 25 seconds</strong>, depending on how long the pit lane is.</p></div>
+      <div class="card pop" style="--i:1"><h3>🛞 Fresh tyres are faster</h3><p>New tyres can be a second or more per lap quicker than worn ones, and the gap grows as the old tyres wear.</p></div>
+      </div>
+      <p>Strategy is finding the balance: stop only when the time you'll gain on fresh tyres is worth more than the time the stop costs.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Plan A</p>
+      <h2>One stop <em>or two?</em></h2>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="card pop" style="--i:0"><h3>One stop</h3><p>Fewer trips through the pit lane, but you have to look after your tyres and drive slower to make them last.</p></div>
+      <div class="card pop" style="--i:1"><h3>Two stops</h3><p>Lose an extra ~20 seconds in the pits, but push harder on fresher tyres. Worth it when tyres wear quickly.</p></div>
+      </div>
+      <p>Tracks that are hard on tyres, hot weather and softer compounds all push teams towards more stops. On smooth tracks where overtaking is hard, almost everyone tries to stop just once.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Try it</p>
+      <h2>Be the <em>strategist</em></h2>
+      <div class="visual strat" id="strat">
+        <div class="strat-controls">
+          <div class="strat-row"><span class="lbl">Stops</span><div class="seg" id="s-stops"><button data-v="1" class="on">1 stop</button><button data-v="2">2 stops</button></div></div>
+          <div class="strat-row"><span class="lbl">Start on</span><div class="seg tyres" data-stint="0"><button data-c="S" class="" aria-label="Soft"><span class="tyre-i" style="--t:#e10a2a">S</span></button><button data-c="M" class="on" aria-label="Medium"><span class="tyre-i" style="--t:#ffd21f">M</span></button><button data-c="H" class="" aria-label="Hard"><span class="tyre-i" style="--t:#f0f0f0">H</span></button></div></div>
+          <div class="strat-row"><span class="lbl">Pit on lap <b id="p1v">25</b></span><input type="range" id="p1" min="3" max="52" value="25" aria-label="First pit stop lap"></div>
+          <div class="strat-row"><span class="lbl">Then</span><div class="seg tyres" data-stint="1"><button data-c="S" class="" aria-label="Soft"><span class="tyre-i" style="--t:#e10a2a">S</span></button><button data-c="M" class="" aria-label="Medium"><span class="tyre-i" style="--t:#ffd21f">M</span></button><button data-c="H" class="on" aria-label="Hard"><span class="tyre-i" style="--t:#f0f0f0">H</span></button></div></div>
+          <div class="strat-row s2"><span class="lbl">Pit on lap <b id="p2v">40</b></span><input type="range" id="p2" min="6" max="52" value="40" aria-label="Second pit stop lap"></div>
+          <div class="strat-row s2"><span class="lbl">Then</span><div class="seg tyres" data-stint="2"><button data-c="S" class="" aria-label="Soft"><span class="tyre-i" style="--t:#e10a2a">S</span></button><button data-c="M" class="on" aria-label="Medium"><span class="tyre-i" style="--t:#ffd21f">M</span></button><button data-c="H" class="" aria-label="Hard"><span class="tyre-i" style="--t:#f0f0f0">H</span></button></div></div>
+        </div>
+        <svg id="s-chart" viewBox="0 0 600 190" role="img" aria-label="Lap time for every lap of your strategy compared with the best strategy"></svg>
+        <div class="strat-out">
+          <div><span>Your race time</span><b id="s-time">–</b></div>
+          <div><span>Vs. the best plan</span><b id="s-diff">–</b></div>
+        </div>
+        <p class="explain-small" id="s-msg"></p>
+        <p class="small" id="s-best"></p>
+      </div>
+      <p class="note">A simplified model of a 55-lap race. Real teams use the same idea with far more detail: traffic, weather, the safety-car chance and their rivals' plans.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">The undercut, in numbers</p>
+      <h2>Pit first, <em>come out ahead</em></h2>
+      <p>You're right behind a rival but can't pass on track. A made-up example:</p>
+      <div class="visual uc">
+        <div class="uc-row head"><span>Lap</span><span>You</span><span>Rival</span><span>Gap</span></div>
+        <div class="uc-row pop" style="--i:0"><span>20</span><span>Pit for new tyres</span><span>Stays out on old tyres</span><span class="bad">You drop back</span></div>
+        <div class="uc-row pop" style="--i:1"><span>21</span><span>Flying on fresh rubber</span><span>Pits now</span><span class="good">~1.5 s gained</span></div>
+        <div class="uc-row pop" style="--i:2"><span>22</span><span>Tyres in their prime</span><span>Out-lap on cold tyres</span><span class="good">~1 s gained</span></div>
+        <div class="uc-row pop" style="--i:3"><span>23</span><span>Up to speed</span><span>Rejoins from the pits</span><span class="good">…behind you</span></div>
+      </div>
+      <p>The undercut works when <strong>new tyres are much faster</strong> than old ones, and they warm up quickly. If you come out of the pits into traffic, the gain disappears.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">The opposite move</p>
+      <h2>The overcut <em>&amp; track position</em></h2>
+      <p>Sometimes staying out is better. If new tyres take a few laps to warm up (hard tyres on a cold day, say), the driver who stays out on warm, old tyres can be faster for those laps and stay ahead. That's the <strong>overcut</strong>.</p>
+      <p>At tracks like Monaco, where passing is nearly impossible, <strong>track position</strong> beats everything. Teams will happily give up some speed to keep a car in front.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Luck & timing</p>
+      <h2>The safety car <em>gamble</em></h2>
+      <p>Under a safety car, the whole field slows down, so a pit stop costs only about <strong>half</strong> its normal time. A driver who hasn't stopped yet can get a "cheap" stop, sometimes jumping several cars.</p>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card pop" style="--i:0"><h3>📻 "Box, box!"</h3><p>Strategists have seconds to decide before the car reaches the pit entry.</p></div>
+      <div class="card pop" style="--i:1"><h3>🎲 The gamble</h3><p>Stay out and you gain track position, but on older tyres than everyone behind you at the restart.</p></div>
+      <div class="card pop" style="--i:2"><h3>🟡 Virtual safety car</h3><p>A smaller saving, but still enough to swing a race.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Two cars, one crew</p>
+      <h2>Double <em>stacking</em></h2>
+      <p>Each team has one pit box and one crew for two cars. If both drivers need to stop on the same lap, the second car has to wait while the first is serviced: a <strong>double stack</strong>.</p>
+      <p>Done well, it saves both drivers a lap on worn tyres. Done badly, the second driver loses several seconds queuing behind their teammate.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Where you come out</p>
+      <h2>Pit windows <em>&amp; traffic</em></h2>
+      <p>Before pitting, strategists check where the car will <strong>rejoin</strong>. If there's a slow car a few seconds behind in the pit-lane exit zone, stopping now would drop the driver into traffic and waste their fresh tyres.</p>
+      <p>The range of laps where a stop makes sense is called the <strong>pit window</strong>. You'll hear commentators say "the window is open" when it arrives.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Different plans</p>
+      <h2>Starting tyres <em>&amp; alternative strategies</em></h2>
+      <p>Teams are free to choose which tyres to start the race on. Drivers starting near the front usually pick the fastest option for the start.</p>
+      <p>Drivers starting further back often do the <strong>opposite</strong>: start on hard tyres and run a very long first stint. If a safety car comes out at the right time, they get a cheap stop and can leap up the order.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-upnext></section>
+
+  <nav class="nav">
+    <button id="prev" class="btn btn-ghost">← Back</button>
+    <div class="dots"></div>
+    <button id="next" class="btn btn-primary" data-finish="">Next →</button>
+  </nav>
+
+  <script src="../assets/js/guide.js"></script>
+  <script src="../assets/js/ambient.js"></script>
+  <script src="../assets/js/slides.js"></script>
+  <script>
+  (() => {
+    const root = document.getElementById('strat'); if (!root) return;
+    // A simple made-up model: 55 laps, ~90 s laps, 21 s lost per pit stop.
+    const LAPS = 55, BASE = 90, PIT = 21, FUEL = 0.035, OUTLAP = 1.0;
+    const T = {
+      S: { off: -1.0, deg: 0.10, life: 18, col: '#e10a2a', name: 'Soft' },
+      M: { off: -0.4, deg: 0.055, life: 30, col: '#ffd21f', name: 'Medium' },
+      H: { off: 0, deg: 0.03, life: 42, col: '#f0f0f0', name: 'Hard' },
+    };
+    function lapTime(lap, c, age) {
+      const t = T[c];
+      let x = BASE + t.off + t.deg * age - FUEL * lap;   // tyres wear, fuel burns off
+      if (age === 0) x += OUTLAP;                         // first lap on cold new tyres
+      if (age > t.life) x += 0.6 * (age - t.life);        // past their life: the cliff
+      return x;
+    }
+    function simulate(stints, pits) {
+      const laps = []; let s = 0, age = 0, total = 0;
+      for (let lap = 1; lap <= LAPS; lap++) {
+        const c = stints[s], t = lapTime(lap, c, age);
+        laps.push({ t, c }); total += t; age++;
+        if (s < pits.length && lap === pits[s]) { total += PIT; s++; age = 0; }
+      }
+      return { laps, total, stints, pits, legal: new Set(stints).size > 1 };
+    }
+    // Find the best legal plan by trying every one- and two-stop combination.
+    const BEST = (() => {
+      const C = ['S', 'M', 'H']; let b = null;
+      for (const a of C) for (const c2 of C) {
+        if (a === c2) continue;
+        for (let p = 3; p <= 52; p++) { const r = simulate([a, c2], [p]); if (!b || r.total < b.total) b = r; }
+      }
+      for (const a of C) for (const c2 of C) for (const c3 of C) {
+        if (new Set([a, c2, c3]).size < 2) continue;
+        for (let p = 3; p <= 49; p++) for (let q = p + 3; q <= 52; q++) { const r = simulate([a, c2, c3], [p, q]); if (r.total < b.total) b = r; }
+      }
+      return b;
+    })();
+
+    const state = { stops: 1, tyres: ['M', 'H', 'M'], p1: 25, p2: 40 };
+    const $ = id => document.getElementById(id);
+    const fmt = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = (s % 60).toFixed(1); return `${h}:${String(m).padStart(2, '0')}:${r.padStart(4, '0')}`; };
+    const plan = r => r.stints.map(c => T[c].name).join(' → ') + `, pit on lap${r.pits.length > 1 ? 's' : ''} ${r.pits.join(' and ')}`;
+
+    function chart(user) {
+      const all = user.laps.concat(BEST.laps).map(l => l.t);
+      const lo = Math.min(...all) - 0.3, hi = Math.min(Math.max(...all), lo + 7) + 0.3;
+      const X = i => 36 + i * (552 / (LAPS - 1)), Y = t => 166 - (Math.min(t, hi) - lo) / (hi - lo) * 150;
+      let svg = `<line x1="36" y1="166" x2="590" y2="166" stroke="#2a2a35"/><line x1="36" y1="12" x2="36" y2="166" stroke="#2a2a35"/>
+        <text x="4" y="24" fill="#9b9ba8" font-size="10">slower</text><text x="4" y="164" fill="#9b9ba8" font-size="10">faster</text>
+        <text x="556" y="182" fill="#9b9ba8" font-size="10">lap ${LAPS}</text><text x="36" y="182" fill="#9b9ba8" font-size="10">lap 1</text>`;
+      svg += `<polyline points="${BEST.laps.map((l, i) => X(i) + ',' + Y(l.t)).join(' ')}" fill="none" stroke="#6a6a78" stroke-width="2" stroke-dasharray="4 4"/>`;
+      let i = 0;
+      while (i < LAPS) {
+        let j = i; const c = user.laps[i].c;
+        while (j + 1 < LAPS && user.laps[j + 1].c === c && !user.pits.includes(j + 1)) j++;
+        svg += `<polyline points="${user.laps.slice(i, j + 1).map((l, k) => X(i + k) + ',' + Y(l.t)).join(' ')}" fill="none" stroke="${T[c].col}" stroke-width="3"/>`;
+        i = j + 1;
+      }
+      user.pits.forEach(p => { svg += `<line x1="${X(p - 1) + 5}" y1="12" x2="${X(p - 1) + 5}" y2="166" stroke="#9b9ba8" stroke-dasharray="3 3"/><text x="${X(p - 1) + 8}" y="28" fill="#9b9ba8" font-size="10">pit</text>`; });
+      svg += `<text x="460" y="40" fill="#6a6a78" font-size="10">- - - best plan</text>`;
+      $('s-chart').innerHTML = svg;
+    }
+
+    function update() {
+      const stints = state.tyres.slice(0, state.stops + 1);
+      const pits = state.stops === 1 ? [state.p1] : [state.p1, state.p2];
+      const r = simulate(stints, pits);
+      chart(r);
+      $('s-time').textContent = fmt(r.total);
+      const d = r.total - BEST.total;
+      $('s-diff').textContent = !r.legal ? 'Disqualified' : d < 0.05 ? 'Best possible!' : `+${d.toFixed(1)} s`;
+      $('s-diff').className = !r.legal ? 'bad' : d < 0.05 ? 'good' : d < 5 ? '' : 'bad';
+      // stint lengths, for the cliff warning
+      const edges = [0, ...pits, LAPS];
+      const over = stints.map((c, k) => ({ c, len: edges[k + 1] - edges[k] })).filter(s => s.len > T[s.c].life);
+      $('s-msg').textContent = !r.legal
+        ? 'Not allowed: in a dry race every driver must use at least two different tyre types. A real team would be penalised.'
+        : over.length
+          ? `Your ${T[over[0].c].name.toLowerCase()} stint is ${over[0].len} laps, but those tyres only last about ${T[over[0].c].life}. See the spike? That's the cliff. Pit earlier.`
+          : d < 0.05 ? 'You found the fastest plan for this race. A strategist would be proud.'
+          : 'Every stop costs about 21 seconds, so fresh tyres have to win that back. Try moving the pit lap, or a different mix of tyres.';
+      $('s-best').textContent = `Best plan in this model: ${plan(BEST)} (${fmt(BEST.total)}).`;
+    }
+
+    root.querySelectorAll('#s-stops button').forEach(b => b.onclick = () => {
+      state.stops = +b.dataset.v;
+      root.querySelectorAll('#s-stops button').forEach(x => x.classList.toggle('on', x === b));
+      root.classList.toggle('two', state.stops === 2);
+      if (state.stops === 2 && state.p2 <= state.p1 + 2) { state.p2 = Math.min(52, state.p1 + 15); $('p2').value = state.p2; $('p2v').textContent = state.p2; }
+      update();
+    });
+    root.querySelectorAll('.seg.tyres').forEach(seg => seg.querySelectorAll('button').forEach(b => b.onclick = () => {
+      state.tyres[+seg.dataset.stint] = b.dataset.c;
+      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      update();
+    }));
+    $('p1').addEventListener('input', e => {
+      state.p1 = +e.target.value; $('p1v').textContent = state.p1;
+      if (state.p2 <= state.p1 + 2) { state.p2 = Math.min(52, state.p1 + 3); $('p2').value = state.p2; $('p2v').textContent = state.p2; }
+      update();
+    });
+    $('p2').addEventListener('input', e => {
+      state.p2 = Math.max(+e.target.value, state.p1 + 3); e.target.value = state.p2; $('p2v').textContent = state.p2;
+      update();
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>

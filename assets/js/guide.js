@@ -67,6 +67,8 @@ const GUIDE = [
     blurb: 'Graining, blistering, flat spots and the cliff: what they look like, why they happen, and where.' },
   { id: 'rain', part: 6, type: 'chapter', file: 'chapters/rain.html', title: 'Rain, spray & aquaplaning', art: 'night-race.webp',
     blurb: 'How wet tyres pump water away, what aquaplaning is, and why spray stops more races than grip.' },
+  { id: 'strategy', part: 6, type: 'chapter', file: 'chapters/strategy.html', title: 'Race strategy', art: 'part-3-medium.webp',
+    blurb: 'One stop or two, undercuts in numbers, safety-car gambles, and a strategy simulator to try your own plan.' },
   { id: 'aero', part: 6, type: 'chapter', file: 'chapters/aerodynamics.html', title: 'Aerodynamics & downforce', art: 'part-1.webp',
     blurb: 'How air pins an F1 car to the track: wings, the floor, ground effect, drag and porpoising.' },
   { id: 'brakes', part: 6, type: 'chapter', file: 'chapters/brakes.html', title: 'Brakes', art: 'og-share.webp',
@@ -77,18 +79,34 @@ const GUIDE = [
     blurb: 'Why F1 calls it a power unit: the 2026 hybrid, energy recovery, sustainable fuel and engine limits.' },
 ];
 
+// The deep dive (part 6) is its own track with its own hub page.
+const DEEP_PART = 6;
+const DEEP_HUB = { id: 'deep-hub', type: 'hub', file: 'deep-dive.html', title: 'The deep dive',
+  blurb: 'Hooked? The deep-dive chapters explain how it all really works: tyres, strategy, aerodynamics, brakes and engines.' };
+
 (() => {
-  let n = 0;
-  GUIDE.forEach(e => { if (e.type === 'chapter') e.num = ++n; });
+  let n = 0, d = 0;
+  GUIDE.forEach(e => {
+    if (e.type !== 'chapter') return;
+    if (e.part === DEEP_PART) { e.deep = true; e.num = ++d; } else e.num = ++n;
+  });
 })();
 
 const Guide = (() => {
   const root = document.body.dataset.root || '';
   const id = document.body.dataset.id;
   const idx = GUIDE.findIndex(e => e.id === id);
-  const here = GUIDE[idx], next = GUIDE[idx + 1], prev = GUIDE[idx - 1];
+  const here = GUIDE[idx];
+  let next = GUIDE[idx + 1], prev = GUIDE[idx - 1];
+  // crossing between the basics and the deep dive always goes through the hub page
+  if (here) {
+    if (!here.deep && next && next.deep) next = DEEP_HUB;
+    if (here.deep && (!prev || !prev.deep)) prev = DEEP_HUB;
+    if (here.deep && !next) next = DEEP_HUB;
+  }
   const url = e => root + e.file;
-  const name = e => e.type === 'chapter' ? `Chapter ${e.num}: ${e.title}` : `Game: ${e.title}`;
+  const tag = e => e.type === 'hub' ? e.title : e.type === 'game' ? `Game: ${e.title}` : `${e.deep ? 'Deep dive' : 'Chapter'} ${e.num}: ${e.title}`;
+  const short = e => e.type === 'hub' ? 'The deep dive' : e.type === 'game' ? e.title : `${e.deep ? 'Deep dive' : 'Chapter'} ${e.num}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   if (here) {
@@ -102,48 +120,70 @@ const Guide = (() => {
       }
     }
     document.querySelectorAll('.ch-label').forEach(el => el.textContent =
-      here.type === 'chapter' ? `Chapter ${here.num} · ${here.title}` : `Game · ${here.title}`);
+      here.type === 'chapter' ? `${short(here)} · ${here.title}` : `Game · ${here.title}`);
     document.querySelectorAll('[data-guide-kicker]').forEach(el => el.textContent =
-      `Chapter ${here.num} · ${GUIDE_PARTS[here.part].title}`);
+      here.deep ? `Deep dive ${here.num} · read in any order` : `Chapter ${here.num} · ${GUIDE_PARTS[here.part].title}`);
+    // deep-dive pages: the header link goes back to the deep-dive hub
+    if (here.deep) document.querySelectorAll('.ch-top .home').forEach(a => { a.href = url(DEEP_HUB); a.innerHTML = 'F<b>1</b> · Deep Dive'; });
 
     // Final "up next" slide of a chapter
     document.querySelectorAll('[data-upnext]').forEach(el => {
-      el.innerHTML = next ? `<div class="slide-inner">
-          <p class="kicker pop">End of chapter ${here.num}</p>
+      const end = here.deep ? `End of deep dive ${here.num}` : `End of chapter ${here.num}`;
+      if (next && next.type === 'hub' && !here.deep) {
+        el.innerHTML = `<div class="slide-inner">
+          <p class="kicker pop">${end}</p>
+          <h2 class="pop" style="--i:1">Want to go <em>deeper?</em></h2>
+          <p class="pop" style="--i:2">${esc(DEEP_HUB.blurb)}</p>
+          <div class="actions pop" style="--i:3;justify-content:flex-start">
+            <button class="btn btn-primary" data-next>Explore the deep dive →</button>
+            <a class="btn btn-ghost" href="${root}index.html#chapters">Back to the start</a>
+          </div>
+        </div>`;
+      } else if (next && next.type === 'hub') {
+        el.innerHTML = `<div class="slide-inner">
+          <p class="kicker pop">${end}</p>
+          <h2 class="pop" style="--i:1">That's the <em>deep dive.</em></h2>
+          <p class="pop" style="--i:2">You've gone further than almost any new fan. Pick another topic, or head back to the start.</p>
+          <div class="actions pop" style="--i:3;justify-content:flex-start">
+            <button class="btn btn-primary" data-next>All deep-dive chapters →</button>
+            <a class="btn btn-ghost" href="${root}index.html#chapters">Back to the start</a>
+          </div>
+        </div>`;
+      } else if (next) {
+        el.innerHTML = `<div class="slide-inner">
+          <p class="kicker pop">${end}</p>
           <h2 class="pop" style="--i:1">Up next: <em>${esc(next.title)}</em></h2>
           <p class="pop" style="--i:2">${esc(next.blurb)}</p>
           <button class="btn btn-primary pop" style="--i:3" data-next>${next.type === 'game' ? 'Play' : 'Continue'} →</button>
-        </div>` : `<div class="slide-inner">
-          <p class="kicker pop">The end of the guide</p>
-          <h2 class="pop" style="--i:1">You're <em>ready.</em></h2>
-          <p class="pop" style="--i:2">You know more than most people do when they watch their first race. See you at lights out.</p>
-          <a class="btn btn-primary pop" style="--i:3" href="${root}index.html#chapters">Back to the start</a>
         </div>`;
+      }
     });
 
     const nextBtn = document.querySelector('#next[data-finish]');
     if (nextBtn) nextBtn.dataset.finish = next ? url(next) : root + 'index.html#chapters';
 
     document.querySelectorAll('[data-guide-next]').forEach(a => {
-      if (next) { a.href = url(next); a.textContent = `Next: ${name(next)} →`; }
+      if (next) { a.href = url(next); a.textContent = `Next: ${tag(next)} →`; }
       else { a.href = root + 'index.html#chapters'; a.textContent = 'Back to the start →'; }
     });
     document.querySelectorAll('[data-guide-prev]').forEach(a => {
-      if (prev) { a.href = url(prev); a.textContent = `← ${prev.type === 'chapter' ? 'Chapter ' + prev.num : prev.title}`; }
+      if (prev) { a.href = url(prev); a.textContent = `← ${short(prev)}`; }
       else a.remove();
     });
   }
 
-  // Home page route
+  // Route lists: the home page shows the basics, deep-dive.html shows the deep dive.
   const route = document.getElementById('route');
   if (route) {
+    const deepPage = route.dataset.track === 'deep';
+    const parts = Object.entries(GUIDE_PARTS).filter(([p]) => deepPage ? +p === DEEP_PART : +p !== DEEP_PART);
     let html = '';
-    Object.entries(GUIDE_PARTS).forEach(([p, part]) => {
+    parts.forEach(([p, part]) => {
       const items = GUIDE.filter(e => e.part === +p);
       const big = +p === 5;
       html += `<section class="section part" id="part-${p}">
-        ${PART_ART[p] ? `<img class="part-banner" src="${root}assets/img/${PART_ART[p]}" alt="" loading="lazy">` : ''}
-        <div class="section-head"><p class="kicker">Part ${p}</p><h2>${esc(part.title)}</h2><p>${esc(part.intro)}</p></div>`;
+        ${!deepPage && PART_ART[p] ? `<img class="part-banner" src="${root}assets/img/${PART_ART[p]}" alt="" loading="lazy">` : ''}
+        ${deepPage ? '' : `<div class="section-head"><p class="kicker">Part ${p}</p><h2>${esc(part.title)}</h2><p>${esc(part.intro)}</p></div>`}`;
       if (big) {
         html += '<div class="beyond-grid">' + items.map(e => `
           <a class="big-card" href="${url(e)}">
@@ -163,10 +203,21 @@ const Guide = (() => {
       }
       html += '</section>';
     });
+    // the home page ends with a single, low-key invitation to the deep dive
+    if (!deepPage) {
+      const n = GUIDE.filter(e => e.deep).length;
+      html += `<section class="section" id="deeper">
+        <a class="deeper-card" href="${url(DEEP_HUB)}">
+          <div><p class="kicker">When you're hooked</p><h2>Go <span>deeper</span></h2>
+          <p>${n} optional chapters on how it all really works: tyres, strategy, aerodynamics, brakes and engines. Save them for after the basics.</p></div>
+          <span class="btn btn-ghost">Open the deep dive →</span>
+        </a>
+      </section>`;
+    }
     route.innerHTML = html;
-    const c = GUIDE.filter(e => e.type === 'chapter').length, g = GUIDE.filter(e => e.type === 'game').length;
-    document.querySelectorAll('[data-count-chapters]').forEach(el => el.textContent = c);
-    document.querySelectorAll('[data-count-games]').forEach(el => el.textContent = g);
+    const shown = GUIDE.filter(e => deepPage ? e.part === DEEP_PART : e.part !== DEEP_PART);
+    document.querySelectorAll('[data-count-chapters]').forEach(el => el.textContent = shown.filter(e => e.type === 'chapter').length);
+    document.querySelectorAll('[data-count-games]').forEach(el => el.textContent = shown.filter(e => e.type === 'game').length);
   }
 
   return { here, next, prev, url };
