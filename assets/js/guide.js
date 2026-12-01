@@ -10,6 +10,9 @@ const GUIDE_PARTS = {
   6: { title: 'Deep dive', intro: 'For when you want to know how it all really works. Read these in any order.' },
 };
 
+// Cover art per part (Part 2 has none yet)
+const PART_ART = { 1: 'part-1.webp', 3: 'part-3-medium.webp', 4: 'part-4.webp', 5: 'part-5.webp', 6: 'part-6.webp' };
+
 const GUIDE = [
   { id: 'what-is-f1', part: 1, type: 'chapter', file: 'chapters/what-is-f1.html', title: 'What is F1?',
     blurb: 'The pinnacle of motorsport in a few minutes: the rules, the cars and the world tour.' },
@@ -81,11 +84,11 @@ const Guide = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   if (here) {
-    if (here.type === 'chapter') {
+    if (here.type === 'chapter' && PART_ART[here.part]) {
       const cover = document.querySelector('.slide');
       if (cover) {
         cover.classList.add('cover');
-        cover.style.setProperty('--cover-image', `url("${root}assets/img/part-${here.part}.webp")`);
+        cover.style.setProperty('--cover-image', `url("${root}assets/img/${PART_ART[here.part]}")`);
       }
     }
     document.querySelectorAll('.ch-label').forEach(el => el.textContent =
@@ -129,6 +132,7 @@ const Guide = (() => {
       const items = GUIDE.filter(e => e.part === +p);
       const big = +p === 5;
       html += `<section class="section part" id="part-${p}">
+        ${PART_ART[p] ? `<img class="part-banner" src="${root}assets/img/${PART_ART[p]}" alt="" loading="lazy">` : ''}
         <div class="section-head"><p class="kicker">Part ${p}</p><h2>${esc(part.title)}</h2><p>${esc(part.intro)}</p></div>`;
       if (big) {
         html += '<div class="beyond-grid">' + items.map(e => `
