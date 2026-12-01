@@ -1,0 +1,69 @@
+{
+  "mode": "built-in image_gen",
+  "style": "Bold flat vector illustration with subtle film grain, dramatic rim lighting, near-black background (#06060a), limited palette of racing red (#e10a2a), white and warm greys plus one accent colour. Clean shapes, no text, no logos, no real team liveries or sponsor marks, no real people's likeness.",
+  "assets": [
+    {
+      "file": "og-share.webp",
+      "w": 1200,
+      "h": 630,
+      "accent": "#ff9a1f amber",
+      "prompt": "A modern open-wheel single-seater race car at speed, 3/4 front view, motion blur streaks, red and white livery, starting lights glowing above, dark sky.",
+      "source": "/home/soulsin/.codex/generated_images/01a23343-98e8-7ad2-af90-ce51d82b7335/exec-1883e910-8402-4788-b7be-b87194845d02.png",
+      "generation_prompt": "Use case: stylized-concept\nAsset type: website social sharing image, 1200×630, landscape\nStyle: Bold flat vector illustration with subtle film grain, dramatic rim lighting, near-black background (#06060a), limited palette of racing red (#e10a2a), white and warm greys plus one accent colour. Clean shapes, no text, no logos, no real team liveries or sponsor marks, no real people's likeness.\nPrimary request: A modern open-wheel single-seater race car at speed, 3/4 front view, motion blur streaks, red and white livery, starting lights glowing above, dark sky.\nAccent: #ff9a1f amber\nComposition: one polished cohesive illustration, keep the entire car in frame, aspect ratio 1200:630.\nNo typography, numbers, logos, watermarks or sponsor decals."
+    },
+    {
+      "file": "sports-run.png",
+      "w": 600,
+      "h": 600,
+      "transparent": true,
+      "prompt": "Single dynamic silhouette of a runner mid-stride, white with a red rim light, transparent background.",
+      "source": "/home/soulsin/.codex/generated_images/01a23343-98e8-7ad2-af90-ce51d82b7335/exec-4d420cff-d7ac-430c-9de3-e6d573a6f9c1.png",
+      "generation_prompt": "Use case: stylized-concept\nAsset type: sports intro silhouette PNG, square 600×600\nStyle: Bold flat vector illustration with subtle film grain, dramatic rim lighting, near-black background (#06060a), limited palette of racing red (#e10a2a), white and warm greys plus one accent colour. Clean shapes, no text, no logos, no real team liveries or sponsor marks, no real people's likeness.\nPrimary request: Single dynamic silhouette of a runner mid-stride, white with a red rim light, transparent background.\nComposition: exactly one full-body athlete, centred with generous transparent padding around head, hands, feet and equipment. Bold clean flat white silhouette with a thin racing red #e10a2a rim light and only minimal warm-grey internal details. Genuine alpha transparency everywhere outside the subject, no backdrop, floor, drop shadow, text, numbers or marks. Square format."
+    },
+    {
+      "file": "sports-gym.png",
+      "w": 600,
+      "h": 600,
+      "transparent": true,
+      "prompt": "Single dynamic silhouette of a weightlifter lifting a barbell, white with a red rim light, transparent background.",
+      "source": "/home/soulsin/.codex/generated_images/01a23343-98e8-7ad2-af90-ce51d82b7335/exec-be3a1618-830e-4fd9-881e-39c3a2ef8b23.png",
+      "generation_prompt": "Use case: stylized-concept\nAsset type: sports intro silhouette PNG, square 600×600\nStyle: Bold flat vector illustration with subtle film grain, dramatic rim lighting, near-black background (#06060a), limited palette of racing red (#e10a2a), white and warm greys plus one accent colour. Clean shapes, no text, no logos, no real team liveries or sponsor marks, no real people's likeness.\nPrimary request: Single dynamic silhouette of a weightlifter lifting a barbell, white with a red rim light, transparent background.\nComposition: exactly one full-body athlete, centred with generous transparent padding around head, hands, feet and equipment. Bold clean flat white silhouette with a thin racing red #e10a2a rim light and only minimal warm-grey internal details. Genuine alpha transparency everywhere outside the subject, no backdrop, floor, drop shadow, text, numbers or marks. Square format."
+    },
+    {
+      "file": "sports-baseball.png",
+      "w": 600,
+      "h": 600,
+      "transparent": true,
+      "prompt": "Single dynamic silhouette of a baseball batter swinging a baseball bat, white with a red rim light, transparent background.",
+      "source": "/home/soulsin/.codex/generated_images/01a23343-98e8-7ad2-af90-ce51d82b7335/exec-8cfcb830-b027-49a2-a02f-413cd15c4ced.png",
+      "generation_prompt": "Use case: stylized-concept\nAsset type: sports intro silhouette PNG, square 600×600\nStyle: Bold flat vector illustration with subtle film grain, dramatic rim lighting, near-black background (#06060a), limited palette of racing red (#e10a2a), white and warm greys plus one accent colour. Clean shapes, no text, no logos, no real team liveries or sponsor marks, no real people's likeness.\nPrimary request: Single dynamic silhouette of a baseball batter swinging a baseball bat, white with a red rim light, transparent background.\nComposition: exactly one full-body athlete, centred with generous transparent padding around head, hands, feet and equipment. Bold clean flat white silhouette with a thin racing red #e10a2a rim light and only minimal warm-grey internal details. Genuine alpha transparency everywhere outside the subject, no backdrop, floor, drop shadow, text, numbers or marks. Square format."
+    },
+    {
+      "file": "sports-cricket.png",
+      "w": 600,
+      "h": 600,
+      "transparent": true,
+      "prompt": "Single dynamic silhouette of a cricket batsman swinging a cricket bat, white with a red rim light, transparent background.",
+      "source": "/home/soulsin/.codex/generated_images/01a23343-98e8-7ad2-af90-ce51d82b7335/exec-f3ed064c-180f-4cf2-a06b-447d94fbdc73.png",
+      "generation_prompt": "Use case: stylized-concept\nAsset type: transparent sports intro silhouette PNG 600×600\nStyle: Bold flat vector illustration with subtle film grain, dramatic rim lighting, near-black background (#06060a), limited palette of racing red (#e10a2a), white and warm greys plus one accent colour. Clean shapes, no text, no logos, no real team liveries or sponsor marks, no real people's likeness.\nPrimary request: Single dynamic silhouette of a cricket batsman swinging a cricket bat, white with a red rim light, transparent background.\n\nComposition: exactly one full-body athlete, all equipment and limbs within the canvas, centred with generous clear margins; white silhouette with red edge lighting, minimal warm-grey detail, genuine transparent alpha outside subject. No glow clouds or background panels.\nNo typography, numbers, logos, watermark or sponsor marks."
+    },
+    {
+      "file": "sports-football.png",
+      "w": 600,
+      "h": 600,
+      "transparent": true,
+      "prompt": "Single dynamic silhouette of an association football striker kicking a football, white with a red rim light, transparent background.",
+      "source": "/home/soulsin/.codex/generated_images/01a23343-98e8-7ad2-af90-ce51d82b7335/exec-f2aa2058-471c-400b-9ba1-782c78bfdb2a.png",
+      "generation_prompt": "Use case: stylized-concept\nAsset type: transparent sports intro silhouette PNG 600×600\nStyle: Bold flat vector illustration with subtle film grain, dramatic rim lighting, near-black background (#06060a), limited palette of racing red (#e10a2a), white and warm greys plus one accent colour. Clean shapes, no text, no logos, no real team liveries or sponsor marks, no real people's likeness.\nPrimary request: Single dynamic silhouette of an association football striker kicking a football, white with a red rim light, transparent background.\n\nComposition: exactly one full-body athlete, all equipment and limbs within the canvas, centred with generous clear margins; white silhouette with red edge lighting, minimal warm-grey detail, genuine transparent alpha outside subject. No glow clouds or background panels.\nNo typography, numbers, logos, watermark or sponsor marks."
+    },
+    {
+      "file": "part-1.webp",
+      "w": 1920,
+      "h": 1080,
+      "accent": "#ff3b52 warm red with dark burgundy #7a1030",
+      "prompt": "A race car on a quiet grid at dawn.",
+      "source": "/home/soulsin/.codex/generated_images/01a23343-98e8-7ad2-af90-ce51d82b7335/exec-b61a243e-b40b-464b-8ec4-e8d850f00bb7.png",
+      "generation_prompt": "Use case: stylized-concept\nAsset type: wide website chapter cover background 1920×1080\nStyle: Bold flat vector illustration with subtle film grain, dramatic rim lighting, near-black background (#06060a), limited palette of racing red (#e10a2a), white and warm greys plus one accent colour. Clean shapes, no text, no logos, no real team liveries or sponsor marks, no real people's likeness.\nPrimary request: A race car on a quiet grid at dawn.\nAccent: #ff3b52 warm red with dark burgundy #7a1030\nComposition: wide 16:9 composition, principal subject on the right half, quiet dark negative space across left third for chapter text added by the website.\nNo typography, numbers, logos, watermark or sponsor marks."
+    }
+  ]
+}

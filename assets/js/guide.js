@@ -81,6 +81,13 @@ const Guide = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   if (here) {
+    if (here.type === 'chapter') {
+      const cover = document.querySelector('.slide');
+      if (cover) {
+        cover.classList.add('cover');
+        cover.style.setProperty('--cover-image', `url("${root}assets/img/part-${here.part}.webp")`);
+      }
+    }
     document.querySelectorAll('.ch-label').forEach(el => el.textContent =
       here.type === 'chapter' ? `Chapter ${here.num} · ${here.title}` : `Game · ${here.title}`);
     document.querySelectorAll('[data-guide-kicker]').forEach(el => el.textContent =

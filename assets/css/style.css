@@ -60,7 +60,7 @@ a { color: inherit; }
 .sports { position: absolute; inset: 0; pointer-events: none; transition: opacity .6s; }
 .sports.fade { opacity: 0; }
 .sport { position: absolute; left: 50%; top: 55%; display: flex; flex-direction: column; align-items: center; gap: .2rem; font-weight: 800; font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-size: clamp(1.4rem, 4vw, 2.6rem); white-space: nowrap; opacity: 0; transform: translate(-50%, -50%) scale(.5); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s; }
-.sport .ico { font-size: clamp(3.5rem, 12vw, 8rem); line-height: 1.1; }
+.sport .ico { display: block; width: clamp(130px, 24vw, 280px); height: clamp(130px, 24vw, 280px); object-fit: contain; }
 .sport.in { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .sport.shelved { opacity: .4; transform: translate(calc(-50% + var(--x)), calc(-50% + 22vh)) scale(.42); }
 
@@ -119,6 +119,13 @@ a { color: inherit; }
 .slide.prev { transform: translateX(-40px); }
 .slide.active { opacity: 1; visibility: visible; transform: none; transition: opacity .5s, transform .5s; }
 .slide-inner { max-width: 900px; width: 100%; }
+.slide.cover { background-image: linear-gradient(90deg, #06060af5 0%, #06060ac9 42%, #06060a38 100%), var(--cover-image); background-size: cover; background-position: center; }
+.slide.cover .slide-inner { position: relative; }
+.slide.cover h2, .slide.cover p { text-shadow: 0 2px 18px #06060a; }
+.slide .chapter-art { display: block; width: 100%; max-height: 36vh; object-fit: contain; margin: 1.25rem 0; border-radius: var(--radius); }
+@media (max-width: 600px) {
+  .slide.cover { background-image: linear-gradient(90deg, #06060ae8, #06060a85), var(--cover-image); background-position: 65% center; }
+}
 .slide h2 { font-size: clamp(2rem, 5.5vw, 3.6rem); font-weight: 800; font-family: var(--display); line-height: 1.05; margin: .3em 0 .5em; }
 .slide h2 em { color: var(--red-2); font-style: normal; }
 .slide h2, .game-wrap h1, .game-wrap h2, .gate h1, .line.huge, .title { text-transform: uppercase; letter-spacing: .005em; }
@@ -565,6 +572,27 @@ body.chapter .ch-top, body.game .ch-top { background: linear-gradient(rgba(6, 6,
 body.chapter .nav { background: linear-gradient(transparent, rgba(6, 6, 10, .9) 45%); }
 .card, .flag-card, .rung, .explain, .temp, .tower, .checklist li, .strokes li, .t-node, .pu .node, .big-card, .arena { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 .card, .flag-card, .rung, .checklist li, .strokes li { background: rgba(18, 18, 26, .82); }
+
+/* ---------- readability over the living background ---------- */
+/* Chapters & games: dimmer clouds, and a dark backdrop behind the reading area so colour stays at the edges */
+body.chapter .ambient .blob, body.game .ambient .blob { opacity: .11; }
+body.chapter .ambient .b3, body.game .ambient .b3 { opacity: .08; }
+body.chapter .ambient canvas, body.game .ambient canvas { opacity: .75; }
+body.chapter .ambient::after, body.game .ambient::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 72% 80% at 50% 50%, rgba(6, 6, 10, .8) 0%, rgba(6, 6, 10, .62) 55%, rgba(6, 6, 10, .2) 100%);
+}
+body.chapter .slide p, body.chapter .slide li, body.chapter .slide h2, body.chapter .kicker,
+body.game .lead, body.game .small, body.game .game-wrap h1, body.game .game-wrap h2 { text-shadow: 0 1px 14px rgba(6, 6, 10, .95), 0 0 2px rgba(6, 6, 10, .8); }
+body.chapter .slide p { color: #e4e4ea; }
+body.chapter .slide .note, body.chapter .card p, body.chapter .stat span, body.chapter .rung span,
+body.chapter .flag-card p, body.game .small { color: #b4b4c0; }
+body.game .lead { color: #e4e4ea; }
+/* Home: same idea behind the text column and the sections */
+.ambient[data-theme="home"] .blob { opacity: .15; }
+.ambient[data-theme="home"] .b3 { opacity: .1; }
+.home .hero-text, .home .section-head { text-shadow: 0 1px 14px rgba(6, 6, 10, .9); }
+.home .stop p, .hero-facts li { color: #b4b4c0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

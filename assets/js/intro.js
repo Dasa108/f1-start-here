@@ -120,7 +120,9 @@
   }
 
   /* ---------- sports roll-call ---------- */
-  const SPORTS = [['🏃', 'Running'], ['🏋️', 'The gym'], ['⚾', 'Baseball'], ['🏏', 'Cricket'], ['⚽', 'Football']];
+  const SPORTS = [['run', 'Running'], ['gym', 'The gym'], ['baseball', 'Baseball'], ['cricket', 'Cricket'], ['football', 'Football']];
+  // Decode the small illustrations before their timed appearance in the intro.
+  SPORTS.forEach(([id]) => { const image = new Image(); image.src = `assets/img/sports-${id}.png`; });
   async function rollCall() {
     let prev = null;
     const gap = Math.min(innerWidth * .18, 190);
@@ -129,7 +131,7 @@
       const el = document.createElement('div');
       el.className = 'sport';
       el.style.setProperty('--x', (k - 2) * gap + 'px');
-      el.innerHTML = `<span class="ico">${SPORTS[k][0]}</span>${SPORTS[k][1]}`;
+      el.innerHTML = `<img class="ico" src="assets/img/sports-${SPORTS[k][0]}.png" width="600" height="600" alt="">${SPORTS[k][1]}`;
       sports.append(el);
       void el.offsetWidth;          // force layout so the transition runs
       el.classList.add('in');
