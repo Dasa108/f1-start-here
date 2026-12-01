@@ -53,9 +53,12 @@
   const now = Date.now();
 
   document.querySelectorAll('[data-season]').forEach(el => el.textContent = season);
+  const sl = data.drivers.StandingsTable.StandingsLists[0];
+  const asOf = sl ? `standings after round ${sl.round} of ${races.length}` : 'no races run yet';
+  const lr = data.last.RaceTable.Races[0];
   $('src').textContent = usedFallback
-    ? 'Showing saved data, because live data could not be reached.'
-    : `Live data · ${season} season · updated after every race`;
+    ? `Couldn't reach the database, so this is a saved copy (${asOf}${lr ? `, ${lr.raceName}` : ''}). It may be out of date.`
+    : `Data from Jolpica F1 · ${season} season · ${asOf}${lr ? ` (latest: ${lr.raceName})` : ''}`;
 
   /* ----- next race + countdown ----- */
   const next = races.find(r => when(r.date, r.time).getTime() > now - 2 * 3600e3);
@@ -79,7 +82,7 @@
     };
     tick(); setInterval(tick, 1000);
   } else {
-    $('next-race').innerHTML = `<p>The <strong>${esc(season)} season is over!</strong> The cars are being rebuilt for next year. Pre-season testing usually starts in February, and the first race is normally in March. Check back then, because this page updates by itself.</p>`;
+    $('next-race').innerHTML = `<p>The <strong>${esc(season)} season is over!</strong> The cars are being rebuilt for next year. Pre-season testing usually starts in February, and the first race is normally in March. Next season's calendar will show up here once it has been added to the database.</p>`;
   }
 
   /* ----- last race podium ----- */

@@ -226,6 +226,11 @@ const Sound = (() => {
       engine([[0, 160], [0.6, 320], [0.65, 240, 'set'], [1.2, 330]],
              [[0, 0], [0.1, 0.45], [1.2, 0]], [[0, 0], [1.2, 0.9]]);
     },
+    fadeOut() {
+      if (!ctx) return;
+      music.gain.setTargetAtTime(0, ctx.currentTime, 0.5);
+      setTimeout(() => { clearInterval(timer); timer = null; }, 3000);
+    },
     toggleMute() {
       if (!ctx) return muted;
       muted = !muted;

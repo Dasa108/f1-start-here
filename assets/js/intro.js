@@ -150,7 +150,8 @@
     sports.innerHTML = '';
     finale.classList.add('on');
     skipBtn.hidden = true;
-    document.title = 'Formula 1 — Start Here';
+    document.title = 'Formula 1: Start Here';
+    try { localStorage.setItem('f1-intro-seen', '1'); } catch (e) {}
   }
 
   async function run(withSound) {
@@ -227,15 +228,45 @@
     showFinale();
   }
 
+  /* ---------- home page ---------- */
+  const home = $('#home');
+  function showHome(section) {
+    if (sound) Sound.fadeOut();
+    skipped = true;
+    anims.forEach(a => a.cancel());
+    gate.hidden = true; stage.hidden = true; hud.hidden = true;
+    home.hidden = false;
+    document.body.classList.remove('intro');
+    document.title = 'Start Here: Formula 1 for Beginners';
+    try { localStorage.setItem('f1-intro-seen', '1'); } catch (e) {}
+    const target = section && document.getElementById(section);
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+
+  // Hero car: wheels spin, telemetry flickers like an onboard readout
+  const teleSpeed = $('#tele-speed'), teleGear = $('#tele-gear');
+  setInterval(() => {
+    if (home.hidden) return;
+    const v = 296 + Math.round(Math.random() * 28);
+    teleSpeed.textContent = v;
+    teleGear.textContent = v > 305 ? 8 : 7;
+  }, 700);
+
   /* ---------- wiring ---------- */
   $('#go').onclick = () => run(true);
   $('#go-silent').onclick = () => run(false);
-  $('#go-skip').onclick = () => { gate.hidden = true; stage.hidden = false; skipped = true; showFinale(); };
+  $('#go-skip').onclick = () => showHome();
+  $('#to-home').onclick = () => showHome('basics');
   skipBtn.onclick = skip;
   muteBtn.onclick = () => { muteBtn.textContent = Sound.toggleMute() ? '🔇 Muted' : '🔊 Sound'; };
-  $('#replay').onclick = () => location.replace(location.pathname);
+  document.querySelectorAll('.watch-intro').forEach(b => b.onclick = () => location.assign(location.pathname + '?intro'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !stage.hidden) skip(); });
 
-  // Coming back from a chapter? Go straight to the menu.
-  if (location.hash === '#chapters') $('#go-skip').click();
+  // First visit: the intro. Returning visitors (or links back from chapters): straight to the home page.
+  let seen = false;
+  try { seen = localStorage.getItem('f1-intro-seen') === '1'; } catch (e) {}
+  const wantsIntro = new URLSearchParams(location.search).has('intro');
+  if (location.hash === '#chapters') showHome('basics');
+  else if (seen && !wantsIntro) showHome();
+  else gate.hidden = false;
 })();

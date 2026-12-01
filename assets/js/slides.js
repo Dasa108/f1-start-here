@@ -43,16 +43,6 @@
     if (Math.abs(dx) > 60) dx < 0 ? next() : go(i - 1);
   });
 
-  // Mini quizzes: <div class="quiz" data-answer="b"> with <button data-v="…">
-  document.querySelectorAll('.quiz').forEach(q => {
-    const fb = q.querySelector('.fb');
-    q.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
-      const ok = b.dataset.v === q.dataset.answer;
-      b.classList.add(ok ? 'right' : 'wrong');
-      if (ok) q.querySelectorAll('.opts button').forEach(x => x.disabled = true);
-      fb.textContent = ok ? q.dataset.yes : 'Not quite. Try again!';
-    });
-  });
 
   const h = parseInt(location.hash.slice(1), 10);
   go(Number.isFinite(h) ? h - 1 : 0);
