@@ -61,15 +61,15 @@ const GUIDE = [
   { id: 'season', part: 5, type: 'chapter', file: 'chapters/this-season.html', title: 'This season',
     blurb: 'Standings, the latest result and the calendar, from a public F1 results database.' },
 
-  { id: 'tyres-deep', part: 6, type: 'chapter', file: 'chapters/tyres-in-depth.html', title: 'Tyres in depth',
+  { id: 'tyres-deep', part: 6, type: 'chapter', file: 'chapters/tyres-in-depth.html', title: 'Tyres in depth', art: 'tyres-macro-soft.webp',
     blurb: 'Compounds, the temperature window, degradation, graining, blistering, wet tyres and blankets.' },
-  { id: 'tyre-trouble', part: 6, type: 'chapter', file: 'chapters/tyre-trouble.html', title: 'Tyre trouble',
+  { id: 'tyre-trouble', part: 6, type: 'chapter', file: 'chapters/tyre-trouble.html', title: 'Tyre trouble', art: 'tyres-macro-soft.webp',
     blurb: 'Graining, blistering, flat spots and the cliff: what they look like, why they happen, and where.' },
-  { id: 'rain', part: 6, type: 'chapter', file: 'chapters/rain.html', title: 'Rain, spray & aquaplaning',
+  { id: 'rain', part: 6, type: 'chapter', file: 'chapters/rain.html', title: 'Rain, spray & aquaplaning', art: 'night-race.webp',
     blurb: 'How wet tyres pump water away, what aquaplaning is, and why spray stops more races than grip.' },
-  { id: 'aero', part: 6, type: 'chapter', file: 'chapters/aerodynamics.html', title: 'Aerodynamics & downforce',
+  { id: 'aero', part: 6, type: 'chapter', file: 'chapters/aerodynamics.html', title: 'Aerodynamics & downforce', art: 'part-1.webp',
     blurb: 'How air pins an F1 car to the track: wings, the floor, ground effect, drag and porpoising.' },
-  { id: 'brakes', part: 6, type: 'chapter', file: 'chapters/brakes.html', title: 'Brakes',
+  { id: 'brakes', part: 6, type: 'chapter', file: 'chapters/brakes.html', title: 'Brakes', art: 'og-share.webp',
     blurb: 'Carbon discs at 1,000 °C, energy recovery under braking, lock-ups and brake balance.' },
   { id: 'engine-basics', part: 6, type: 'chapter', file: 'chapters/how-engines-work.html', title: 'How an engine works',
     blurb: 'From zero: pistons, the four-stroke cycle (animated), cylinders, revs and turbochargers.' },
@@ -92,11 +92,13 @@ const Guide = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   if (here) {
-    if (here.type === 'chapter' && PART_ART[here.part]) {
+    const coverArt = here.art || PART_ART[here.part];   // a chapter can pick its own cover
+    if (here.type === 'chapter' && coverArt) {
       const cover = document.querySelector('.slide');
       if (cover) {
         cover.classList.add('cover');
-        cover.style.setProperty('--cover-image', `url("${root}assets/img/${PART_ART[here.part]}")`);
+        // absolute URL: browsers disagree on what a relative url() inside a CSS variable is relative to
+        cover.style.setProperty('--cover-image', `url("${new URL(root + 'assets/img/' + coverArt, location.href).href}")`);
       }
     }
     document.querySelectorAll('.ch-label').forEach(el => el.textContent =
