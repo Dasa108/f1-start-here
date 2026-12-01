@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interlude — Pit Stop Challenge</title>
+  <meta name="description" content="Be the whole pit crew: jack the car, change four tyres and release it. Can you beat a 2-second stop?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="game">
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label">Interlude 2 · Pit stop</span>
+  </header>
+
+  <main class="game-wrap">
+    <p class="kicker">Interlude · after Chapter 2</p>
+    <h1>Box, box! <em>You're the crew.</em></h1>
+    <p class="lead">A real stop takes around 20 people and about <strong>2 seconds</strong>. Here you're doing every job yourself: <strong>jack the car up</strong>, change all <strong>four tyres</strong> (tap each wheel 3 times: gun off, tyre off, new tyre on) and then <strong>release</strong> it. If you release it too early, that's an unsafe release and a penalty.</p>
+    <div class="keys-hint">
+      <span><kbd>Space</kbd> / tap car: jack up &amp; release</span>
+      <span><kbd>Q</kbd> <kbd>P</kbd> top wheels</span>
+      <span><kbd>Z</kbd> <kbd>M</kbd> bottom wheels</span>
+    </div>
+
+    <div class="arena pit" id="arena">
+      <div class="pit-light" id="light"><i></i>HOLD</div>
+      <div class="pit-timer" id="timer">0.00</div>
+      <div class="pit-box"></div>
+
+      <div class="pit-car" id="car">
+        <div class="chassis" id="chassis">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="22" width="28" height="116" rx="4" fill="#1a1a1a"/>
+            <rect x="12" y="26" width="10" height="108" rx="2" fill="#e10a2a"/>
+            <path d="M40 62 L120 42 L250 52 L360 70 L394 75 L394 85 L360 90 L250 108 L120 118 L40 98 Z" fill="#e10a2a"/>
+            <path d="M120 58 L250 64 L250 96 L120 102 Z" fill="#b00820"/>
+            <path d="M150 80 L360 80" stroke="#fff" stroke-width="5" opacity=".85"/>
+            <ellipse cx="225" cy="80" rx="30" ry="17" fill="#111"/>
+            <circle cx="218" cy="80" r="11" fill="#ffd21f"/>
+            <path d="M206 66 Q250 80 206 94" stroke="#222" stroke-width="5" fill="none"/>
+            <rect x="352" y="10" width="30" height="140" rx="4" fill="#1a1a1a"/>
+            <rect x="356" y="14" width="6" height="132" fill="#e10a2a"/>
+          </svg>
+        </div>
+        <button class="wheel" data-w="RL" data-stage="0" style="left:12.5%;top:.6%">Q</button>
+        <button class="wheel" data-w="FL" data-stage="0" style="left:67.5%;top:.6%">P</button>
+        <button class="wheel" data-w="RR" data-stage="0" style="left:12.5%;top:78%">Z</button>
+        <button class="wheel" data-w="FR" data-stage="0" style="left:67.5%;top:78%">M</button>
+      </div>
+
+      <p class="arena-msg" id="msg"></p>
+
+      <div class="overlay" id="pick">
+        <h3>Which tyres are we fitting?</h3>
+        <p>The car is coming in on worn tyres. Pick the new set:</p>
+        <div class="tyre-pick">
+          <button data-c="soft"><i class="tyre" style="--c:#e10a2a"></i><b>Soft</b><small>fastest, wears quickly</small></button>
+          <button data-c="medium"><i class="tyre" style="--c:#ffd21f"></i><b>Medium</b><small>the all-rounder</small></button>
+          <button data-c="hard"><i class="tyre" style="--c:#f0f0f0"></i><b>Hard</b><small>slower, lasts longest</small></button>
+        </div>
+      </div>
+
+      <div class="overlay" id="result" hidden>
+        <h3 id="r-title">Stationary time</h3>
+        <div class="big" id="r-time"></div>
+        <p id="r-verdict"></p>
+        <p class="small" id="r-tyre"></p>
+        <p class="small" id="r-best"></p>
+        <button class="btn btn-primary" id="again">↺ Another stop</button>
+      </div>
+    </div>
+
+    <div class="bars">
+      <div class="bar-row you"><span>You (best)</span><div class="track-bar"><div class="fill" id="you-fill" style="width:0"></div></div><b id="you-val">–</b></div>
+      <div class="bar-row pro"><span>Record stop</span><div class="track-bar"><div class="fill" style="width:18%"></div></div><b>1.80 s</b></div>
+      <div class="bar-row"><span>Typical F1 stop</span><div class="track-bar"><div class="fill" style="width:25%"></div></div><b>~2.5 s</b></div>
+    </div>
+    <p class="small" style="margin-top:1rem">The bars run from 0 to 10 seconds. A real crew has three people on each wheel working at the same time. You're one person doing all twelve wheel jobs, so anything under 4 seconds is very good.</p>
+
+    <div class="next-row">
+      <a class="btn btn-ghost" href="../chapters/02-pit-stops.html">← Chapter 2</a>
+      <a class="btn btn-primary" href="../chapters/03-the-driver.html">Chapter 3: The driver →</a>
+    </div>
+  </main>
+
+  <script src="../assets/js/audio.js"></script>
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const arena = $('arena'), car = $('car'), msg = $('msg'), timer = $('timer'), light = $('light');
+    const wheels = [...car.querySelectorAll('.wheel')];
+    const KEYS = { KeyQ: 'RL', KeyP: 'FL', KeyZ: 'RR', KeyM: 'FR' };
+    const TYRES = {
+      soft:   { c: '#e10a2a', note: 'Softs fitted: the fastest tyre, but they wear out first. Push hard now, and you may need another stop later.' },
+      medium: { c: '#ffd21f', note: 'Mediums fitted: a balance of speed and how long they last. The safe choice.' },
+      hard:   { c: '#f0f0f0', note: 'Hards fitted: slower at first, but they can last to the end of the race. You may not need to stop again.' },
+    };
+    let state = 'choose', compound = 'medium', t0 = 0, raf = 0, best = null, anim = null;
+    try { best = parseFloat(localStorage.getItem('f1-pit-best')) || null; } catch (e) {}
+
+    const say = (t, cls = '') => { msg.innerHTML = t; msg.className = 'arena-msg ' + cls; };
+    const shake = () => { arena.classList.remove('shake'); void arena.offsetWidth; arena.classList.add('shake'); };
+    const allDone = () => wheels.every(w => w.dataset.stage === '3');
+
+    function renderBest() {
+      $('you-val').textContent = best ? best.toFixed(2) + ' s' : '–';
+      $('you-fill').style.width = best ? Math.min(100, best * 10) + '%' : '0';
+    }
+
+    function tick() {
+      timer.textContent = ((performance.now() - t0) / 1000).toFixed(2);
+      raf = requestAnimationFrame(tick);
+    }
+
+    function begin(c) {
+      Sound.init();
+      compound = c;
+      $('pick').hidden = true; $('result').hidden = true;
+      wheels.forEach(w => { w.dataset.stage = '0'; w.style.setProperty('--new', TYRES[c].c); });
+      car.classList.remove('jacked'); light.classList.remove('go'); light.lastChild.textContent = 'HOLD';
+      timer.textContent = '0.00';
+      if (anim) anim.cancel();
+      state = 'arriving';
+      say('Box, box! Car incoming…');
+      Sound.arrive();
+      anim = car.animate([{ transform: 'translate(-260%, -52%)' }, { transform: 'translate(-50%, -52%)' }],
+                         { duration: 1100, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+      anim.finished.then(() => {
+        state = 'stopped'; t0 = performance.now(); tick();
+        say('Car stopped! <b>Jack it up</b>: press Space or tap the car');
+      });
+    }
+
+    function jack() {
+      if (state === 'stopped') {
+        state = 'jacked'; car.classList.add('jacked'); Sound.clunk();
+        say('Now tap <b>each wheel 3 times</b>: gun off, tyre off, new tyre on');
+      } else if (state === 'jacked') {
+        release(allDone());
+      }
+    }
+
+    function tapWheel(id) {
+      if (state === 'stopped') { say('Jack the car up first!', 'bad'); shake(); return; }
+      if (state !== 'jacked') return;
+      const w = wheels.find(x => x.dataset.w === id), s = +w.dataset.stage;
+      if (s >= 3) return;
+      w.dataset.stage = s + 1;
+      if (s === 1) Sound.clunk(0.3); else Sound.gun();
+      if (allDone()) say('All four on! <b>RELEASE</b>: press Space or tap the car', 'good');
+    }
+
+    function release(clean) {
+      state = 'leaving';
+      cancelAnimationFrame(raf);
+      const t = (performance.now() - t0) / 1000;
+      timer.textContent = t.toFixed(2);
+      light.classList.add('go'); light.lastChild.textContent = 'GO';
+      car.classList.remove('jacked'); Sound.clunk(); Sound.leave();
+      say(clean ? 'Go, go, go!' : '⚠️ Unsafe release!', clean ? 'good' : 'bad');
+      anim = car.animate([{ transform: 'translate(-50%, -52%)' }, { transform: 'translate(160%, -52%)' }],
+                         { duration: 900, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' });
+      anim.finished.then(() => showResult(t, clean));
+    }
+
+    function showResult(t, clean) {
+      state = 'result';
+      const total = clean ? t : t + 5;
+      $('r-title').textContent = clean ? 'Stationary time' : 'Unsafe release: +5 s penalty';
+      $('r-time').textContent = total.toFixed(2) + ' s';
+      $('r-verdict').textContent = !clean
+        ? 'You let the car go with a wheel not fitted. In a real race that means a time penalty, and possibly a wheel bouncing down the pit lane.'
+        : total < 2.5 ? 'World class. Any team would hire you.'
+        : total < 4 ? 'Seriously quick for a one-person crew. Nice work.'
+        : total < 6 ? 'A solid stop. The driver lost a little time, but nothing dramatic.'
+        : "The driver is on the radio asking what's going on…";
+      $('r-tyre').textContent = TYRES[compound].note;
+      if (clean && (!best || total < best)) { best = total; try { localStorage.setItem('f1-pit-best', total); } catch (e) {} }
+      $('r-best').textContent = best ? `Your best clean stop: ${best.toFixed(2)} s` : '';
+      renderBest();
+      $('result').hidden = false;
+      say('');
+    }
+
+    document.querySelectorAll('#pick button').forEach(b => b.onclick = () => begin(b.dataset.c));
+    $('again').onclick = () => { $('result').hidden = true; $('pick').hidden = false; say(''); };
+    $('chassis').addEventListener('pointerdown', e => { e.preventDefault(); jack(); });
+    wheels.forEach(w => w.addEventListener('pointerdown', e => { e.preventDefault(); tapWheel(w.dataset.w); }));
+    addEventListener('keydown', e => {
+      if (e.repeat) return;
+      if (e.code === 'Space' && state !== 'choose' && state !== 'result') { e.preventDefault(); jack(); }
+      if (KEYS[e.code]) tapWheel(KEYS[e.code]);
+    });
+    renderBest();
+  })();
+  </script>
+</body>
+</html>

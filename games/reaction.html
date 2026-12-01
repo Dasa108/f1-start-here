@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interlude — Reaction Start</title>
+  <meta name="description" content="Five red lights. Lights out. How fast can you react compared with an F1 driver?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="game">
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label">Interlude 1 · Reaction start</span>
+  </header>
+
+  <main class="game-wrap">
+    <p class="kicker">Interlude · after Chapter 1</p>
+    <h1>It's lights out <em>and away we go!</em></h1>
+    <p class="lead">Five red lights come on, one per second. After a random pause they all go out, and that's when the race starts. Move too early and it's a <strong>jump start</strong>. Good F1 drivers react in about <strong>0.2 seconds</strong>. Can you?</p>
+
+    <div class="arena react" id="arena" tabindex="0" role="button" aria-label="Reaction test: press Space or tap to start">
+      <div class="lights" id="lights" aria-hidden="true">
+        <div class="light-col"><span></span><span></span></div>
+        <div class="light-col"><span></span><span></span></div>
+        <div class="light-col"><span></span><span></span></div>
+        <div class="light-col"><span></span><span></span></div>
+        <div class="light-col"><span></span><span></span></div>
+      </div>
+      <div class="react-time" id="time"></div>
+      <p class="arena-msg" id="msg">Tap here or press <kbd>Space</kbd> to line up on the grid</p>
+    </div>
+
+    <div class="bars" id="bars">
+      <div class="bar-row you"><span>You (best)</span><div class="track-bar"><div class="fill" id="you-fill" style="width:0"></div></div><b id="you-val">–</b></div>
+      <div class="bar-row pro"><span>F1 driver</span><div class="track-bar"><div class="fill" style="width:40%"></div></div><b>~0.20 s</b></div>
+      <div class="bar-row"><span>Typical person</span><div class="track-bar"><div class="fill" style="width:54%"></div></div><b>~0.27 s</b></div>
+    </div>
+    <ul class="history" id="history" aria-label="Your attempts"></ul>
+    <p class="small" style="margin-top:1rem">Your screen and keyboard add a few hundredths of a second of delay, so don't feel too bad. Real drivers also have to control the clutch and the wheelspin at the same time.</p>
+
+    <div class="next-row">
+      <a class="btn btn-ghost" href="../chapters/01-what-is-f1.html">← Chapter 1</a>
+      <a class="btn btn-primary" href="../chapters/02-pit-stops.html">Chapter 2: Tyres &amp; pit stops →</a>
+    </div>
+  </main>
+
+  <script src="../assets/js/audio.js"></script>
+  <script>
+  (() => {
+    const arena = document.getElementById('arena'), cols = [...document.querySelectorAll('#lights .light-col')];
+    const msg = document.getElementById('msg'), time = document.getElementById('time'), hist = document.getElementById('history');
+    let state = 'idle', timers = [], t0 = 0, times = [];
+    let best = null;
+    try { best = parseFloat(localStorage.getItem('f1-react-best')) || null; } catch (e) {}
+
+    const say = (t, cls = '') => { msg.innerHTML = t; msg.className = 'arena-msg ' + cls; };
+    const clear = () => { timers.forEach(clearTimeout); timers = []; cols.forEach(c => c.classList.remove('on')); };
+
+    function renderBest() {
+      document.getElementById('you-val').textContent = best ? best.toFixed(3) + ' s' : '–';
+      document.getElementById('you-fill').style.width = best ? Math.min(100, best / 0.5 * 100) + '%' : '0';
+    }
+
+    function start() {
+      Sound.init();
+      clear(); time.textContent = ''; state = 'counting';
+      say('Watch the lights…');
+      cols.forEach((c, k) => timers.push(setTimeout(() => { c.classList.add('on'); Sound.beep(); }, 600 + k * 1000)));
+      const hold = 600 + 4 * 1000 + 300 + Math.random() * 2700;   // random pause, just like the real thing
+      timers.push(setTimeout(() => {
+        cols.forEach(c => c.classList.remove('on'));
+        t0 = performance.now(); state = 'go';
+        say('GO!', 'good');
+      }, hold));
+    }
+
+    function press() {
+      if (state === 'idle' || state === 'result') return start();
+      if (state === 'counting') {
+        clear(); state = 'result';
+        time.textContent = '';
+        say('🚩 Jump start! You moved before the lights went out. That earns a penalty in a real race. Tap to try again.', 'bad');
+        arena.classList.remove('shake'); void arena.offsetWidth; arena.classList.add('shake');
+        return;
+      }
+      if (state === 'go') {
+        const t = (performance.now() - t0) / 1000;
+        state = 'result';
+        time.textContent = t.toFixed(3) + ' s';
+        const verdict = t < 0.18 ? 'Rocket start! Faster than most F1 drivers.'
+          : t < 0.23 ? 'F1-driver quick. 🏎️'
+          : t < 0.3 ? 'Decent, but you lost a place or two into Turn 1.'
+          : 'The whole grid has gone past you…';
+        say(verdict + ' Tap to go again.', t < 0.23 ? 'good' : '');
+        times.unshift(t); times = times.slice(0, 8);
+        if (!best || t < best) { best = t; try { localStorage.setItem('f1-react-best', t); } catch (e) {} }
+        renderHistory(); renderBest();
+      }
+    }
+
+    function renderHistory() {
+      const min = Math.min(...times);
+      hist.innerHTML = times.map(t => `<li class="${t === min ? 'best' : ''}">${t.toFixed(3)} s</li>`).join('');
+    }
+
+    arena.addEventListener('pointerdown', e => { e.preventDefault(); press(); });
+    addEventListener('keydown', e => {
+      if (e.code === 'Space' || (e.key === 'Enter' && document.activeElement === arena)) { e.preventDefault(); if (!e.repeat) press(); }
+    });
+    renderBest();
+  })();
+  </script>
+</body>
+</html>

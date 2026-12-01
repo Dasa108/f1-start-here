@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lights Out — A Beginner's Guide to F1</title>
+  <meta name="description" content="New to Formula 1? Start here. The sport, its history and the current season — explained from the start line.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="intro">
+
+  <!-- 1. Gate: a click is needed before browsers allow sound -->
+  <section id="gate" class="gate">
+    <p class="kicker">A beginner's guide to Formula 1</p>
+    <h1>Ready?</h1>
+    <button id="go" class="btn btn-primary">Lights out ▸</button>
+    <p class="hint">🔊 Best with sound on</p>
+    <div class="gate-links">
+      <button id="go-silent" class="link">Play without sound</button>
+      <button id="go-skip" class="link">Skip the intro</button>
+    </div>
+  </section>
+
+  <!-- 2. The cinematic intro -->
+  <main id="stage" class="stage" hidden>
+    <div id="lights" class="lights" aria-hidden="true">
+      <div class="light-col"><span></span><span></span></div>
+      <div class="light-col"><span></span><span></span></div>
+      <div class="light-col"><span></span><span></span></div>
+      <div class="light-col"><span></span><span></span></div>
+      <div class="light-col"><span></span><span></span></div>
+    </div>
+
+    <div id="line" class="line" aria-live="polite"></div>
+    <div id="sports" class="sports" aria-hidden="true"></div>
+
+    <div id="track" class="track" aria-hidden="true">
+      <div class="road"></div>
+      <div id="speedo" class="speedo"><b>0</b>km/h</div>
+    </div>
+
+    <!-- 3. The landing / chapter menu -->
+    <section id="finale" class="finale">
+      <p class="kicker">This is where we are</p>
+      <h1 class="title">FORMULA <span>1</span></h1>
+      <p class="sub">The fastest sport on Earth, explained from the start line. Learn it one chapter at a time, no jargon needed.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="chapters/01-what-is-f1.html">Start Chapter 1 →</a>
+        <button id="replay" class="btn btn-ghost">↺ Watch intro again</button>
+      </div>
+      <ul class="chapters" id="chapters">
+        <li><a href="chapters/01-what-is-f1.html">1 · F1 &amp; the race weekend</a></li>
+        <li><a href="games/reaction.html">🎮 Reaction start</a></li>
+        <li><a href="chapters/02-pit-stops.html">2 · Tyres &amp; pit stops</a></li>
+        <li><a href="games/pit-stop.html">🎮 Pit stop challenge</a></li>
+        <li><a href="chapters/03-the-driver.html">3 · The driver</a></li>
+        <li><a href="games/g-force.html">🎮 Survive the G-force</a></li>
+        <li class="divider">Once you know the game</li>
+        <li><a href="chapters/04-history.html">4 · Legends &amp; history</a></li>
+        <li><a href="chapters/05-this-season.html">5 · This season (live)</a></li>
+      </ul>
+      <p class="hint" style="color:var(--muted);font-size:.8rem;max-width:560px">Unofficial fan-made guide, not affiliated with Formula 1 or the FIA. All music and sound on this site is original.</p>
+    </section>
+  </main>
+
+  <div id="hud" class="hud" hidden>
+    <button id="mute" aria-label="Mute">🔊 Sound</button>
+    <button id="skip">Skip intro ⏭</button>
+  </div>
+
+  <template id="car-tpl">
+    <div class="car">
+      <svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="160" cy="86" rx="150" ry="4" fill="#000" opacity=".55"/>
+        <rect x="14" y="22" width="8" height="34" fill="#1a1a1a"/>
+        <rect x="4" y="16" width="38" height="9" rx="2" class="paint"/>
+        <path class="paint" d="M18 62 L30 46 L90 42 L118 30 L140 26 L170 26 L182 40 L262 50 L304 58 L306 66 L18 68 Z"/>
+        <path d="M90 52 L250 56 L250 60 L90 60 Z" fill="#fff" opacity=".85"/>
+        <circle cx="150" cy="30" r="8" fill="#ffd21f"/>
+        <rect x="149" y="27" width="10" height="4" rx="1" fill="#111"/>
+        <path d="M128 34 Q146 16 176 32" stroke="#151515" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M276 66 L314 66 L316 72 L272 72 Z" fill="#1a1a1a"/>
+        <g transform="translate(66 64)">
+          <circle r="22" fill="#0b0b0b"/><circle r="15" fill="#1c1c1c" stroke="#e10a2a" stroke-width="2"/>
+          <circle class="disc" r="8"/>
+          <g class="spokes" stroke="#666" stroke-width="2"><line x1="-13" y1="0" x2="13" y2="0"/><line x1="0" y1="-13" x2="0" y2="13"/></g>
+        </g>
+        <g transform="translate(244 66)">
+          <circle r="20" fill="#0b0b0b"/><circle r="13" fill="#1c1c1c" stroke="#e10a2a" stroke-width="2"/>
+          <circle class="disc" r="7"/>
+          <g class="spokes" stroke="#666" stroke-width="2"><line x1="-11" y1="0" x2="11" y2="0"/><line x1="0" y1="-11" x2="0" y2="11"/></g>
+        </g>
+      </svg>
+    </div>
+  </template>
+
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/intro.js"></script>
+</body>
+</html>
