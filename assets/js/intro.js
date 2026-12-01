@@ -236,6 +236,7 @@
     anims.forEach(a => a.cancel());
     gate.hidden = true; stage.hidden = true; hud.hidden = true;
     home.hidden = false;
+    if (window.Ambient) Ambient.set('home');
     document.body.classList.remove('intro');
     document.title = 'Start Here: Formula 1 for Beginners';
     try { localStorage.setItem('f1-intro-seen', '1'); } catch (e) {}
