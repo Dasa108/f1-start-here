@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="intro">
+<body class="intro" data-root="">
 
   <!-- ============ 1. Gate (a click is needed before browsers allow sound) ============ -->
   <section id="gate" class="gate" hidden>
@@ -44,7 +44,7 @@
       <h1 class="title">FORMULA <span>1</span></h1>
       <p class="sub">The fastest sport on Earth, explained from the start line.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="chapters/01-what-is-f1.html">Start Chapter 1 →</a>
+        <a class="btn btn-primary" href="chapters/what-is-f1.html">Start Chapter 1 →</a>
         <button id="to-home" class="btn btn-ghost">See the whole guide</button>
       </div>
     </section>
@@ -60,9 +60,8 @@
     <header class="topbar">
       <a class="brand" href="#top"><span class="brand-mark">F1</span>Start Here</a>
       <nav>
-        <a href="#basics">The basics</a>
-        <a href="#games">Games</a>
-        <a href="#beyond">Going further</a>
+        <a href="#part-1">Chapters</a>
+        <a href="#part-5">Going further</a>
         <button class="watch-intro">▶ Intro</button>
       </nav>
     </header>
@@ -74,12 +73,12 @@
           <h1>New to F1?<br><span>Start here.</span></h1>
           <p>Never watched a race, or watched one and wondered what was going on? This guide starts from zero. Short chapters explain the sport one piece at a time, and mini-games let you try it for yourself.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="chapters/01-what-is-f1.html">Start Chapter 1 →</a>
+            <a class="btn btn-primary" href="chapters/what-is-f1.html">Start Chapter 1 →</a>
             <button class="btn btn-ghost watch-intro">▶ Watch the intro</button>
           </div>
           <ul class="hero-facts">
-            <li><b>5</b>short chapters</li>
-            <li><b>3</b>mini-games</li>
+            <li><b data-count-chapters>15</b>short chapters</li>
+            <li><b data-count-games>5</b>mini-games</li>
             <li><b>0</b>prior knowledge needed</li>
           </ul>
         </div>
@@ -146,90 +145,7 @@
         </div>
       </section>
 
-      <section class="section" id="basics">
-        <div class="section-head">
-          <p class="kicker">Part one</p>
-          <h2>The basics</h2>
-          <p>Three chapters, each followed by a game. Take them in order, because each one builds on the last.</p>
-        </div>
-        <ol class="route-list">
-          <li class="stop">
-            <a href="chapters/01-what-is-f1.html">
-              <span class="num">01</span>
-              <div><h3>F1 &amp; the race weekend</h3>
-                <p>What Formula 1 is, the teams, how points and championships work, and what happens from Friday practice to Sunday's start.</p>
-                <span class="meta">12 slides</span></div>
-              <span class="go">→</span>
-            </a>
-          </li>
-          <li class="stop game" id="games">
-            <a href="games/reaction.html">
-              <span class="num">▶</span>
-              <div><span class="game-tag">Game</span><h3>Reaction start</h3>
-                <p>Five red lights, then lights out. How do your reflexes compare with an F1 driver's?</p></div>
-              <span class="go">→</span>
-            </a>
-          </li>
-          <li class="stop">
-            <a href="chapters/02-pit-stops.html">
-              <span class="num">02</span>
-              <div><h3>Tyres &amp; pit stops</h3>
-                <p>Why the fastest car doesn't always win: tyre types, two-second pit stops and the strategy behind them.</p>
-                <span class="meta">8 slides</span></div>
-              <span class="go">→</span>
-            </a>
-          </li>
-          <li class="stop game">
-            <a href="games/pit-stop.html">
-              <span class="num">▶</span>
-              <div><span class="game-tag">Game</span><h3>Pit stop challenge</h3>
-                <p>You're the whole crew. Jack the car up, change four tyres and release it safely.</p></div>
-              <span class="go">→</span>
-            </a>
-          </li>
-          <li class="stop">
-            <a href="chapters/03-the-driver.html">
-              <span class="num">03</span>
-              <div><h3>The driver</h3>
-                <p>Are F1 drivers really athletes? G-forces, heat, heart rate, and what keeps them safe.</p>
-                <span class="meta">7 slides</span></div>
-              <span class="go">→</span>
-            </a>
-          </li>
-          <li class="stop game">
-            <a href="games/g-force.html">
-              <span class="num">▶</span>
-              <div><span class="game-tag">Game</span><h3>Survive the G-force</h3>
-                <p>Feel what 5 G would do to you, then try to keep your head up for a whole lap.</p></div>
-              <span class="go">→</span>
-            </a>
-          </li>
-        </ol>
-      </section>
-
-      <section class="section" id="beyond">
-        <div class="section-head">
-          <p class="kicker">Part two</p>
-          <h2>Once you know the game</h2>
-          <p>These make much more sense after the basics, once you know what you're looking at.</p>
-        </div>
-        <div class="beyond-grid">
-          <a class="big-card" href="chapters/04-history.html">
-            <span class="bg-deco">1950</span>
-            <span class="num-sm">04</span>
-            <h3>Legends &amp; history</h3>
-            <p>Seventy-five years of rivalries and turning points, from Fangio and Hunt vs Lauda to Senna, Schumacher, Hamilton and Verstappen.</p>
-            <span class="meta">12 slides →</span>
-          </a>
-          <a class="big-card" href="chapters/05-this-season.html">
-            <span class="bg-deco bars"><i style="--h:90%"></i><i style="--h:66%"></i><i style="--h:55%"></i><i style="--h:40%"></i></span>
-            <span class="num-sm">05</span>
-            <h3>This season</h3>
-            <p>Standings, the latest result and the race calendar, pulled from a public F1 results database.</p>
-            <span class="meta">8 slides →</span>
-          </a>
-        </div>
-      </section>
+      <div id="route"></div>
 
       <footer class="site-foot">
         <div class="brand"><span class="brand-mark">F1</span>Start Here</div>
@@ -291,6 +207,7 @@
   </template>
 
   <script src="assets/js/audio.js"></script>
+  <script src="assets/js/guide.js"></script>
   <script src="assets/js/intro.js"></script>
 </body>
 </html>

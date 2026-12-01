@@ -10,14 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body class="game">
+<body class="game" data-id="game-g" data-root="../">
   <header class="ch-top">
     <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
-    <span class="ch-label">Interlude 3 · G-force</span>
+    <span class="ch-label"></span>
   </header>
 
   <main class="game-wrap">
-    <p class="kicker">Interlude · after Chapter 3</p>
+    <p class="kicker">Game</p>
     <h1>How much force could <em>you</em> take?</h1>
     <p class="lead">Your head plus an F1 helmet weighs about <strong>7 kg</strong>. In a fast corner, the force pulls it sideways as if it weighed five times as much, and the driver has to hold it up corner after corner for up to two hours.</p>
 
@@ -91,11 +91,12 @@
     </div>
 
     <div class="next-row">
-      <a class="btn btn-ghost" href="../chapters/03-the-driver.html">← Chapter 3</a>
-      <a class="btn btn-primary" href="../chapters/04-history.html">Chapter 4: Legends &amp; history →</a>
+      <a class="btn btn-ghost" data-guide-prev></a>
+      <a class="btn btn-primary" data-guide-next></a>
     </div>
   </main>
 
+  <script src="../assets/js/guide.js"></script>
   <script>
   /* ---------- explorer ---------- */
   (() => {

@@ -1,0 +1,152 @@
+/* The one place that defines the order of the guide.
+   Every chapter/game page reads its label, "up next" slide and next/prev links from here,
+   and the home page builds its route from it. Reorder or add entries here only. */
+const GUIDE_PARTS = {
+  1: { title: 'What am I watching?', intro: 'The sport, the people in it and the places it goes.' },
+  2: { title: 'A race weekend', intro: 'From Friday practice to the chequered flag on Sunday.' },
+  3: { title: 'Why things happen', intro: 'Tyres, pit stops, overtaking, and how to read what the TV shows you.' },
+  4: { title: 'The people', intro: 'The drivers and the hundreds of people behind every car.' },
+  5: { title: 'Once you know the game', intro: 'These make much more sense after the basics.' },
+  6: { title: 'Deep dive', intro: 'For when you want to know how it all really works. Read these in any order.' },
+};
+
+const GUIDE = [
+  { id: 'what-is-f1', part: 1, type: 'chapter', file: 'chapters/what-is-f1.html', title: 'What is F1?',
+    blurb: 'The pinnacle of motorsport in a few minutes: the rules, the cars and the world tour.' },
+  { id: 'teams', part: 1, type: 'chapter', file: 'chapters/teams-and-drivers.html', title: 'Teams & drivers',
+    blurb: 'Eleven teams, twenty-two drivers, and why your biggest rival is your own teammate.' },
+  { id: 'tracks', part: 1, type: 'chapter', file: 'chapters/tracks.html', title: 'The tracks',
+    blurb: 'Street circuits, high-speed temples and the corners every fan knows by name.' },
+  { id: 'game-tracks', part: 1, type: 'game', file: 'games/track-guess.html', title: 'Name that track',
+    blurb: 'Every circuit has its own shape. How many can you recognise from the outline?' },
+  { id: 'car', part: 1, type: 'chapter', file: 'chapters/the-car.html', title: 'What\'s an F1 car made of?',
+    blurb: 'Tap your way around the car: carbon fibre, wings, the engine, the gearbox, the brakes and the steering wheel.' },
+
+  { id: 'qualifying', part: 2, type: 'chapter', file: 'chapters/qualifying.html', title: 'Practice & qualifying',
+    blurb: 'What teams do on Friday, and the Saturday knockout that decides the starting grid.' },
+  { id: 'race', part: 2, type: 'chapter', file: 'chapters/the-race.html', title: 'The start & the race',
+    blurb: 'Formation lap, five red lights, the chaos of lap one, and the chequered flag.' },
+  { id: 'game-reaction', part: 2, type: 'game', file: 'games/reaction.html', title: 'Reaction start',
+    blurb: 'Five red lights, then lights out. How do your reflexes compare with an F1 driver\'s?' },
+  { id: 'flags', part: 2, type: 'chapter', file: 'chapters/flags.html', title: 'Flags & the safety car',
+    blurb: 'Yellow, blue, red, chequered: what every flag means, and why the safety car comes out.' },
+  { id: 'game-flags', part: 2, type: 'game', file: 'games/flags.html', title: 'Marshal post',
+    blurb: 'Flags appear as you race past the marshals. React the right way, fast.' },
+  { id: 'points', part: 2, type: 'chapter', file: 'chapters/points.html', title: 'Points & championships',
+    blurb: 'How points are scored, the two world titles, and how a championship is decided.' },
+
+  { id: 'tyres', part: 3, type: 'chapter', file: 'chapters/tyres-and-pit-stops.html', title: 'Tyres & pit stops',
+    blurb: 'Why the fastest car doesn\'t always win: tyre types, two-second stops and strategy.' },
+  { id: 'game-pit', part: 3, type: 'game', file: 'games/pit-stop.html', title: 'Pit stop challenge',
+    blurb: 'You\'re the whole crew. Jack the car up, change four tyres and release it safely.' },
+  { id: 'overtaking', part: 3, type: 'chapter', file: 'chapters/overtaking.html', title: 'Overtaking',
+    blurb: 'Slipstreams, dirty air, and why passing a car at 300 km/h is so hard.' },
+  { id: 'broadcast', part: 3, type: 'chapter', file: 'chapters/broadcast.html', title: 'Reading the TV broadcast',
+    blurb: 'The timing tower, gaps, tyre icons, purple sectors and team radio, explained.' },
+
+  { id: 'driver', part: 4, type: 'chapter', file: 'chapters/the-driver.html', title: 'The driver',
+    blurb: 'Are F1 drivers really athletes? G-forces, heat, heart rate and safety.' },
+  { id: 'game-g', part: 4, type: 'game', file: 'games/g-force.html', title: 'Survive the G-force',
+    blurb: 'Feel what 5 G would do to you, then try to keep your head up for a whole lap.' },
+  { id: 'team', part: 4, type: 'chapter', file: 'chapters/inside-a-team.html', title: 'Inside a team',
+    blurb: 'Engineers, strategists, the pit wall and the factory: the people behind the car.' },
+  { id: 'first-race', part: 4, type: 'chapter', file: 'chapters/first-race.html', title: 'Your first race',
+    blurb: 'A simple watch-along plan for your first live Grand Prix.' },
+
+  { id: 'history', part: 5, type: 'chapter', file: 'chapters/history.html', title: 'Legends & history',
+    blurb: 'Seventy-five years of rivalries and turning points, from Fangio to the present day.' },
+  { id: 'season', part: 5, type: 'chapter', file: 'chapters/this-season.html', title: 'This season',
+    blurb: 'Standings, the latest result and the calendar, from a public F1 results database.' },
+
+  { id: 'tyres-deep', part: 6, type: 'chapter', file: 'chapters/tyres-in-depth.html', title: 'Tyres in depth',
+    blurb: 'Compounds, the temperature window, degradation, graining, blistering, wet tyres and blankets.' },
+  { id: 'engine-basics', part: 6, type: 'chapter', file: 'chapters/how-engines-work.html', title: 'How an engine works',
+    blurb: 'From zero: pistons, the four-stroke cycle (animated), cylinders, revs and turbochargers.' },
+  { id: 'power-unit', part: 6, type: 'chapter', file: 'chapters/power-unit.html', title: 'The F1 power unit',
+    blurb: 'Why F1 calls it a power unit: the 2026 hybrid, energy recovery, sustainable fuel and engine limits.' },
+];
+
+(() => {
+  let n = 0;
+  GUIDE.forEach(e => { if (e.type === 'chapter') e.num = ++n; });
+})();
+
+const Guide = (() => {
+  const root = document.body.dataset.root || '';
+  const id = document.body.dataset.id;
+  const idx = GUIDE.findIndex(e => e.id === id);
+  const here = GUIDE[idx], next = GUIDE[idx + 1], prev = GUIDE[idx - 1];
+  const url = e => root + e.file;
+  const name = e => e.type === 'chapter' ? `Chapter ${e.num}: ${e.title}` : `Game: ${e.title}`;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  if (here) {
+    document.querySelectorAll('.ch-label').forEach(el => el.textContent =
+      here.type === 'chapter' ? `Chapter ${here.num} · ${here.title}` : `Game · ${here.title}`);
+    document.querySelectorAll('[data-guide-kicker]').forEach(el => el.textContent =
+      `Chapter ${here.num} · ${GUIDE_PARTS[here.part].title}`);
+
+    // Final "up next" slide of a chapter
+    document.querySelectorAll('[data-upnext]').forEach(el => {
+      el.innerHTML = next ? `<div class="slide-inner">
+          <p class="kicker pop">End of chapter ${here.num}</p>
+          <h2 class="pop" style="--i:1">Up next: <em>${esc(next.title)}</em></h2>
+          <p class="pop" style="--i:2">${esc(next.blurb)}</p>
+          <button class="btn btn-primary pop" style="--i:3" data-next>${next.type === 'game' ? 'Play' : 'Continue'} →</button>
+        </div>` : `<div class="slide-inner">
+          <p class="kicker pop">The end of the guide</p>
+          <h2 class="pop" style="--i:1">You're <em>ready.</em></h2>
+          <p class="pop" style="--i:2">You know more than most people do when they watch their first race. See you at lights out.</p>
+          <a class="btn btn-primary pop" style="--i:3" href="${root}index.html#chapters">Back to the start</a>
+        </div>`;
+    });
+
+    const nextBtn = document.querySelector('#next[data-finish]');
+    if (nextBtn) nextBtn.dataset.finish = next ? url(next) : root + 'index.html#chapters';
+
+    document.querySelectorAll('[data-guide-next]').forEach(a => {
+      if (next) { a.href = url(next); a.textContent = `Next: ${name(next)} →`; }
+      else { a.href = root + 'index.html#chapters'; a.textContent = 'Back to the start →'; }
+    });
+    document.querySelectorAll('[data-guide-prev]').forEach(a => {
+      if (prev) { a.href = url(prev); a.textContent = `← ${prev.type === 'chapter' ? 'Chapter ' + prev.num : prev.title}`; }
+      else a.remove();
+    });
+  }
+
+  // Home page route
+  const route = document.getElementById('route');
+  if (route) {
+    let html = '';
+    Object.entries(GUIDE_PARTS).forEach(([p, part]) => {
+      const items = GUIDE.filter(e => e.part === +p);
+      const big = +p === 5;
+      html += `<section class="section part" id="part-${p}">
+        <div class="section-head"><p class="kicker">Part ${p}</p><h2>${esc(part.title)}</h2><p>${esc(part.intro)}</p></div>`;
+      if (big) {
+        html += '<div class="beyond-grid">' + items.map(e => `
+          <a class="big-card" href="${url(e)}">
+            <span class="bg-deco">${e.id === 'history' ? '1950' : String(e.num).padStart(2, '0')}</span>
+            <span class="num-sm">${String(e.num).padStart(2, '0')}</span>
+            <h3>${esc(e.title)}</h3><p>${esc(e.blurb)}</p><span class="meta">Open →</span>
+          </a>`).join('') + '</div>';
+      } else {
+        html += '<ol class="route-list">' + items.map(e => `
+          <li class="stop ${e.type === 'game' ? 'game' : ''}">
+            <a href="${url(e)}">
+              <span class="num">${e.type === 'game' ? '▶' : String(e.num).padStart(2, '0')}</span>
+              <div>${e.type === 'game' ? '<span class="game-tag">Game</span>' : ''}<h3>${esc(e.title)}</h3><p>${esc(e.blurb)}</p></div>
+              <span class="go">→</span>
+            </a>
+          </li>`).join('') + '</ol>';
+      }
+      html += '</section>';
+    });
+    route.innerHTML = html;
+    const c = GUIDE.filter(e => e.type === 'chapter').length, g = GUIDE.filter(e => e.type === 'game').length;
+    document.querySelectorAll('[data-count-chapters]').forEach(el => el.textContent = c);
+    document.querySelectorAll('[data-count-games]').forEach(el => el.textContent = g);
+  }
+
+  return { here, next, prev, url };
+})();

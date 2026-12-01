@@ -10,14 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body class="game">
+<body class="game" data-id="game-reaction" data-root="../">
   <header class="ch-top">
     <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
-    <span class="ch-label">Interlude 1 · Reaction start</span>
+    <span class="ch-label"></span>
   </header>
 
   <main class="game-wrap">
-    <p class="kicker">Interlude · after Chapter 1</p>
+    <p class="kicker">Game</p>
     <h1>It's lights out <em>and away we go!</em></h1>
     <p class="lead">Five red lights come on, one per second. After a random pause they all go out, and that's when the race starts. Move too early and it's a <strong>jump start</strong>. Good F1 drivers react in about <strong>0.2 seconds</strong>. Can you?</p>
 
@@ -42,11 +42,12 @@
     <p class="small" style="margin-top:1rem">Your screen and keyboard add a few hundredths of a second of delay, so don't feel too bad. Real drivers also have to control the clutch and the wheelspin at the same time.</p>
 
     <div class="next-row">
-      <a class="btn btn-ghost" href="../chapters/01-what-is-f1.html">← Chapter 1</a>
-      <a class="btn btn-primary" href="../chapters/02-pit-stops.html">Chapter 2: Tyres &amp; pit stops →</a>
+      <a class="btn btn-ghost" data-guide-prev></a>
+      <a class="btn btn-primary" data-guide-next></a>
     </div>
   </main>
 
+  <script src="../assets/js/guide.js"></script>
   <script src="../assets/js/audio.js"></script>
   <script>
   (() => {

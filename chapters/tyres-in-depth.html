@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tyres in Depth | F1 Start Here</title>
+  <meta name="description" content="A deep dive into Formula 1 tyres: compounds, the temperature window, wear and degradation, graining, blistering, wet tyres and blankets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="chapter" data-id="tyres-deep" data-root="../">
+  <div class="progress"></div>
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker pop" data-guide-kicker></p>
+      <h2 class="pop" style="--i:1">Tyres <em>in depth</em></h2>
+      <p class="pop" style="--i:2">Teams talk about tyres more than anything else. Here's why, and what's really going on in those four patches of rubber.</p>
+      <button class="btn btn-primary pop" style="--i:3" data-next>Let's go →</button>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Basics</p>
+      <h2>Built for <em>one job</em></h2>
+      <p>Every team uses tyres from a single supplier, <strong>Pirelli</strong>. They sit on 18-inch wheels, and for 2026 they're slightly narrower than before, to suit the lighter cars.</p>
+      <p>Dry tyres are <strong>slicks</strong>: completely smooth, with no tread pattern at all. On a dry track, grooves would only mean less rubber touching the road.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Compounds</p>
+      <h2>Six grades, <em>three per race</em></h2>
+      <p>Pirelli makes six dry compounds, from <strong>C1</strong> (hardest) to <strong>C6</strong> (softest). For each Grand Prix it picks three of them, and those become that weekend's Hard, Medium and Soft.</p>
+      <div class="visual compound-ladder">
+        <div class="cl pop" style="--i:0"><span>C1</span><i style="--w:100%"></i><small>hardest</small></div>
+        <div class="cl pop" style="--i:1"><span>C2</span><i style="--w:84%"></i></div>
+        <div class="cl pop" style="--i:2"><span>C3</span><i style="--w:68%"></i></div>
+        <div class="cl pop" style="--i:3"><span>C4</span><i style="--w:52%"></i></div>
+        <div class="cl pop" style="--i:4"><span>C5</span><i style="--w:36%"></i></div>
+        <div class="cl pop" style="--i:5"><span>C6</span><i style="--w:20%"></i><small>softest</small></div>
+      </div>
+      <div class="pick">
+        <span>Example weekend:</span>
+        <span class="tyre-i big" style="--t:#f0f0f0">H</span><small>= C2</small>
+        <span class="tyre-i big" style="--t:#ffd21f">M</span><small>= C3</small>
+        <span class="tyre-i big" style="--t:#e10a2a">S</span><small>= C4</small>
+      </div>
+      <p class="note">So a "soft" tyre at one race can be the same rubber as a "medium" at another. Tracks that are rough on tyres get harder picks.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Temperature</p>
+      <h2>The <em>window</em></h2>
+      <p>A tyre only grips properly in a narrow temperature range, roughly <strong>90 to 110 °C</strong> depending on the compound. Drag the slider:</p>
+      <div class="visual temp">
+        <div class="temp-read"><b id="t-val">100</b> °C <span id="t-state" class="ok">In the window</span></div>
+        <input type="range" id="t-slider" min="20" max="150" value="100" aria-label="Tyre temperature">
+        <div class="temp-scale"><span>Cold</span><span>The window</span><span>Overheating</span></div>
+        <div class="grip"><span>Grip</span><div><i id="t-grip"></i></div></div>
+        <p class="explain-small" id="t-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Wear vs. degradation</p>
+      <h2>Getting <em>slower</em></h2>
+      <p>Two different things happen as a tyre gets used. <strong>Wear</strong> is rubber physically scraped away. <strong>Degradation</strong> is the tyre losing performance, so each lap gets a bit slower.</p>
+      <div class="visual deg">
+        <svg viewBox="0 0 420 230" role="img" aria-label="Lap time over 30 laps: soft tyres start fastest but slow down quickly; hard tyres start slower but stay consistent, and become faster after about lap 14.">
+          <line x1="40" y1="20" x2="40" y2="190" stroke="#2a2a35"/><line x1="40" y1="190" x2="410" y2="190" stroke="#2a2a35"/>
+          <text x="10" y="30" fill="#9b9ba8" font-size="11">slower</text><text x="10" y="186" fill="#9b9ba8" font-size="11">faster</text>
+          <text x="370" y="208" fill="#9b9ba8" font-size="11">laps →</text>
+          <path d="M40 150 C140 140 240 110 400 40" fill="none" stroke="#e10a2a" stroke-width="3"/>
+          <path d="M40 118 C160 116 280 112 400 104" fill="none" stroke="#f0f0f0" stroke-width="3"/>
+          <circle cx="210" cy="114" r="5" fill="#ffd21f"/>
+          <text x="218" y="136" fill="#ffd21f" font-size="11">soft is now slower</text>
+          <text x="330" y="36" fill="#e10a2a" font-size="12" font-weight="700">Soft</text>
+          <text x="350" y="98" fill="#f0f0f0" font-size="12" font-weight="700">Hard</text>
+        </svg>
+      </div>
+      <p>Softs start faster but degrade quickly. At some point (the yellow dot) a driver on older softs becomes slower than one on hards. Strategists spend the weekend working out exactly where that point is.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Problems</p>
+      <h2>When tyres <em>go wrong</em></h2>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card pop" style="--i:0"><h3>Graining</h3><p>The surface tears into little rolls of rubber that the tyre slides on. Common when a tyre is too cold. It can clear up after a few laps.</p></div>
+      <div class="card pop" style="--i:1"><h3>Blistering</h3><p>The inside of the tyre overheats and bubbles of rubber burst out of the surface. Usually a sign it's too hot.</p></div>
+      <div class="card pop" style="--i:2"><h3>Flat spot</h3><p>Lock a wheel under braking and the tyre skids, scraping a flat patch. The car then vibrates every lap.</p></div>
+      <div class="card pop" style="--i:3"><h3>Marbles</h3><p>Little balls of worn rubber collect off the racing line. Driving over them is like driving on ball bearings.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Rain</p>
+      <h2>Wet-weather <em>tyres</em></h2>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="card pop" style="--i:0"><h3><span class="tyre-i" style="--t:#2fb84a">I</span> Intermediate</h3><p>Shallow grooves for a damp or drying track. The most common wet-weather tyre.</p></div>
+      <div class="card pop" style="--i:1"><h3><span class="tyre-i" style="--t:#1e7bff">W</span> Full wet</h3><p>Deep grooves for heavy rain. At full speed they clear dozens of litres of water every second.</p></div>
+      </div>
+      <p>The hardest call in F1 is when to switch. Change a lap too early on a wet track and you slide off. Too late on a drying track and you lose seconds every lap.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Preparation</p>
+      <h2>Blankets &amp; <em>pressures</em></h2>
+      <p>Before going on a car, tyres are wrapped in electric <strong>tyre blankets</strong> to warm them up, so drivers have some grip from the moment they leave the pits.</p>
+      <p>Pirelli also sets a <strong>minimum pressure</strong> for every tyre at every race, for safety. Teams would often like to run lower pressures for extra grip, so this is checked closely.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Driving</p>
+      <h2>Managing the <em>tyres</em></h2>
+      <p>Over a long stint, the fastest driver is often the one who looks after their tyres best: no sliding, smooth steering, gentle on the throttle out of slow corners.</p>
+      <p>That's why you'll hear engineers on the radio asking drivers to "look after the rears", and why a driver can suddenly speed up when told to push at the end of a stint.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-upnext></section>
+
+  <nav class="nav">
+    <button id="prev" class="btn btn-ghost">← Back</button>
+    <div class="dots"></div>
+    <button id="next" class="btn btn-primary" data-finish="">Next →</button>
+  </nav>
+
+  <script src="../assets/js/guide.js"></script>
+  <script src="../assets/js/slides.js"></script>
+  <script>
+  (() => {
+    const s = document.getElementById('t-slider'); if (!s) return;
+    const val = document.getElementById('t-val'), st = document.getElementById('t-state'), grip = document.getElementById('t-grip'), txt = document.getElementById('t-text');
+    function upd() {
+      const t = +s.value;
+      // grip peaks inside a window around 90-110 C and falls away either side
+      const g = t < 90 ? Math.max(0.25, 1 - (90 - t) / 95) : t > 110 ? Math.max(0.35, 1 - (t - 110) / 70) : 1;
+      val.textContent = t;
+      grip.style.width = Math.round(g * 100) + '%';
+      grip.style.background = g > 0.9 ? '#3ddc84' : g > 0.65 ? '#ffd21f' : '#e10a2a';
+      const [cls, label, text] = t < 70 ? ['cold', 'Too cold', 'The rubber is hard and glassy. The car slides, and drivers can lock wheels or spin. This is why the formation lap and out-laps are so important.']
+        : t < 90 ? ['warm', 'Warming up', 'Getting there. Grip is building as the rubber softens.']
+        : t <= 110 ? ['ok', 'In the window', 'Perfect: the rubber is soft and sticky. This is where drivers want to be all the time.']
+        : t <= 125 ? ['warm', 'Running hot', 'Grip is fading. Push too hard here and the tyre starts to wear much faster.']
+        : ['hot', 'Overheating', 'The surface is cooking. Grip drops away, and the tyre can blister. Drivers have to back off to cool it down.'];
+      st.className = cls; st.textContent = label; txt.textContent = text;
+    }
+    s.addEventListener('input', upd); upd();
+  })();
+  </script>
+</body>
+</html>

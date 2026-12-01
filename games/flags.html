@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game: Marshal Post</title>
+  <meta name="description" content="Race past the marshal posts and react to every flag the right way, fast. Learn what each F1 flag means.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .fl-arena { min-height: 460px; --spd: .25s; background: linear-gradient(#0d0d14 0%, #141420 55%, #0b0b10 100%); }
+    .fl-sky { position: absolute; inset: 0 0 42% 0; background: repeating-linear-gradient(90deg, transparent 0 120px, #ffffff05 120px 122px); }
+    .fl-road { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(#1b1b22, #0a0a0e); }
+    .fl-road::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--red) 0 40px, #eee 40px 80px); animation: kerb var(--spd) linear infinite; }
+    .fl-road::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: repeating-linear-gradient(90deg, #ffffff30 0 50px, transparent 50px 110px); animation: dash var(--spd) linear infinite; }
+    .fl-arena.stopped .fl-road::before, .fl-arena.stopped .fl-road::after { animation-play-state: paused; }
+
+    .fl-hud { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; justify-content: space-between; gap: 12px; z-index: 3; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .fl-hud b { display: block; font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+    .fl-hud span { font-size: .75rem; color: var(--muted); }
+    .fl-hud .r { text-align: right; }
+    .fl-timer { position: absolute; left: 16px; right: 16px; top: 72px; height: 6px; border-radius: 3px; background: #1c1c26; overflow: hidden; z-index: 3; }
+    .fl-timer i { display: block; height: 100%; width: 100%; background: #3ddc84; transform-origin: left; }
+
+    /* marshal post */
+    .post { position: absolute; left: 100%; bottom: 40%; width: 150px; z-index: 2; pointer-events: none; }
+    .post .hut { position: absolute; left: 34px; bottom: 0; width: 84px; height: 58px; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(135deg, #f26a00 0 14px, #f4f4f4 14px 28px); border: 2px solid #222; }
+    .post .hut::before { content: ''; position: absolute; left: 10px; right: 10px; top: 10px; height: 16px; border-radius: 3px; background: #0d0d14; }
+    .post .hut::after { content: ''; position: absolute; left: -8px; right: -8px; top: -8px; height: 10px; border-radius: 3px; background: #222; }
+    .post .marshal { position: absolute; left: 62px; bottom: 58px; width: 26px; height: 40px; }
+    .post .marshal::before { content: ''; position: absolute; left: 5px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #e8c8a8; box-shadow: inset 0 5px 0 #f26a00; }
+    .post .marshal::after { content: ''; position: absolute; left: 0; top: 15px; width: 26px; height: 26px; border-radius: 8px 8px 0 0; background: #f26a00; }
+    .post .flagpole { position: absolute; bottom: 82px; width: 4px; height: 92px; border-radius: 2px; background: #cfcfd6; transform-origin: bottom center; }
+    .post .flagpole.p1 { left: 84px; transform: rotate(14deg); }
+    .post .flagpole.p2 { left: 58px; transform: rotate(-14deg); }
+    .post .flagpole svg { position: absolute; top: 0; left: 4px; width: 76px; height: 52px; transform-origin: left center; animation: wave .45s ease-in-out infinite alternate; filter: drop-shadow(0 3px 4px #0008); }
+    .post .flagpole.p2 svg { left: auto; right: 4px; transform: scaleX(-1); animation-name: wave2; }
+    .post .board { position: absolute; left: 22px; bottom: 76px; width: 108px; height: 64px; display: grid; place-items: center; border: 4px solid #111; border-radius: 6px; background: #ffd21f; color: #111; font-family: var(--display); font-weight: 800; font-size: 2rem; letter-spacing: .04em; box-shadow: 0 4px 10px #0008; }
+    .post .board::after { content: ''; position: absolute; left: 50%; bottom: -24px; width: 4px; height: 20px; margin-left: -2px; background: #cfcfd6; }
+    @keyframes wave { from { transform: skewY(-5deg) scaleX(.94); } to { transform: skewY(5deg) scaleX(1); } }
+    @keyframes wave2 { from { transform: scaleX(-1) skewY(-5deg) scaleX(.94); } to { transform: scaleX(-1) skewY(5deg) scaleX(1); } }
+
+    /* your car, seen from behind */
+    .fl-car { position: absolute; left: 50%; bottom: 6%; width: min(46%, 260px); transform: translateX(-50%); z-index: 2; transition: transform .3s; }
+    .fl-car svg { display: block; width: 100%; }
+    .fl-car .rain { animation: blink 1s steps(2) infinite; }
+    .fl-arena.caution .fl-car .rain { animation-duration: .4s; }
+    @keyframes blink { 50% { opacity: .15; } }
+    .fl-arena.drift .fl-car { transform: translateX(calc(-50% + 70px)); }
+
+    /* feedback + options */
+    .fl-feedback { position: absolute; left: 16px; right: 16px; top: 92px; z-index: 3; text-align: center; font-family: var(--display); font-weight: 800; font-size: clamp(1.3rem, 3.4vw, 1.9rem); text-transform: uppercase; min-height: 1.2em; }
+    .fl-feedback.good { color: #3ddc84; }
+    .fl-feedback.bad { color: var(--red-2); }
+    .fl-feedback small { display: block; margin-top: .3rem; font-family: 'Barlow', sans-serif; font-weight: 500; font-size: clamp(.95rem, 2vw, 1.05rem); text-transform: none; color: #e6e6ec; }
+    .fl-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 560px) { .fl-opts { grid-template-columns: 1fr; } }
+    .fl-opts button { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-align: left; font-weight: 600; font-size: 1rem; transition: border-color .15s, background .15s; }
+    .fl-opts button:hover:not(:disabled) { border-color: var(--muted); }
+    .fl-opts button kbd { flex: none; }
+    .fl-opts button.right { background: #0f7a3a; border-color: #0f7a3a; }
+    .fl-opts button.wrong { border-color: var(--red); background: #e10a2a22; }
+    .fl-opts button:disabled { cursor: default; }
+    .fl-opts:empty::before { content: 'Your reactions will appear here when a flag is shown.'; grid-column: 1 / -1; color: var(--muted); font-size: .95rem; padding: 18px 4px; }
+
+    .missed { list-style: none; display: grid; gap: 6px; text-align: left; max-width: 480px; margin: 0 auto; }
+    .missed li { display: flex; gap: 10px; align-items: center; font-size: .92rem; color: #d4d4db; }
+    .missed svg { flex: none; width: 36px; height: 24px; border-radius: 2px; }
+
+    /* legend */
+    .legend { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin-top: 1rem; }
+    .legend div { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .legend svg { flex: none; width: 54px; height: 36px; border-radius: 3px; }
+    .legend b { display: block; font-size: .95rem; }
+    .legend span { color: var(--muted); font-size: .85rem; line-height: 1.35; }
+  </style>
+</head>
+<body class="game" data-id="game-flags" data-root="../">
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <main class="game-wrap">
+    <p class="kicker">Game</p>
+    <h1>Marshal <em>post</em></h1>
+    <p class="lead">Around every track, <strong>marshals</strong> wave flags to warn drivers about what's ahead. You're on a lap and the posts are flashing past. When a flag appears, <strong>react the right way, fast</strong>. A quick, correct reaction scores the most points.</p>
+    <div class="keys-hint"><span>Tap a reaction, or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></span></div>
+
+    <div class="arena fl-arena stopped" id="arena">
+      <div class="fl-sky"></div>
+      <div class="fl-road"></div>
+      <div class="fl-hud">
+        <div><b id="count">0/12</b><span>flags</span></div>
+        <div class="r"><b id="speed">0</b><span>km/h</span></div>
+        <div class="r"><b id="score">0</b><span>points</span></div>
+      </div>
+      <div class="fl-timer"><i id="timer"></i></div>
+      <div class="fl-feedback" id="feedback" aria-live="polite"></div>
+      <div class="post" id="post"></div>
+      <div class="fl-car" aria-hidden="true">
+        <svg viewBox="0 0 220 120">
+          <rect x="8" y="58" width="44" height="58" rx="8" fill="#111"/>
+          <rect x="168" y="58" width="44" height="58" rx="8" fill="#111"/>
+          <rect x="12" y="64" width="36" height="4" fill="#e10a2a" opacity=".8"/>
+          <rect x="172" y="64" width="36" height="4" fill="#e10a2a" opacity=".8"/>
+          <path d="M60 112 L72 52 L148 52 L160 112 Z" fill="#d10f2f"/>
+          <path d="M80 52 L94 18 L126 18 L140 52 Z" fill="#a50c25"/>
+          <circle cx="110" cy="40" r="13" fill="#ffd21f"/>
+          <path d="M92 40 Q110 14 128 40" stroke="#161616" stroke-width="5" fill="none"/>
+          <rect x="34" y="10" width="152" height="12" rx="3" fill="#d10f2f"/>
+          <rect x="34" y="24" width="152" height="8" rx="2" fill="#111"/>
+          <rect x="30" y="6" width="8" height="40" fill="#111"/><rect x="182" y="6" width="8" height="40" fill="#111"/>
+          <path d="M62 104 L158 104 L152 118 L68 118 Z" fill="#141414"/>
+          <rect class="rain" x="102" y="96" width="16" height="8" rx="2" fill="#ff2a3a"/>
+        </svg>
+      </div>
+
+      <div class="overlay" id="intro">
+        <h3>12 flags. One lap.</h3>
+        <p>Watch the marshal posts on the right. You have about 3 seconds to react to each flag. Check the flag guide below the track if you need a reminder.</p>
+        <button class="btn btn-primary" id="start">Start the lap ▸</button>
+      </div>
+      <div class="overlay" id="result" hidden>
+        <h3>Chequered flag!</h3>
+        <div class="big" id="r-score"></div>
+        <p id="r-text"></p>
+        <ul class="missed" id="r-missed"></ul>
+        <p class="small" id="r-best"></p>
+        <button class="btn btn-primary" id="again">↺ Drive again</button>
+      </div>
+    </div>
+
+    <div class="fl-opts" id="opts"></div>
+
+    <h2>The flag <em>guide</em></h2>
+    <p class="lead">Every flag a driver might see during a race, and what it means.</p>
+    <div class="legend" id="legend"></div>
+
+    <div class="next-row">
+      <a class="btn btn-ghost" data-guide-prev></a>
+      <a class="btn btn-primary" data-guide-next></a>
+    </div>
+  </main>
+
+  <script src="../assets/js/audio.js"></script>
+  <script src="../assets/js/guide.js"></script>
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const arena = $('arena'), post = $('post'), opts = $('opts'), fb = $('feedback'), timerBar = $('timer');
+
+    /* ---------- the flags (meanings follow the F1 sporting regulations) ---------- */
+    const FLAGS = {
+      yellow:    { name: 'Single waved yellow', action: 'lift', meaning: 'Danger ahead: slow down, no overtaking.', pool: ['stop-ready', 'go', 'letby', 'pitlane', 'warning', 'cooldown'] },
+      double:    { name: 'Double waved yellow', action: 'stop-ready', two: true, meaning: 'Great danger: slow right down and be ready to stop. No overtaking.', pool: ['lift', 'go', 'letby', 'pitlane', 'cooldown'] },
+      green:     { name: 'Green', action: 'go', meaning: 'Track clear: back to racing.', pool: ['lift', 'letby', 'pitlane', 'warning', 'cooldown'] },
+      blue:      { name: 'Blue', action: 'letby', meaning: "You're about to be lapped: let the faster car past.", pool: ['go', 'lift', 'warning', 'pitlane', 'pit-problem'] },
+      red:       { name: 'Red', action: 'pitlane', meaning: 'Session stopped: slow down and return to the pit lane. No overtaking.', pool: ['lift', 'go', 'cooldown', 'letby'] },
+      chequered: { name: 'Chequered', action: 'cooldown', meaning: 'End of the race or session.', pool: ['go', 'pitlane', 'letby', 'warning'] },
+      bw:        { name: 'Black and white', action: 'warning', meaning: 'A warning for unsporting behaviour.', pool: ['dsq', 'letby', 'go', 'pit-problem'] },
+      meatball:  { name: 'Black with orange circle', action: 'pit-problem', meaning: 'Your car has a mechanical problem: come into the pits.', pool: ['dsq', 'warning', 'letby', 'go'] },
+      black:     { name: 'Black', action: 'dsq', meaning: "You've been disqualified: return to the pits.", pool: ['warning', 'pit-problem', 'go', 'letby'] },
+      oil:       { name: 'Red and yellow stripes', action: 'slippery', meaning: 'Slippery surface ahead, such as oil or water.', pool: ['go', 'letby', 'warning', 'cooldown', 'pit-problem'] },
+      white:     { name: 'White', action: 'slowcar', meaning: 'Slow-moving vehicle ahead, such as a recovery truck.', pool: ['go', 'letby', 'cooldown', 'warning', 'pitlane'] },
+      sc:        { name: 'SC board', board: 'SC', action: 'sc', meaning: 'Safety car deployed: slow down, no overtaking, queue up behind it.', pool: ['go', 'letby', 'pitlane', 'cooldown', 'warning'] },
+      vsc:       { name: 'VSC board', board: 'VSC', action: 'vsc', meaning: 'Virtual safety car: everyone slows to a set speed. No overtaking.', pool: ['go', 'letby', 'cooldown', 'warning', 'pit-problem'] },
+    };
+    const ACTIONS = {
+      lift: ['Lift off, no overtaking', 220],
+      'stop-ready': ['Slow right down, be ready to stop', 110],
+      go: ['Back to full speed', 310],
+      letby: ['Let the faster car past', 250],
+      pitlane: ['Stop racing and head to the pit lane', 80],
+      cooldown: ['Race over: cool-down lap', 150],
+      warning: ['Take the warning, drive cleaner', 290],
+      'pit-problem': ['Pit this lap, the car has a problem', 200],
+      dsq: ["You're out: return to the pits", 80],
+      slippery: ['Careful: slippery track ahead', 210],
+      slowcar: ['Careful: slow vehicle ahead', 190],
+      sc: ['Slow down and queue behind the safety car', 160],
+      vsc: ['Slow to the set speed, hold position', 140],
+    };
+    const CAUTION = ['yellow', 'double', 'sc', 'vsc'];
+
+    function flagSVG(key) {
+      const f = FLAGS[key];
+      const inner = {
+        yellow: '<rect width="60" height="40" fill="#ffd21f"/>',
+        double: '<rect width="60" height="40" fill="#ffd21f"/>',
+        green: '<rect width="60" height="40" fill="#1fa34a"/>',
+        blue: '<rect width="60" height="40" fill="#2a7bff"/>',
+        red: '<rect width="60" height="40" fill="#e10a2a"/>',
+        chequered: '<rect width="60" height="40" fill="#fff"/>' + Array.from({ length: 24 }, (_, i) => {
+          const x = i % 6, y = Math.floor(i / 6);
+          return (x + y) % 2 ? '' : `<rect x="${x * 10}" y="${y * 10}" width="10" height="10" fill="#111"/>`;
+        }).join(''),
+        bw: '<rect width="60" height="40" fill="#fff"/><polygon points="0,0 60,0 0,40" fill="#111"/>',
+        meatball: '<rect width="60" height="40" fill="#111"/><circle cx="30" cy="20" r="11" fill="#ff8a00"/>',
+        black: '<rect width="60" height="40" fill="#111"/>',
+        oil: Array.from({ length: 6 }, (_, i) => `<rect x="${i * 10}" width="10" height="40" fill="${i % 2 ? '#ffd21f' : '#e10a2a'}"/>`).join(''),
+        white: '<rect width="60" height="40" fill="#f4f4f4"/>',
+        sc: '<rect width="60" height="40" fill="#ffd21f"/><text x="30" y="27" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="18" fill="#111">SC</text>',
+        vsc: '<rect width="60" height="40" fill="#ffd21f"/><text x="30" y="27" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="16" fill="#111">VSC</text>',
+      }[key];
+      return `<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true">${inner}<rect width="60" height="40" fill="none" stroke="#ffffff33" stroke-width="1"/></svg>`;
+    }
+
+    /* ---------- legend ---------- */
+    $('legend').innerHTML = Object.entries(FLAGS).map(([k, f]) =>
+      `<div>${flagSVG(k)}<p><b>${f.name}</b><span>${f.meaning}</span></p></div>`).join('');
+
+    /* ---------- game state ---------- */
+    const TIME = 3000, PER_LAP = 12;
+    let seq = [], i = 0, score = 0, correct = 0, missed = [], state = 'idle', shownAt = 0, raf = 0, choices = [], postAnim = null, timeouts = [];
+    let best = null;
+    try { best = parseInt(localStorage.getItem('f1-flags-best'), 10) || null; } catch (e) {}
+
+    const later = (fn, ms) => timeouts.push(setTimeout(fn, ms));
+    const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+
+    function buildLap() {
+      const pool = shuffle(['yellow', 'double', 'blue', 'red', 'bw', 'meatball', 'black', 'oil', 'white', 'sc', 'vsc']).slice(0, PER_LAP - 2);
+      const firstCaution = pool.findIndex(k => CAUTION.includes(k));
+      pool.splice(firstCaution + 1, 0, 'green');     // green flag follows a caution period
+      pool.push('chequered');                         // the lap always ends at the flag
+      return pool;
+    }
+
+    function setSpeed(v) {
+      $('speed').textContent = v;
+      arena.style.setProperty('--spd', (0.25 * 310 / Math.max(v, 60)).toFixed(2) + 's');
+    }
+
+    function hud() {
+      $('count').textContent = `${Math.min(i + 1, PER_LAP)}/${PER_LAP}`;
+      $('score').textContent = score;
+    }
+
+    function start() {
+      Sound.init();
+      timeouts.forEach(clearTimeout); timeouts = [];
+      seq = buildLap(); i = 0; score = 0; correct = 0; missed = [];
+      $('intro').hidden = true; $('result').hidden = true;
+      arena.classList.remove('stopped', 'caution', 'drift');
+      setSpeed(300); hud();
+      fb.textContent = ''; fb.className = 'fl-feedback';
+      later(nextFlag, 1200);
+    }
+
+    function nextFlag() {
+      if (i >= seq.length) return finish();
+      const key = seq[i], f = FLAGS[key];
+      hud();
+      post.innerHTML = '<div class="hut"></div><div class="marshal"></div>' + (f.board
+        ? `<div class="board">${f.board}</div>`
+        : `<div class="flagpole p1">${flagSVG(key)}</div>` + (f.two ? `<div class="flagpole p2">${flagSVG(key)}</div>` : ''));
+      const W = arena.clientWidth;
+      if (postAnim) postAnim.cancel();
+      postAnim = post.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-W * 0.38}px)` }],
+        { duration: 550, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+
+      choices = shuffle([f.action, ...shuffle([...f.pool]).slice(0, 3)]);
+      opts.innerHTML = choices.map((a, k) => `<button data-a="${a}"><kbd>${k + 1}</kbd>${ACTIONS[a][0]}</button>`).join('');
+      opts.querySelectorAll('button').forEach(b => b.onclick = () => answer(b.dataset.a));
+
+      state = 'asking';
+      shownAt = performance.now();
+      (function tick(now) {
+        if (state !== 'asking') return;
+        const left = Math.max(0, 1 - (now - shownAt) / TIME);
+        timerBar.style.transform = `scaleX(${left})`;
+        timerBar.style.background = left > .5 ? '#3ddc84' : left > .2 ? '#ff8a00' : '#e10a2a';
+        if (left === 0) return answer(null);
+        raf = requestAnimationFrame(tick);
+      })(shownAt);
+    }
+
+    function answer(a) {
+      if (state !== 'asking') return;
+      state = 'feedback';
+      cancelAnimationFrame(raf);
+      const key = seq[i], f = FLAGS[key], ok = a === f.action;
+      const left = Math.max(0, 1 - (performance.now() - shownAt) / TIME);
+      opts.querySelectorAll('button').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.a === f.action) b.classList.add('right');
+        else if (b.dataset.a === a) b.classList.add('wrong');
+      });
+      if (ok) {
+        const pts = 100 + Math.round(200 * left);
+        score += pts; correct++;
+        fb.className = 'fl-feedback good';
+        fb.innerHTML = `${left > .66 ? 'Lightning quick!' : left > .33 ? 'Good reaction' : 'Just in time'} +${pts}<small>${f.meaning}</small>`;
+        Sound.beep();
+      } else {
+        missed.push(key);
+        fb.className = 'fl-feedback bad';
+        fb.innerHTML = `${a === null ? 'Too slow!' : 'Penalty!'}<small>${f.name}: ${f.meaning}</small>`;
+        Sound.clunk(0.5);
+      }
+      setSpeed(ACTIONS[f.action][1]);
+      arena.classList.toggle('caution', CAUTION.includes(key) || key === 'oil' || key === 'white');
+      arena.classList.toggle('drift', key === 'blue');
+      hud();
+
+      later(() => {
+        const W = arena.clientWidth;
+        if (postAnim) postAnim.cancel();
+        postAnim = post.animate([{ transform: `translateX(${-W * 0.38}px)` }, { transform: `translateX(${-W - 200}px)` }],
+          { duration: 600, easing: 'ease-in', fill: 'forwards' });
+        fb.textContent = ''; fb.className = 'fl-feedback';
+        opts.innerHTML = '';
+        timerBar.style.transform = 'scaleX(1)';
+        timerBar.style.background = '#3ddc84';
+        arena.classList.remove('drift');
+        if (key !== 'chequered') setSpeed(key === 'green' ? 310 : 290);
+        i++;
+        later(nextFlag, 700 + Math.random() * 900);
+      }, ok ? 1500 : 2600);
+    }
+
+    function finish() {
+      state = 'idle';
+      arena.classList.add('stopped');
+      arena.classList.remove('caution');
+      setSpeed(0);
+      const max = PER_LAP * 300;
+      $('r-score').textContent = score;
+      $('r-text').textContent = `${correct} of ${PER_LAP} flags handled correctly. ` + (
+        correct === PER_LAP ? 'Flawless. Race control has nothing to say to you.'
+        : correct >= 9 ? 'A clean race, apart from a couple of moments.'
+        : correct >= 6 ? 'The stewards would like a word after the race.'
+        : 'Maybe spend a little time with the flag guide before the next lap.');
+      $('r-missed').innerHTML = missed.length
+        ? missed.map(k => `<li>${flagSVG(k)}<span><b>${FLAGS[k].name}:</b> ${FLAGS[k].meaning}</span></li>`).join('')
+        : '';
+      if (!best || score > best) { best = score; try { localStorage.setItem('f1-flags-best', score); } catch (e) {} }
+      $('r-best').textContent = `Your best: ${best} points (maximum possible: ${max})`;
+      $('result').hidden = false;
+    }
+
+    $('start').onclick = start;
+    $('again').onclick = start;
+    addEventListener('keydown', e => {
+      if (state === 'asking' && /^[1-4]$/.test(e.key)) {
+        const a = choices[+e.key - 1];
+        if (a) { e.preventDefault(); answer(a); }
+      }
+    });
+    timerBar.style.transform = 'scaleX(1)';
+  })();
+  </script>
+</body>
+</html>

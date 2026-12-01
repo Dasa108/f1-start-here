@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This Season | F1 Start Here</title>
+  <meta name="description" content="A beginner's guide to Formula 1: the current season live, with the next race, standings and calendar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="chapter" data-id="season" data-root="../">
+  <div class="progress"></div>
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <!-- 1 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker pop" data-guide-kicker></p>
+      <h2 class="pop" style="--i:1">The <span data-season>current</span> <em>season</em></h2>
+      <p class="pop" style="--i:2">History is still being written. The standings, results and calendar in this chapter come from <strong>Jolpica</strong>, a free, community-run F1 results database. It's usually updated soon after each race but can lag behind, so check the line below to see how recent the data is.</p>
+      <p class="data-src pop" style="--i:3" id="src">Loading the latest data…</p>
+      <button class="btn btn-primary pop" style="--i:4" data-next>Show me →</button>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Tune in</p>
+      <h2>Next <em>race</em></h2>
+      <div id="next-race"><p class="loading">Loading…</p></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Latest result</p>
+      <h2 id="last-title">Last <em>race</em></h2>
+      <div id="last-race"><p class="loading">Loading…</p></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Drivers' Championship</p>
+      <h2>Who's <em>leading?</em></h2>
+      <div id="title-box" class="title-box" hidden></div>
+      <div class="standings" id="drivers"><p class="loading">Loading…</p></div>
+      <button class="link" id="show-all" hidden style="margin-top:.8rem">Show all drivers</button>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Constructors' Championship</p>
+      <h2>The <em>teams</em></h2>
+      <p>Remember: both drivers' points add together. This table decides the team title and the prize money.</p>
+      <div class="standings" id="teams"><p class="loading">Loading…</p></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Calendar</p>
+      <h2>The <em>world tour</em></h2>
+      <p class="note">Times are shown in your local time zone. <span class="tag">SPRINT</span> means there's also a short sprint race that weekend.</p>
+      <div class="race-grid" id="calendar"><p class="loading">Loading…</p></div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Becoming a fan</p>
+      <h2>How to <em>follow along</em></h2>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <div class="card pop" style="--i:0"><h3>🏎️ Pick a driver</h3><p>Choose a driver or team to cheer for. It could be the leader, an underdog or a rookie. Races are far more exciting when you care how one car does.</p></div>
+        <div class="card pop" style="--i:1"><h3>⏱️ Watch qualifying too</h3><p>Saturday's qualifying is short and intense, and it decides the grid. It's a great way into a race weekend.</p></div>
+        <div class="card pop" style="--i:2"><h3>👀 Watch the battles</h3><p>The leader is often alone. The real action is usually further back, in fights over 5th or 10th place, pit stop gambles and undercuts.</p></div>
+        <div class="card pop" style="--i:3"><h3>📺 Find a broadcast</h3><p>Who shows F1 depends on your country. Check which channel has the rights where you live. F1 also has its own streaming service in many countries.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker pop">The end of the guide</p>
+      <h2 class="pop" style="--i:1">You're <em>ready.</em></h2>
+      <p class="pop" style="--i:2">You know what F1 is, how a weekend works, why strategy matters, what drivers go through, who the legends are and what's happening right now. That's more than most people know when they watch their first race.</p>
+      <p class="pop" style="--i:3"><strong>See you at lights out.</strong> 🏁 And if you want to know how it all really works, the deep-dive chapters are next.</p>
+      <div class="actions pop" style="--i:4;justify-content:flex-start">
+        <a class="btn btn-primary" href="../index.html#chapters">Back to the start</a>
+        <a class="btn btn-ghost" data-guide-next></a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <button id="prev" class="btn btn-ghost">← Back</button>
+    <div class="dots"></div>
+    <button id="next" class="btn btn-primary" data-finish="">Next →</button>
+  </nav>
+
+  <script src="../assets/js/guide.js"></script>
+  <script src="../assets/js/slides.js"></script>
+  <script src="../assets/js/season.js"></script>
+</body>
+</html>

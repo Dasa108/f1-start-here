@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Start & the Race | F1 Start Here</title>
+  <meta name="description" content="A beginner's guide to Formula 1: the formation lap, the start, lap one, and how a race ends.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="chapter" data-id="race" data-root="../">
+  <div class="progress"></div>
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker pop" data-guide-kicker></p>
+      <h2 class="pop" style="--i:1">The start &amp; <em>the race</em></h2>
+      <p class="pop" style="--i:2">Sunday is what everything builds up to. Here's how a Grand Prix unfolds, from the grid to the podium.</p>
+      <button class="btn btn-primary pop" style="--i:3" data-next>Let's go →</button>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Before the start</p>
+      <h2>Lining up <em>on the grid</em></h2>
+      <p>The cars line up in their qualifying order, two by two, in marked boxes on the grid. Then they set off on a slow <strong>formation lap</strong>.</p>
+      <p>You'll see drivers weaving from side to side and braking hard. They're heating up their tyres and brakes, which work much better hot. Then everyone pulls back into their grid box.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">The start</p>
+      <h2>Five red lights. <em>Lights out.</em></h2>
+      <div class="visual">
+        <div class="lights" style="position:relative;inset:auto;justify-content:flex-start" aria-hidden="true">
+          <div class="light-col on"><span></span><span></span></div>
+          <div class="light-col on"><span></span><span></span></div>
+          <div class="light-col on"><span></span><span></span></div>
+          <div class="light-col on"><span></span><span></span></div>
+          <div class="light-col on"><span></span><span></span></div>
+        </div>
+      </div>
+      <p>After a <strong>formation lap</strong> the cars line up on the grid in their qualifying order. Five red lights come on, one per second, and after a random pause they <strong>all go out</strong>. That's the start.</p>
+      <p>Move before the lights go out and it's a <strong>jump start</strong>, which means a penalty. The best drivers react in about <strong>0.2 seconds</strong>, and the first corner is often where races are won and lost.</p>
+      <p class="note">🎮 You can test your own reaction time after this chapter.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Lap one</p>
+      <h2>The most chaotic <em>lap</em></h2>
+      <p>Twenty-two cars charge into the first corner side by side, all braking at once. This is where many races are won and lost: drivers gain places with a great start, or lose them in contact.</p>
+      <p>The cars are at their heaviest, with a full fuel tank, and their tyres aren't fully warm yet. Watch the timing tower after lap one to see who gained and who lost.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">The race</p>
+      <h2>The long <em>game</em></h2>
+      <div class="visual grid">
+      <div class="card stat pop" style="--i:0"><b>~305 km</b><span>race distance, usually 50 to 70 laps</span></div>
+      <div class="card stat pop" style="--i:1"><b>~90 min</b><span>typical race time</span></div>
+      <div class="card stat pop" style="--i:2"><b>2 hours</b><span>maximum race time</span></div>
+      </div>
+      <p>After the start, a race becomes a game of patience: looking after the tyres, saving energy, choosing when to stop for new tyres, and attacking at the right moment.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">When things go wrong</p>
+      <h2>Not everyone <em>finishes</em></h2>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card pop" style="--i:0"><h3>💥 Crashes</h3><p>A crash can bring out the safety car or even stop the race (more on that in the flags chapter).</p></div>
+      <div class="card pop" style="--i:1"><h3>🔧 Retirements</h3><p>A car that stops with a problem is a <strong>DNF</strong>: Did Not Finish. It scores nothing.</p></div>
+      <div class="card pop" style="--i:2"><h3>🔵 Lapped cars</h3><p>Slower cars can be caught and passed by the leaders. They're a full lap down.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">The finish</p>
+      <h2>The chequered <em>flag</em></h2>
+      <p>When the leader completes the full distance, the <strong>chequered flag</strong> is waved. Everyone behind finishes as they cross the line for the last time.</p>
+      <p>Then comes a slow cool-down lap, and the top three go up onto the <strong>podium</strong>. The winning driver's national anthem plays, then the winning team's, and the champagne comes out.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-upnext></section>
+
+  <nav class="nav">
+    <button id="prev" class="btn btn-ghost">← Back</button>
+    <div class="dots"></div>
+    <button id="next" class="btn btn-primary" data-finish="">Next →</button>
+  </nav>
+
+  <script src="../assets/js/guide.js"></script>
+  <script src="../assets/js/slides.js"></script>
+</body>
+</html>

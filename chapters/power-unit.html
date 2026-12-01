@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The F1 Power Unit | F1 Start Here</title>
+  <meta name="description" content="A deep dive into the Formula 1 power unit: the 2026 hybrid V6, the electric motor and battery, energy recovery, sustainable fuel and engine limits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="chapter" data-id="power-unit" data-root="../">
+  <div class="progress"></div>
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker pop" data-guide-kicker></p>
+      <h2 class="pop" style="--i:1">The F1 <em>power unit</em></h2>
+      <p class="pop" style="--i:2">F1 doesn't call it an engine. Now that you know how an engine works, here's what else is packed in behind the driver.</p>
+      <button class="btn btn-primary pop" style="--i:3" data-next>Let's go →</button>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">The parts</p>
+      <h2>More than <em>an engine</em></h2>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card pop" style="--i:0"><h3>V6 turbo engine</h3><p>A 1.6-litre V6 with a turbocharger, the size of a small family car's engine.</p></div>
+      <div class="card pop" style="--i:1"><h3>Electric motor (MGU-K)</h3><p>Connected to the drivetrain. It drives the car and recovers energy under braking.</p></div>
+      <div class="card pop" style="--i:2"><h3>Battery</h3><p>Called the Energy Store. It holds the recovered energy until it's needed.</p></div>
+      <div class="card pop" style="--i:3"><h3>Control electronics</h3><p>Decide, thousands of times a second, where the energy goes.</p></div>
+      </div>
+      <p class="note">MGU-K stands for Motor Generator Unit, Kinetic. Until 2025 there was also an MGU-H, which recovered energy from the turbo. It was dropped for 2026.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">2026</p>
+      <h2>Half <em>and half</em></h2>
+      <p>The 2026 rules made the electric side far more powerful. Roughly:</p>
+      <div class="visual bars">
+        <div class="bar-row"><span>V6 engine</span><div class="track-bar"><div class="fill" style="width:53%;background:#ff8a00"></div></div><b>~400 kW</b></div>
+        <div class="bar-row pro"><span>Electric motor</span><div class="track-bar"><div class="fill" style="width:47%"></div></div><b>up to 350 kW</b></div>
+      </div>
+      <p>Together that's about <strong>1,000 horsepower</strong>, with nearly half of it electric when the battery is fully deployed.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Energy flow</p>
+      <h2>Where the energy <em>goes</em></h2>
+      <div class="visual pu" id="pu" data-mode="accel">
+        <div class="pu-modes">
+          <button class="btn btn-primary" data-mode="accel">Accelerating</button>
+          <button class="btn btn-ghost" data-mode="brake">Braking</button>
+        </div>
+        <div class="pu-grid">
+          <div class="node n-fuel">⛽ Fuel tank</div><div class="arrow a-fuel"></div><div class="node n-ice">V6 turbo engine</div><div class="arrow a-ice"></div>
+          <div class="node n-bat">🔋 Battery</div><div class="arrow a-bat"></div><div class="node n-mgu">Electric motor<small>MGU-K</small></div><div class="arrow a-mgu"></div>
+          <div class="node n-wheels">Rear wheels</div>
+        </div>
+        <p class="explain-small" id="pu-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Strategy</p>
+      <h2>Energy <em>management</em></h2>
+      <p>The battery is small, and it can't power the motor at full strength for a whole lap. So the car's software, the engineers and the driver all decide <strong>where to spend the energy</strong>: out of a slow corner, on the longest straight, or saved for an attack.</p>
+      <p>Drivers sometimes lift off the throttle early before a corner to harvest more energy. You'll hear it called <strong>"lift and coast"</strong>. Run out of charge and you're suddenly slow on the straight, an easy target.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Fuel</p>
+      <h2>Sustainable <em>fuel</em></h2>
+      <p>Since 2026, F1 cars run on <strong>fully sustainable fuel</strong>, made from sources like waste materials and captured carbon rather than crude oil. It's designed to work in normal engines too.</p>
+      <p>The amount of energy a car can use from its fuel is strictly limited, which pushes engineers to squeeze every bit of efficiency out of it.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Reliability</p>
+      <h2>Built to <em>last</em></h2>
+      <p>Each driver may only use a limited number of each power unit part over the whole season. Every engine has to survive several race weekends at full power.</p>
+      <p>Use one more than allowed and the driver takes a <strong>grid penalty</strong>, starting further back. Teams often take these penalties at tracks where overtaking is easier.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Manufacturers</p>
+      <h2>Who makes <em>them</em></h2>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="card pop" style="--i:0"><h3>Mercedes</h3><p>Supplies Mercedes, McLaren, Williams and Alpine</p></div>
+      <div class="card pop" style="--i:1"><h3>Ferrari</h3><p>Supplies Ferrari, Haas and Cadillac</p></div>
+      <div class="card pop" style="--i:2"><h3>Red Bull Ford</h3><p>New for 2026. Supplies Red Bull and Racing Bulls</p></div>
+      <div class="card pop" style="--i:3"><h3>Honda</h3><p>Supplies Aston Martin</p></div>
+      <div class="card pop" style="--i:4"><h3>Audi</h3><p>New for 2026. Builds its own car and engine</p></div>
+      </div>
+      <p>Car makers join F1 partly because this hybrid and fuel technology is the same kind they want to put in road cars.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-upnext></section>
+
+  <nav class="nav">
+    <button id="prev" class="btn btn-ghost">← Back</button>
+    <div class="dots"></div>
+    <button id="next" class="btn btn-primary" data-finish="">Next →</button>
+  </nav>
+
+  <script src="../assets/js/guide.js"></script>
+  <script src="../assets/js/slides.js"></script>
+  <script>
+  (() => {
+    const pu = document.getElementById('pu'); if (!pu) return;
+    const T = {
+      accel: 'Flat out: fuel burns in the V6 to drive the rear wheels, while the battery feeds the electric motor, which pushes the wheels too. Both work together for around 1,000 horsepower.',
+      brake: 'Braking: the engine is off the throttle. The electric motor runs backwards as a generator, helping to slow the car, and sends that energy into the battery, ready for the next straight.',
+    };
+    const set = m => {
+      pu.dataset.mode = m;
+      pu.querySelectorAll('.pu-modes button').forEach(b => b.className = 'btn ' + (b.dataset.mode === m ? 'btn-primary' : 'btn-ghost'));
+      document.getElementById('pu-text').textContent = T[m];
+    };
+    pu.querySelectorAll('.pu-modes button').forEach(b => b.onclick = () => set(b.dataset.mode));
+    set('accel');
+  })();
+  </script>
+</body>
+</html>

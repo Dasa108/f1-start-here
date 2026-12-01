@@ -10,14 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body class="game">
+<body class="game" data-id="game-pit" data-root="../">
   <header class="ch-top">
     <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
-    <span class="ch-label">Interlude 2 · Pit stop</span>
+    <span class="ch-label"></span>
   </header>
 
   <main class="game-wrap">
-    <p class="kicker">Interlude · after Chapter 2</p>
+    <p class="kicker">Game</p>
     <h1>Box, box! <em>You're the crew.</em></h1>
     <p class="lead">A real stop takes around 20 people and about <strong>2 seconds</strong>. Here you're doing every job yourself: <strong>jack the car up</strong>, change all <strong>four tyres</strong> (tap each wheel 3 times: gun off, tyre off, new tyre on) and then <strong>release</strong> it. If you release it too early, that's an unsafe release and a penalty.</p>
     <div class="keys-hint">
@@ -82,11 +82,12 @@
     <p class="small" style="margin-top:1rem">The bars run from 0 to 10 seconds. A real crew has three people on each wheel working at the same time. You're one person doing all twelve wheel jobs, so anything under 4 seconds is very good.</p>
 
     <div class="next-row">
-      <a class="btn btn-ghost" href="../chapters/02-pit-stops.html">← Chapter 2</a>
-      <a class="btn btn-primary" href="../chapters/03-the-driver.html">Chapter 3: The driver →</a>
+      <a class="btn btn-ghost" data-guide-prev></a>
+      <a class="btn btn-primary" data-guide-next></a>
     </div>
   </main>
 
+  <script src="../assets/js/guide.js"></script>
   <script src="../assets/js/audio.js"></script>
   <script>
   (() => {
