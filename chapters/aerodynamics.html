@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aerodynamics & Downforce | F1 Start Here</title>
+  <meta name="description" content="A deep dive into Formula 1 aerodynamics: downforce, wings, the floor and ground effect, drag, porpoising and active aero.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aerodynamics & Downforce | F1 Start Here">
+  <meta property="og:description" content="A deep dive into Formula 1 aerodynamics: downforce, wings, the floor and ground effect, drag, porpoising and active aero.">
+  <meta property="og:image" content="https://dasa108.github.io/f1-start-here/assets/img/og-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A red and white open-wheel racing car at speed beneath glowing starting lights.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dasa108.github.io/f1-start-here/assets/img/og-share.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="chapter" data-id="aero" data-root="../">
+  <div class="progress"></div>
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker pop" data-guide-kicker></p>
+      <h2 class="pop" style="--i:1">Aerodynamics <em>&amp; downforce</em></h2>
+      <p class="pop" style="--i:2">An F1 car is shaped as much by air as by engineers. Here's how air pins it to the track, and why teams spend fortunes on it.</p>
+      <button class="btn btn-primary pop" style="--i:3" data-next>Let's go →</button>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">The basic idea</p>
+      <h2>Low pressure <em>below</em></h2>
+      <p>Air moving fast has lower pressure than air moving slowly. If you make air rush quickly <strong>under</strong> the car and slowly <strong>over</strong> it, the higher pressure on top pushes the car down onto the track.</p>
+      <p>That push is <strong>downforce</strong>. It doesn't add weight, so the car isn't slower on the straights, but it presses the tyres into the road and lets the car corner much faster.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Speed</p>
+      <h2>Faster means <em>more grip</em></h2>
+      <div class="visual temp">
+        <div class="temp-read"><b id="a-val">100</b> km/h</div>
+        <input type="range" id="a-slider" min="50" max="340" step="10" value="100" aria-label="Speed">
+        <div class="grip"><span>Downforce</span><div><i id="a-bar"></i></div></div>
+        <p class="explain-small" id="a-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Where it comes from</p>
+      <h2>Wings <em>&amp; the floor</em></h2>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card pop" style="--i:0"><h3>Front wing</h3><p>Creates downforce at the front and steers the air around the wheels and under the car.</p></div>
+      <div class="card pop" style="--i:1"><h3>Rear wing</h3><p>Downforce at the back, so the car stays stable when the driver brakes or accelerates.</p></div>
+      <div class="card pop" style="--i:2"><h3>The floor</h3><p>The biggest source. Since 2022, shaped tunnels underneath speed up the air and suck the car down. This is called <strong>ground effect</strong>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">The catch</p>
+      <h2>Downforce costs <em>drag</em></h2>
+      <p>Most things that create downforce also create <strong>drag</strong>, the air resistance that slows the car on the straights. Every track is a compromise:</p>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="card pop" style="--i:0"><h3>Monza, Las Vegas</h3><p>Long straights: small, flat wings for top speed.</p></div>
+      <div class="card pop" style="--i:1"><h3>Monaco, Hungary</h3><p>Slow and twisty: the biggest wings allowed, because top speed hardly matters.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Ground effect problems</p>
+      <h2>Porpoising <em>&amp; the plank</em></h2>
+      <p>When ground effect returned in 2022, some cars started <strong>porpoising</strong>: bouncing violently on the straights, as the floor sucked the car down, stalled, popped up, and sucked it down again. Drivers complained of back pain and blurred vision.</p>
+      <p>Running the car low makes more downforce, so teams want it as close to the ground as possible. A wooden <strong>plank</strong> under the car is checked after the race. If it's worn too thin, the car was too low and is disqualified, as happened to Lewis Hamilton and Charles Leclerc at the 2023 United States Grand Prix.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">2026</p>
+      <h2>Wings that <em>move</em></h2>
+      <p>The 2026 cars have <strong>active aerodynamics</strong>. On the straights, both the front and rear wings flatten to cut drag. Into the corners, they snap back to create downforce.</p>
+      <p>The new cars also produce less downforce overall than the cars before them, which makes them a bit more of a handful for the drivers.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-upnext></section>
+
+  <nav class="nav">
+    <button id="prev" class="btn btn-ghost">← Back</button>
+    <div class="dots"></div>
+    <button id="next" class="btn btn-primary" data-finish="">Next →</button>
+  </nav>
+
+  <script src="../assets/js/guide.js"></script>
+  <script src="../assets/js/ambient.js"></script>
+  <script src="../assets/js/slides.js"></script>
+  <script>
+  (() => {
+    const s = document.getElementById('a-slider'); if (!s) return;
+    function upd() {
+      const v = +s.value, f = Math.pow(v / 100, 2);
+      document.getElementById('a-val').textContent = v;
+      const b = document.getElementById('a-bar'); b.style.width = Math.min(100, (v / 340) ** 2 * 100) + '%'; b.style.background = '#27c2f4';
+      document.getElementById('a-text').textContent = v < 120
+        ? `About ${f.toFixed(1)}× the downforce of 100 km/h. In slow corners there's little downforce, so grip comes mostly from the tyres and suspension: "mechanical grip".`
+        : `About ${f.toFixed(1)}× the downforce of 100 km/h. Double the speed and you get four times the downforce. That's why F1 cars are most impressive in fast corners.`;
+    }
+    s.addEventListener('input', upd); upd();
+  })();
+  </script>
+</body>
+</html>

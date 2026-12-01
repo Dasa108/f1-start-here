@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brakes | F1 Start Here</title>
+  <meta name="description" content="A deep dive into Formula 1 brakes: carbon discs, extreme temperatures, energy recovery, lock-ups and brake balance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Brakes | F1 Start Here">
+  <meta property="og:description" content="A deep dive into Formula 1 brakes: carbon discs, extreme temperatures, energy recovery, lock-ups and brake balance.">
+  <meta property="og:image" content="https://dasa108.github.io/f1-start-here/assets/img/og-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A red and white open-wheel racing car at speed beneath glowing starting lights.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dasa108.github.io/f1-start-here/assets/img/og-share.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="chapter" data-id="brakes" data-root="../">
+  <div class="progress"></div>
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker pop" data-guide-kicker></p>
+      <h2 class="pop" style="--i:1"><em>Brakes</em></h2>
+      <p class="pop" style="--i:2">An F1 car can stop even more impressively than it accelerates. Here's how.</p>
+      <button class="btn btn-primary pop" style="--i:3" data-next>Let's go →</button>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Material</p>
+      <h2>Carbon <em>on carbon</em></h2>
+      <p>F1 brakes don't use steel. Both the discs and the pads are made of <strong>carbon</strong>, which is light and keeps working at temperatures that would destroy steel brakes.</p>
+      <p>Each disc is drilled with hundreds of tiny cooling holes. Under heavy braking they glow orange at around <strong>1,000 °C</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Heat</p>
+      <h2>Too cold, <em>too hot</em></h2>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="card pop" style="--i:0"><h3>🧊 Too cold</h3><p>Carbon brakes grip badly when cold. After a safety car period, drivers weave and brake hard to warm them, and lock-ups are common at restarts.</p></div>
+      <div class="card pop" style="--i:1"><h3>🔥 Too hot</h3><p>Overheated brakes wear quickly and can fail. Teams fit bigger cooling ducts at tough tracks, and drivers sometimes lift early to save them.</p></div>
+      </div>
+      <p class="note">Tracks with heavy stops from very high speed, like Montreal and Monza, are among the hardest on brakes.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Hybrid</p>
+      <h2>Braking that <em>recharges</em></h2>
+      <p>When the driver brakes, the electric motor turns into a generator, slowing the rear wheels and charging the battery. That means the rear brakes do less of the work, and the amount changes all the time.</p>
+      <p>To keep the braking feel consistent, the rear brakes are <strong>brake-by-wire</strong>: a computer decides how hard to press them, blending friction braking and energy recovery.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Lock-ups</p>
+      <h2>When a wheel <em>stops</em></h2>
+      <p>Press too hard and a wheel stops turning and skids. You'll see a puff of blue tyre smoke on TV. That's a <strong>lock-up</strong>. It costs time, often sends the car wide, and can leave a flat spot on the tyre.</p>
+      <p>F1 cars have no ABS (anti-lock brakes), so avoiding lock-ups is entirely down to the driver's right foot.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Try it</p>
+      <h2>Brake <em>balance</em></h2>
+      <div class="visual stress">
+        <svg class="topcar" id="bias-car" viewBox="0 0 120 200" aria-hidden="true">
+          <rect x="18" y="6" width="84" height="10" rx="3" fill="#2a2a34"/>
+          <path d="M54 16 L66 16 L68 60 L52 60 Z" fill="#c9102a"/>
+          <path d="M44 60 L76 60 L84 110 L78 166 L42 166 L36 110 Z" fill="#d10f2f"/>
+          <ellipse cx="60" cy="96" rx="10" ry="16" fill="#0b0b0f"/><circle cx="60" cy="92" r="6" fill="#ffd21f"/>
+          <rect x="26" y="172" width="68" height="14" rx="3" fill="#2a2a34"/>
+          <rect class="tw" data-w="fl" x="12" y="36" width="20" height="34" rx="5"/>
+          <rect class="tw" data-w="fr" x="88" y="36" width="20" height="34" rx="5"/>
+          <rect class="tw" data-w="rl" x="8" y="128" width="24" height="40" rx="6"/>
+          <rect class="tw" data-w="rr" x="88" y="128" width="24" height="40" rx="6"/>
+        </svg>
+        <div>
+          <div class="temp-read"><b id="b-val">57</b>% front</div>
+          <input type="range" id="b-slider" min="40" max="75" step="1" value="57" aria-label="Brake balance, percent to the front" style="width:100%;accent-color:var(--accent)">
+          <div class="temp-scale"><span>More rear</span><span>Balanced</span><span>More front</span></div>
+          <p class="explain-small" id="b-text"></p>
+        </div>
+      </div>
+      <p class="note">The exact numbers here are just for illustration. Real settings vary by car and corner.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-upnext></section>
+
+  <nav class="nav">
+    <button id="prev" class="btn btn-ghost">← Back</button>
+    <div class="dots"></div>
+    <button id="next" class="btn btn-primary" data-finish="">Next →</button>
+  </nav>
+
+  <script src="../assets/js/guide.js"></script>
+  <script src="../assets/js/ambient.js"></script>
+  <script src="../assets/js/slides.js"></script>
+  <script>
+  (() => {
+    const s = document.getElementById('b-slider'); if (!s) return;
+    const car = document.getElementById('bias-car');
+    function upd() {
+      const v = +s.value;
+      document.getElementById('b-val').textContent = v;
+      const front = v > 64, rear = v < 50;
+      car.querySelectorAll('.tw').forEach(r => {
+        const isFront = r.dataset.w[0] === 'f';
+        r.style.fill = (front && isFront) || (rear && !isFront) ? '#ff7a00' : '#2a2a32';
+        r.classList.toggle('locked', (front && isFront) || (rear && !isFront));
+      });
+      car.style.transform = rear ? 'rotate(24deg)' : 'none';
+      document.getElementById('b-text').textContent = front
+        ? 'Too much to the front: the front wheels lock first. The car won\'t turn and slides straight on (understeer), and the front tyres get flat spots.'
+        : rear ? 'Too much to the rear: the rear wheels lock first. The back of the car steps out, and it can spin.'
+        : 'Balanced: all four tyres do their share. Drivers adjust this many times a lap from a dial on the steering wheel.';
+    }
+    s.addEventListener('input', upd); upd();
+  })();
+  </script>
+</body>
+</html>

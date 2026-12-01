@@ -576,6 +576,34 @@ body.chapter .nav { background: linear-gradient(transparent, rgba(6, 6, 10, .9) 
 /* home page part banners */
 .part-banner { display: block; width: 100%; height: clamp(140px, 22vw, 260px); object-fit: cover; object-position: 70% center; border-radius: 18px; border: 1px solid var(--line); margin-bottom: 2rem; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%); mask-image: linear-gradient(90deg, transparent 0%, #000 35%); }
 
+/* ---------- deep dive v2: tyre trouble, rain, aero, brakes ---------- */
+.tsvg { display: block; width: 100%; max-width: 220px; height: auto; margin-bottom: .6rem; }
+.trouble p { margin: .35rem 0 0; font-size: .9rem; line-height: 1.45; }
+.trouble p b { color: var(--fg); }
+.trouble-wide { display: grid; grid-template-columns: minmax(160px, 240px) 1fr; gap: 24px; align-items: start; max-width: 880px; }
+.trouble-wide .tsvg { max-width: 240px; }
+.trouble-wide p { margin-bottom: .7rem; }
+@media (max-width: 640px) { .trouble-wide { grid-template-columns: 1fr; } }
+
+.stress { display: grid; grid-template-columns: 160px 1fr; gap: 28px; align-items: center; max-width: 760px; }
+@media (max-width: 560px) { .stress { grid-template-columns: 110px 1fr; gap: 16px; } }
+.topcar { width: 100%; height: auto; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.topcar .tw { fill: #2a2a32; stroke: #0b0b0f; stroke-width: 2; transition: fill .3s; }
+.topcar .tw.locked { animation: lock .35s ease-in-out infinite alternate; }
+@keyframes lock { to { filter: drop-shadow(0 0 6px #ff7a00); } }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 10px; vertical-align: 0; }
+.dot:first-child { margin-left: 0; }
+
+.rainsim { max-width: 640px; padding: 18px; border-radius: 18px; background: rgba(18, 18, 26, .82); border: 1px solid var(--line); }
+.rainsim input[type=range] { width: 100%; accent-color: var(--accent, var(--red)); }
+.rain-out { display: grid; grid-template-columns: 130px 1fr; gap: 18px; align-items: center; margin-top: 16px; }
+.rain-tyre { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.rain-tyre b { font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; }
+.rain-meters .grip { grid-template-columns: 130px 1fr; }
+.aqua { width: 100%; max-width: 560px; height: auto; }
+.slide.active .aqua circle:first-of-type { animation: float 1.4s ease-in-out infinite alternate; }
+@keyframes float { to { transform: translateY(-4px); } }
+
 /* ---------- readability over the living background ---------- */
 /* Chapters & games: dimmer clouds, and a dark backdrop behind the reading area so colour stays at the edges */
 body.chapter .ambient .blob, body.game .ambient .blob { opacity: .11; }
