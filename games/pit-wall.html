@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game: Pit Wall | F1 Start Here</title>
+  <meta name="description" content="Be the strategist: a 20-lap duel against one rival. Choose your tyres, call the pit stop, and learn the undercut, the overcut and track position.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .pw { min-height: 0; padding: 16px; }
+    .pw-hud { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pw-hud .big { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1; font-variant-numeric: tabular-nums; }
+    .pw-hud small { display: block; color: var(--muted); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+    .pw-hud .pos-you { color: var(--accent, #3ddc84); }
+
+    .board { display: grid; gap: 8px; }
+    .car-row { display: grid; grid-template-columns: 44px minmax(90px, 1.2fr) 44px minmax(90px, 1fr) 82px 76px; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(18, 18, 26, .9); border: 1px solid var(--line); transition: transform .35s; }
+    .car-row.you { border-color: #e10a2a; box-shadow: inset 4px 0 0 #e10a2a; }
+    .car-row.rival { box-shadow: inset 4px 0 0 #4d8dff; }
+    .car-row .p { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
+    .car-row .nm b { display: block; font-family: var(--display); font-size: 1.15rem; text-transform: uppercase; }
+    .car-row .nm span { color: var(--muted); font-size: .8rem; }
+    .car-row .tyre-i { width: 34px; height: 34px; border-width: 4px; font-size: .85rem; }
+    .cond { height: 8px; border-radius: 4px; background: #1c1c26; overflow: hidden; }
+    .cond i { display: block; height: 100%; border-radius: 4px; transition: width .3s, background .3s; }
+    .cond-l { color: var(--muted); font-size: .72rem; margin-top: 3px; }
+    .car-row .lt, .car-row .gp { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+    .car-row .lt small, .car-row .gp small { display: block; color: var(--muted); font-weight: 400; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
+    .car-row .tag { display: inline-block; margin-left: 6px; padding: .05em .45em; border-radius: 4px; background: #ffd21f; color: #000; font-size: .65rem; font-weight: 800; letter-spacing: .06em; vertical-align: 2px; }
+
+    .strip { position: relative; height: 34px; margin: 14px 4px 6px; }
+    .strip::before { content: ''; position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: repeating-linear-gradient(90deg, #ffffff22 0 10px, transparent 10px 18px); }
+    .strip .dot { position: absolute; top: 8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; transition: left .5s cubic-bezier(.2,.8,.2,1); }
+    .strip .dot.you { background: #e10a2a; box-shadow: 0 0 10px #e10a2a; }
+    .strip .dot.rival { background: #4d8dff; box-shadow: 0 0 10px #4d8dff; }
+    .strip .flagline { position: absolute; right: 0; top: 4px; width: 6px; height: 26px; background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 6px 6px; }
+
+    .callouts { list-style: none; display: grid; gap: 4px; min-height: 4.6em; margin: 6px 0 12px; font-size: .92rem; }
+    .callouts li { color: #cfcfd6; }
+    .callouts li:first-child { color: var(--fg); font-weight: 600; }
+    .callouts .pit { color: #ffd21f; } .callouts .bad { color: var(--red-2); } .callouts .good { color: #3ddc84; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .boxer { display: none; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border-radius: 12px; border: 1px dashed #ffd21f88; }
+    .boxer.on { display: flex; }
+    .boxer span { color: #ffd21f; font-weight: 700; font-size: .9rem; }
+    .tyre-btn { display: inline-flex; align-items: center; gap: 6px; padding: .35em .8em .35em .35em; border-radius: 999px; border: 1px solid var(--line); background: #1a1a22; font-weight: 600; }
+    .tyre-btn .tyre-i { width: 26px; height: 26px; border-width: 3px; font-size: .7rem; }
+    .tyre-btn:hover, .tyre-btn.on { border-color: var(--fg); }
+    .tyre-btn:disabled { opacity: .35; cursor: default; }
+    .status-box { color: #ffd21f; font-weight: 700; }
+
+    .pw-chart { display: block; width: 100%; height: auto; margin-top: 14px; }
+    .start-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(560px, 100%); }
+    .start-pick button { display: grid; justify-items: center; gap: 6px; padding: 14px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+    .start-pick button.on { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
+    .start-pick .tyre-i { width: 44px; height: 44px; border-width: 5px; }
+    .start-pick small { color: var(--muted); line-height: 1.3; }
+    .overlay.scroll { place-content: start center; overflow-y: auto; padding-top: 24px; }
+    .res-big { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 8vw, 3.6rem); line-height: 1; }
+    .res-big.win { color: #3ddc84; } .res-big.lose { color: var(--red-2); }
+    .debrief { max-width: 620px; text-align: left; line-height: 1.55; }
+    .plans { display: grid; gap: 6px; width: min(620px, 100%); text-align: left; font-size: .92rem; }
+    .plans div { padding: 8px 12px; border-radius: 10px; background: #12121a; border: 1px solid var(--line); }
+    .laptable { width: min(620px, 100%); max-height: 190px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .laptable table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+    .laptable th, .laptable td { padding: 4px 10px; text-align: right; border-bottom: 1px solid #ffffff0d; }
+    .laptable th { position: sticky; top: 0; background: #16161f; color: var(--muted); font-weight: 600; }
+    .laptable td:first-child, .laptable th:first-child { text-align: left; }
+    .laptable .pl { color: #ffd21f; }
+    .concepts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-top: 1.2rem; }
+    .concepts .card.lit { border-color: #3ddc84; box-shadow: 0 0 0 1px #3ddc84; }
+
+    @media (max-width: 640px) {
+      .car-row { grid-template-columns: 34px 1fr 38px 70px; grid-template-areas: "p nm ty gp" "cd cd cd lt"; row-gap: 8px; }
+      .car-row .p { grid-area: p; } .car-row .nm { grid-area: nm; } .car-row .ty { grid-area: ty; }
+      .car-row .cd { grid-area: cd; } .car-row .lt { grid-area: lt; } .car-row .gp { grid-area: gp; }
+      .start-pick { grid-template-columns: 1fr; }
+      .start-pick button { grid-template-columns: 50px 1fr; justify-items: start; text-align: left; }
+      .start-pick button small { grid-column: 2; }
+    }
+    @media (prefers-reduced-motion: reduce) { .strip .dot, .car-row { transition: none; } }
+  </style>
+</head>
+<body class="game" data-id="game-pitwall" data-root="../">
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <main class="game-wrap">
+    <p class="kicker">Game</p>
+    <h1>Pit wall: <em>you make the call</em></h1>
+    <p class="lead">You're the strategist. Your driver starts <strong>P2</strong>, just behind a rival, in a <strong>20-lap</strong> race. You can't make the car faster, but you choose the tyres and <strong>when to pit</strong>. Every stop costs about 20 seconds, and you must use two different tyre types. Can you get ahead?</p>
+    <div class="keys-hint">
+      <span><kbd>Space</kbd> next lap</span>
+      <span><kbd>B</kbd> box this lap</span>
+      <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> soft / medium / hard</span>
+    </div>
+
+    <div class="arena pw" id="arena">
+      <div class="pw-hud">
+        <div><small>Lap</small><span class="big" id="hud-lap">0/20</span></div>
+        <div><small>Your position</small><span class="big pos-you" id="hud-pos">P2</span></div>
+        <div><small id="hud-gap-l">Gap to rival</small><span class="big" id="hud-gap">-1.8</span></div>
+      </div>
+
+      <div class="board" id="board"></div>
+      <div class="strip" aria-hidden="true"><i class="dot rival" id="dot-rival"></i><i class="dot you" id="dot-you"></i><span class="flagline"></span></div>
+      <ul class="callouts" id="callouts" aria-live="polite"></ul>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="btn-next">Next lap ▸</button>
+        <button class="btn btn-ghost" id="btn-auto">▶ Auto</button>
+        <button class="btn btn-ghost" id="btn-box">📻 Box, box!</button>
+        <div class="boxer" id="boxer">
+          <span>Pit at the end of this lap for:</span>
+          <button class="tyre-btn" data-c="S"><i class="tyre-i" style="--t:#e10a2a">S</i>Soft</button>
+          <button class="tyre-btn" data-c="M"><i class="tyre-i" style="--t:#ffd21f">M</i>Medium</button>
+          <button class="tyre-btn" data-c="H"><i class="tyre-i" style="--t:#f0f0f0">H</i>Hard</button>
+          <button class="link" id="box-cancel">cancel</button>
+        </div>
+        <span class="status-box" id="box-status"></span>
+      </div>
+
+      <svg class="pw-chart" id="chart" viewBox="0 0 600 150" role="img" aria-label="Lap times so far for your car and the rival"></svg>
+
+      <div class="overlay" id="start">
+        <h3>Pick your starting tyres</h3>
+        <p>The rival starts on <strong>mediums</strong>. Their pit plan is secret until the end of the race.</p>
+        <div class="start-pick" id="start-pick">
+          <button data-c="S"><i class="tyre-i" style="--t:#e10a2a">S</i><b>Soft</b><small>Fastest, but wears out in a few laps</small></button>
+          <button data-c="M" class="on"><i class="tyre-i" style="--t:#ffd21f">M</i><b>Medium</b><small>The all-rounder, like the rival</small></button>
+          <button data-c="H"><i class="tyre-i" style="--t:#f0f0f0">H</i><b>Hard</b><small>Slower, but lasts the longest</small></button>
+        </div>
+        <button class="btn btn-primary" id="btn-go">Lights out ▸</button>
+      </div>
+
+      <div class="overlay scroll" id="result" hidden>
+        <div class="res-big" id="res-big"></div>
+        <p id="res-sub" class="small"></p>
+        <p class="debrief" id="res-debrief"></p>
+        <div class="plans" id="res-plans"></div>
+        <div class="laptable" id="res-table"></div>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-again">↺ Race again</button>
+          <button class="btn btn-ghost" id="btn-hint">Show a hint</button>
+        </div>
+        <p class="small" id="res-hint"></p>
+      </div>
+    </div>
+
+    <h2>The ideas <em>behind it</em></h2>
+    <div class="concepts" id="concepts">
+      <div class="card" data-k="undercut"><h3>Undercut</h3><p>Pit <strong>before</strong> your rival. Your fresh tyres are faster than their worn ones, so when they finally stop, they come out behind you.</p></div>
+      <div class="card" data-k="overcut"><h3>Overcut</h3><p>Stay out <strong>longer</strong>. While the rival's new tyres are still cold and slow, you push, then pit and come out ahead.</p></div>
+      <div class="card" data-k="cliff"><h3>Degradation &amp; the cliff</h3><p>Tyres get a little slower every lap. Push them past their life and they fall off a cliff, losing seconds per lap.</p></div>
+      <div class="card" data-k="dirty"><h3>Track position</h3><p>Close behind another car, the turbulent air costs you grip. Being a bit faster isn't enough to pass: you need a clear advantage, or a better pit stop.</p></div>
+    </div>
+    <p class="small" style="margin-top:1rem">A deliberately simple, made-up model (not real F1 data): every lap time comes from the tyre type, its age, a slow out-lap on cold tyres, a 20-second pit stop and a dirty-air penalty. The same choices always give the same result, so you can work out why a plan won or lost.</p>
+
+    <div class="next-row">
+      <a class="btn btn-ghost" data-guide-prev></a>
+      <a class="btn btn-primary" data-guide-next></a>
+    </div>
+  </main>
+
+  <script src="../assets/js/guide.js"></script>
+  <script src="../assets/js/ambient.js"></script>
+  <script>
+  /* ================= PIT WALL MODEL (simplified, deterministic: not a real F1 model) ================= */
+  const PW = (() => {
+    const LAPS = 20, BASE = 92, PIT_LOSS = 20, START_GAP = 1.8, CLIFF = 0.9;
+    const DIRTY_AIR = 0.3, DIRTY_RANGE = 1.0, PASS_MARGIN = 0.6, STUCK_GAP = 0.25;
+    const TYRES = {
+      S: { name: 'Soft',   col: '#e10a2a', off: -1.0, deg: 0.20, life: 6,  warm: 0.4 },
+      M: { name: 'Medium', col: '#ffd21f', off: -0.5, deg: 0.16, life: 13, warm: 0.9 },
+      H: { name: 'Hard',   col: '#f0f0f0', off: 0.1,  deg: 0.03, life: 24, warm: 1.6 },
+    };
+    const RIVAL = { start: 'M', stopLap: 10, to: 'H' };
+
+    function rawLap(comp, age) {
+      const t = TYRES[comp];
+      let x = BASE + t.off + t.deg * age;
+      if (age > t.life) x += CLIFF * (age - t.life);   // past its life: the cliff
+      return x;
+    }
+    const condition = (comp, age) => Math.max(0, Math.min(1, 1 - age / (TYRES[comp].life + 2)));
+
+    function create(start) {
+      const car = (name, comp, cum) => ({ name, comp, age: 0, cum, warm: 0, used: new Set([comp]), stops: [], laps: [] });
+      return { lap: 0, you: car('Your car', start, START_GAP), rival: car('Rival', RIVAL.start, 0), events: [] };
+    }
+
+    // Drive one lap. youBox = compound to fit at the end of this lap, or null.
+    function step(race, youBox) {
+      const lap = ++race.lap, ev = [];
+      const box = { you: youBox || null, rival: lap === RIVAL.stopLap ? RIVAL.to : null };
+      const before = { you: race.you.cum, rival: race.rival.cum };
+      const lead = before.you <= before.rival ? 'you' : 'rival', fol = lead === 'you' ? 'rival' : 'you';
+      const lt = {};
+      for (const k of ['you', 'rival']) {
+        const c = race[k], raw = rawLap(c.comp, c.age) + c.warm;
+        lt[k] = { raw, t: raw };
+        if (c.warm) ev.push({ cls: '', txt: `${k === 'you' ? 'You' : 'Rival'}: out-lap on cold ${TYRES[c.comp].name.toLowerCase()}s (+${c.warm.toFixed(1)} s)` });
+        if (c.age > TYRES[c.comp].life) ev.push({ cls: 'bad', txt: `${k === 'you' ? 'Your' : "The rival's"} ${TYRES[c.comp].name.toLowerCase()}s are past their life: off the cliff!` });
+      }
+      const gap = before[fol] - before[lead];
+      let dirty = false, stuck = false;
+      if (!box.you && !box.rival && gap < DIRTY_RANGE) {
+        lt[fol].t += DIRTY_AIR; dirty = true;
+        const nF = before[fol] + lt[fol].t, nL = before[lead] + lt[lead].t;
+        if (nF < nL && lt[lead].raw - lt[fol].raw <= PASS_MARGIN) { lt[fol].t = nL + STUCK_GAP - before[fol]; stuck = true; }
+      }
+      if (stuck) ev.push({ cls: 'bad', txt: `${fol === 'you' ? "You're" : 'The rival is'} stuck in dirty air: faster, but not by enough to pass.` });
+      else if (dirty) ev.push({ cls: '', txt: `${fol === 'you' ? 'You lose' : 'The rival loses'} a little time in the dirty air behind.` });
+      for (const k of ['you', 'rival']) {
+        const c = race[k], pit = box[k];
+        const t = lt[k].t + (pit ? PIT_LOSS : 0);
+        c.cum += t;
+        c.laps.push({ lap, t: lt[k].t, comp: c.comp, age: c.age, pit: !!pit, warm: c.warm, dirty: k === fol && dirty, stuck: k === fol && stuck });
+        c.age++; c.warm = 0;
+        if (pit) {
+          ev.push({ cls: 'pit', txt: `${k === 'you' ? 'You pit' : 'The rival pits'} for ${TYRES[pit].name.toLowerCase()}s: about ${PIT_LOSS} s lost in the pit lane.` });
+          c.stops.push({ lap, from: c.comp, to: pit }); c.comp = pit; c.used.add(pit); c.age = 0; c.warm = TYRES[pit].warm;
+        }
+      }
+      const before1 = before.you <= before.rival, after1 = race.you.cum <= race.rival.cum;
+      if (before1 !== after1) ev.unshift(after1 ? { cls: 'good', txt: 'You take the lead!' } : { cls: 'bad', txt: 'The rival is back in front.' });
+      race.events = ev;
+      return race;
+    }
+
+    const position = race => race.you.cum <= race.rival.cum ? 1 : 2;
+
+    function result(race) {
+      const legal = race.you.used.size > 1, margin = race.rival.cum - race.you.cum;
+      const win = legal && margin > 0;
+      const ys = race.you.stops[0];
+      const cliffLaps = race.you.laps.filter(l => l.age > TYRES[l.comp].life).length;
+      const stuckLaps = race.you.laps.filter(l => l.stuck).length;
+      let key;
+      if (!legal) key = 'illegal';
+      else if (win && ys && ys.lap < RIVAL.stopLap) key = 'undercut';
+      else if (win && ys && ys.lap > RIVAL.stopLap) key = 'overcut';
+      else if (win) key = 'win';
+      else if (cliffLaps >= 2) key = 'cliff';
+      else if (stuckLaps >= 3) key = 'dirty';
+      else key = 'lose';
+      return { legal, win, margin, key, cliffLaps, stuckLaps };
+    }
+
+    return { LAPS, TYRES, RIVAL, PIT_LOSS, START_GAP, create, step, position, result, condition };
+  })();
+
+  /* ================= UI ================= */
+  (() => {
+    const $ = id => document.getElementById(id);
+    const T = PW.TYRES;
+    let race = null, startComp = 'M', boxFor = null, auto = null;
+
+    const fmtGap = g => (g >= 0 ? '+' : '') + g.toFixed(1);
+    const tyreIcon = c => `<i class="tyre-i" style="--t:${T[c].col}">${c}</i>`;
+
+    function renderBoard() {
+      const order = race.you.cum <= race.rival.cum ? ['you', 'rival'] : ['rival', 'you'];
+      $('board').innerHTML = order.map((k, i) => {
+        const c = race[k], last = c.laps[c.laps.length - 1];
+        const cond = PW.condition(c.comp, c.age);
+        const col = cond > .55 ? '#3ddc84' : cond > .25 ? '#ffd21f' : '#e10a2a';
+        const behind = i === 1 ? c.cum - race[order[0]].cum : 0;
+        const pitTag = last && last.pit ? '<span class="tag">PIT</span>' : '';
+        return `<div class="car-row ${k}">
+          <span class="p">P${i + 1}</span>
+          <span class="nm"><b>${c.name}${pitTag}</b><span>${c.stops.length ? 'Stopped: lap ' + c.stops.map(s => s.lap).join(', ') : 'No stops yet'}</span></span>
+          <span class="ty">${tyreIcon(c.comp)}</span>
+          <span class="cd"><div class="cond"><i style="width:${Math.round(cond * 100)}%;background:${col}"></i></div><div class="cond-l">${T[c.comp].name} · ${c.age} lap${c.age === 1 ? '' : 's'} old</div></span>
+          <span class="lt"><small>Last lap</small>${last ? (last.t + (last.pit ? PW.PIT_LOSS : 0)).toFixed(3) : '–'}</span>
+          <span class="gp"><small>${i === 0 ? 'Leader' : 'Behind'}</small>${i === 0 ? '–' : '+' + behind.toFixed(1)}</span>
+        </div>`;
+      }).join('');
+      const gapYou = race.rival.cum - race.you.cum;          // positive = you ahead
+      $('hud-lap').textContent = `${race.lap}/${PW.LAPS}`;
+      $('hud-pos').textContent = 'P' + PW.position(race);
+      $('hud-gap').textContent = fmtGap(gapYou) + ' s';
+      $('hud-gap-l').textContent = gapYou >= 0 ? 'Your lead' : 'Gap to rival';
+      // strip: leader at 88 %, the other car placed by the gap (about 4 % per second)
+      const g = Math.abs(gapYou), back = Math.max(8, 88 - Math.min(80, g * 4));
+      $('dot-you').style.left = (gapYou >= 0 ? 88 : back) + '%';
+      $('dot-rival').style.left = (gapYou >= 0 ? back : 88) + '%';
+      const ev = race.events.length ? race.events : [{ cls: '', txt: race.lap ? 'Clean lap for both cars.' : 'Five red lights… lights out! Press Next lap.' }];
+      $('callouts').innerHTML = ev.slice(0, 3).map(e => `<li class="${e.cls}">${e.txt}</li>`).join('');
+      renderChart();
+      renderBox();
+    }
+
+    function renderChart() {
+      const W = 600, H = 150, L = 36, R = 590, TOP = 12, BOT = 122;
+      const all = [...race.you.laps, ...race.rival.laps].map(l => l.t);
+      const lo = all.length ? Math.min(...all) - 0.3 : 90, hi = all.length ? Math.min(Math.max(...all), lo + 6) + 0.3 : 94;
+      const X = lap => L + (lap - 1) * (R - L) / (PW.LAPS - 1), Y = t => BOT - (Math.min(t, hi) - lo) / (hi - lo) * (BOT - TOP);
+      let s = `<line x1="${L}" y1="${BOT}" x2="${R}" y2="${BOT}" stroke="#2a2a35"/><line x1="${L}" y1="${TOP}" x2="${L}" y2="${BOT}" stroke="#2a2a35"/>
+        <text x="2" y="20" fill="#9b9ba8" font-size="10">slower</text><text x="2" y="${BOT}" fill="#9b9ba8" font-size="10">faster</text>
+        <text x="${L}" y="${H - 8}" fill="#9b9ba8" font-size="10">lap 1</text><text x="${R - 34}" y="${H - 8}" fill="#9b9ba8" font-size="10">lap ${PW.LAPS}</text>
+        <text x="${R - 150}" y="${TOP + 4}" fill="#e10a2a" font-size="10">● you</text><text x="${R - 100}" y="${TOP + 4}" fill="#4d8dff" font-size="10">● rival</text>`;
+      for (const [k, col] of [['rival', '#4d8dff'], ['you', '#e10a2a']]) {
+        const laps = race[k].laps;
+        if (laps.length > 1) s += `<polyline points="${laps.map(l => X(l.lap) + ',' + Y(l.t)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+        laps.filter(l => l.pit).forEach(l => { s += `<text x="${X(l.lap) - 3}" y="${Y(l.t) - 6}" fill="${col}" font-size="10" font-weight="700">P</text>`; });
+      }
+      $('chart').innerHTML = s;
+    }
+
+    function renderBox() {
+      const done = race.lap >= PW.LAPS;
+      $('btn-next').disabled = done; $('btn-box').disabled = done; $('btn-auto').disabled = done;
+      $('box-status').textContent = boxFor ? `📻 Boxing at the end of lap ${race.lap + 1} for ${T[boxFor].name.toLowerCase()}s` : '';
+      document.querySelectorAll('#boxer .tyre-btn').forEach(b => { b.classList.toggle('on', b.dataset.c === boxFor); b.disabled = b.dataset.c === race.you.comp; });
+    }
+
+    function next() {
+      if (!race || race.lap >= PW.LAPS) return;
+      PW.step(race, boxFor);
+      boxFor = null; $('boxer').classList.remove('on');
+      renderBoard();
+      if (race.lap >= PW.LAPS) { stopAuto(); setTimeout(showResult, 450); }
+    }
+    function stopAuto() { if (auto) { clearInterval(auto); auto = null; } $('btn-auto').textContent = '▶ Auto'; }
+    function toggleAuto() {
+      if (auto) return stopAuto();
+      $('btn-auto').textContent = '❚❚ Pause';
+      auto = setInterval(next, 900);
+    }
+    function chooseBox(c) {
+      if (!race || race.lap >= PW.LAPS || c === race.you.comp) return;
+      boxFor = c; $('boxer').classList.remove('on'); stopAuto(); renderBox();
+    }
+
+    const DEBRIEF = {
+      undercut: (y, r) => `<strong>Undercut!</strong> You pitted on lap ${y.stops[0].lap}, before the rival (lap ${r.stops[0].lap}). For those laps your fresh tyres were much faster than their worn ones, so when they finally stopped, they came out behind you.`,
+      overcut: (y, r) => `<strong>Overcut!</strong> You stayed out while the rival pitted on lap ${r.stops[0].lap}. Their new hards were cold and slow at first, and you used those laps, then your stop on lap ${y.stops[0].lap} onto fresher tyres brought you out ahead.`,
+      win: () => `<strong>You won!</strong> Your tyre choices and stop timing beat the rival's plan.`,
+      cliff: (y, r, res) => `<strong>Off the cliff.</strong> You spent ${res.cliffLaps} laps on tyres past their useful life, and each of those laps cost you seconds. Pit earlier, or choose a tyre that lasts longer.`,
+      dirty: (y, r, res) => `<strong>Stuck behind.</strong> For ${res.stuckLaps} laps you were faster but couldn't pass in the dirty air. That's <strong>track position</strong>: to get by, you needed a pit-stop move (an undercut or an overcut), not just a bit more pace.`,
+      lose: (y, r) => `<strong>The rival's plan was better this time.</strong> They stopped once, on lap ${r.stops[0].lap}, for hards. Try pitting a few laps <em>before</em> them (an undercut), or staying out <em>longer</em> and finishing on fresh, fast tyres (an overcut).`,
+      illegal: () => `<strong>Disqualified!</strong> In a dry race every driver must use at least two different tyre types, which means at least one pit stop for a different compound.`,
+    };
+
+    function showResult() {
+      const res = PW.result(race), y = race.you, r = race.rival;
+      $('res-big').textContent = !res.legal ? 'Disqualified' : res.win ? 'P1: you win!' : 'P2';
+      $('res-big').className = 'res-big ' + (res.win ? 'win' : 'lose');
+      $('res-sub').textContent = !res.legal ? 'No pit stop for a second tyre type.' : res.win ? `Ahead by ${res.margin.toFixed(1)} s after ${PW.LAPS} laps.` : `${(-res.margin).toFixed(1)} s behind the rival at the flag.`;
+      $('res-debrief').innerHTML = DEBRIEF[res.key](y, r, res);
+      const plan = c => [c.laps[0].comp, ...c.stops.map(s => s.to)].map(k => T[k].name).join(' → ') + (c.stops.length ? ` (pit lap${c.stops.length > 1 ? 's' : ''} ${c.stops.map(s => s.lap).join(', ')})` : ' (no stop)');
+      $('res-plans').innerHTML = `<div><b>You:</b> ${plan(y)}</div><div><b>Rival:</b> ${plan(r)}</div>`;
+      let cy = PW.START_GAP, cr = 0, rows = '';
+      for (let i = 0; i < PW.LAPS; i++) {
+        const a = y.laps[i], b = r.laps[i];
+        cy += a.t + (a.pit ? PW.PIT_LOSS : 0); cr += b.t + (b.pit ? PW.PIT_LOSS : 0);
+        const cell = l => `${(l.t + (l.pit ? PW.PIT_LOSS : 0)).toFixed(2)}${l.pit ? ' <span class="pl">PIT</span>' : ''}`;
+        rows += `<tr><td>${i + 1}</td><td>${cell(a)} ${tyreIcon(a.comp).replace('tyre-i"', 'tyre-i" ').replace('style="', 'style="width:16px;height:16px;border-width:2px;font-size:.5rem;')}</td><td>${cell(b)}</td><td>${fmtGap(cr - cy)}</td></tr>`;
+      }
+      $('res-table').innerHTML = `<table><thead><tr><th>Lap</th><th>You</th><th>Rival</th><th>Your lead</th></tr></thead><tbody>${rows}</tbody></table>`;
+      $('res-hint').textContent = '';
+      document.querySelectorAll('#concepts .card').forEach(c => c.classList.toggle('lit', c.dataset.k === res.key || (res.key === 'lose' && c.dataset.k === 'undercut')));
+      $('result').hidden = false;
+    }
+
+    function start() {
+      race = PW.create(startComp); boxFor = null; stopAuto();
+      $('start').hidden = true; $('result').hidden = true; $('boxer').classList.remove('on');
+      document.querySelectorAll('#concepts .card').forEach(c => c.classList.remove('lit'));
+      renderBoard();
+    }
+
+    // wiring
+    document.querySelectorAll('#start-pick button').forEach(b => b.onclick = () => {
+      startComp = b.dataset.c;
+      document.querySelectorAll('#start-pick button').forEach(x => x.classList.toggle('on', x === b));
+    });
+    $('btn-go').onclick = start;
+    $('btn-next').onclick = next;
+    $('btn-auto').onclick = toggleAuto;
+    $('btn-box').onclick = () => { if (race && race.lap < PW.LAPS) { $('boxer').classList.toggle('on'); stopAuto(); } };
+    $('box-cancel').onclick = () => { boxFor = null; $('boxer').classList.remove('on'); renderBox(); };
+    document.querySelectorAll('#boxer .tyre-btn').forEach(b => b.onclick = () => chooseBox(b.dataset.c));
+    $('btn-again').onclick = () => { $('result').hidden = true; $('start').hidden = false; };
+    $('btn-hint').onclick = () => {
+      $('res-hint').textContent = 'Hint: start on mediums and pit for hards a few laps before the rival stops (the undercut). Or start on hards, stay out long, and finish on softs (the overcut). Softs won\'t last more than about 6 laps.';
+    };
+    addEventListener('keydown', e => {
+      if (e.target.closest && e.target.closest('input, textarea')) return;
+      const startOpen = !$('start').hidden, resOpen = !$('result').hidden;
+      if (startOpen) {
+        const m = { Digit1: 'S', Digit2: 'M', Digit3: 'H' }[e.code];
+        if (m) document.querySelector(`#start-pick [data-c="${m}"]`).click();
+        if (e.key === 'Enter') { e.preventDefault(); start(); }
+        return;
+      }
+      if (resOpen || !race) return;
+      if (e.code === 'Space') { e.preventDefault(); next(); }
+      else if (e.code === 'KeyB') { $('btn-box').click(); }
+      else if (e.code === 'Escape') { $('box-cancel').click(); }
+      else { const m = { Digit1: 'S', Digit2: 'M', Digit3: 'H' }[e.code]; if (m) chooseBox(m); }
+    });
+
+    // initial board behind the start overlay
+    race = PW.create('M'); renderBoard(); race = null;
+  })();
+  </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What's an F1 Car Made Of? | F1 Start Here</title>
+  <title>Inside the Car | F1 Start Here</title>
   <meta name="description" content="A beginner's guide to Formula 1: the parts of an F1 car, carbon fibre, aerodynamics, the power unit, gearbox, brakes and steering wheel.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
     <div class="slide-inner">
       <p class="kicker pop" data-guide-kicker></p>
       <h2 class="pop" style="--i:1">What's an F1 car <em>made of?</em></h2>
-      <p class="pop" style="--i:2">Before we get to a race weekend, let's take the car apart, at least on the surface. The optional deep-dive section goes much further.</p>
+      <p class="pop" style="--i:2">You know how a race works. Now let's look at the machine: every major part, what it does, and why it matters in a race. The optional deep-dive section goes much further.</p>
       <button class="btn btn-primary pop" style="--i:3" data-next>Let's go →</button>
     </div>
   </section>
@@ -91,19 +91,20 @@
             <circle r="7" fill="#c9c9cf"/>
           </g>
         </svg></div>
+        <span class="part-glow" id="part-glow" aria-hidden="true"></span>
         <button class="hotspot on" style="left:93%;top:84%" data-i="0" aria-label="Front wing">1</button>
-        <button class="hotspot" style="left:87%;top:62%" data-i="1" aria-label="Nose">2</button>
-        <button class="hotspot" style="left:57%;top:27%" data-i="2" aria-label="Halo">3</button>
-        <button class="hotspot" style="left:57%;top:52%" data-i="3" aria-label="Survival cell">4</button>
-        <button class="hotspot" style="left:40%;top:58%" data-i="4" aria-label="Sidepods">5</button>
-        <button class="hotspot" style="left:38%;top:36%" data-i="5" aria-label="Power unit">6</button>
-        <button class="hotspot" style="left:8%;top:63%" data-i="6" aria-label="Gearbox">7</button>
-        <button class="hotspot" style="left:7%;top:12%" data-i="7" aria-label="Rear wing">8</button>
-        <button class="hotspot" style="left:55%;top:85%" data-i="8" aria-label="Floor">9</button>
-        <button class="hotspot" style="left:76%;top:72%" data-i="9" aria-label="Wheels &amp; brakes">10</button>
+        <button class="hotspot" style="left:7%;top:12%" data-i="1" aria-label="Rear wing">2</button>
+        <button class="hotspot" style="left:55%;top:85%" data-i="2" aria-label="Floor">3</button>
+        <button class="hotspot" style="left:7%;top:77%" data-i="3" aria-label="Diffuser">4</button>
+        <button class="hotspot" style="left:19%;top:71%" data-i="4" aria-label="Tyres">5</button>
+        <button class="hotspot" style="left:76%;top:72%" data-i="5" aria-label="Brakes">6</button>
+        <button class="hotspot" style="left:38%;top:36%" data-i="6" aria-label="Power unit">7</button>
+        <button class="hotspot" style="left:64%;top:43%" data-i="7" aria-label="Steering wheel">8</button>
+        <button class="hotspot" style="left:57%;top:27%" data-i="8" aria-label="Halo">9</button>
+        <button class="hotspot" style="left:40%;top:58%" data-i="9" aria-label="Sidepods">10</button>
       </div>
-      <div class="explain" id="explain" aria-live="polite"><b>Front wing</b><p>The first part of the car to meet the air. It pushes the front of the car down onto the track and shapes the airflow for everything behind it. It's also the part most often broken in a crash.</p></div>
-      <p class="note">Tap the numbers to explore. Use <kbd>Tab</kbd> on a keyboard.</p>
+      <div class="explain explain3" id="explain" aria-live="polite"></div>
+      <p class="note">Tap the numbers to explore, or use <kbd>Tab</kbd> and arrow keys on a keyboard.</p>
     </div>
   </section>
 
@@ -157,6 +158,19 @@
 
   <section class="slide">
     <div class="slide-inner">
+      <p class="kicker">Development</p>
+      <h2>The car never <em>stops changing</em></h2>
+      <p>An F1 car at the last race of the season is not the same car as at the first. Teams bring new parts, such as a new floor or front wing, to many races, all tested first in wind tunnels and computer simulations back at the factory.</p>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card pop" style="--i:0"><h3>📈 Upgrades</h3><p>A good upgrade can turn a midfield car into a podium contender within a few races, and a bad one can send a team backwards.</p></div>
+      <div class="card pop" style="--i:1"><h3>⚖️ A handicap system</h3><p>Teams lower down the Constructors' Championship are allowed more wind-tunnel and simulation time than the teams at the top.</p></div>
+      <div class="card pop" style="--i:2"><h3>💰 The cost cap</h3><p>A yearly spending limit stops the richest teams from simply outspending everyone else.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
       <p class="kicker">Numbers</p>
       <h2>The car <em>in numbers</em></h2>
       <div class="visual grid">
@@ -182,17 +196,26 @@
   <script src="../assets/js/slides.js"></script>
   <script>
   (() => {
-    const PARTS = [["Front wing", "The first part of the car to meet the air. It pushes the front of the car down onto the track and shapes the airflow for everything behind it. It's also the part most often broken in a crash."], ["Nose", "Also a crash structure: it's designed to crumple in a frontal impact and absorb energy before it reaches the driver."], ["Halo", "A titanium hoop over the driver's head. It weighs only a few kilos but can take the weight of a double-decker bus."], ["Survival cell", "The carbon-fibre tub the driver sits in, also called the monocoque. Everything else bolts onto it, and it must pass strict crash tests."], ["Sidepods", "The bodywork either side of the driver. They hold the radiators that cool the engine and battery, and they're shaped to guide air to the back of the car."], ["Power unit", "Behind the driver: a 1.6-litre V6 turbo engine working with a powerful electric motor and a battery. Around 1,000 horsepower in total."], ["Gearbox", "Bolted to the back of the engine, with eight forward gears. Shifts take a few thousandths of a second."], ["Rear wing", "Creates grip at the back of the car. In 2026 its flap flattens on straights to cut drag and gain speed."], ["Floor", "The shaped underside of the car. Air rushing underneath sucks the car towards the track, and this is where much of the grip comes from."], ["Wheels &amp; brakes", "18-inch wheels with carbon brake discs inside. Under heavy braking the discs glow at around 1,000 \u00b0C."]];
-    const box = document.getElementById('explain');
-    document.querySelectorAll('.hotspot').forEach(b => {
-      const show = () => {
-        document.querySelectorAll('.hotspot').forEach(x => x.classList.toggle('on', x === b));
-        const [n, t] = PARTS[+b.dataset.i];
-        box.innerHTML = `<b>${n}</b><p>${t}</p>`;
-      };
-      b.addEventListener('click', show);
-      b.addEventListener('focus', show);
+    const PARTS = [["Front wing", 93, 84, "The layered wing at the very front of the car.", "Presses the front tyres into the track and steers the air around the wheels and under the car.", "It's the most fragile part. A touch at the start can break it and force an early pit stop, and it loses grip when following another car closely."], ["Rear wing", 7, 12, "The tall wing at the back, with a moving flap.", "Presses the rear tyres down for stability. In 2026 it flattens on the straights (Straight Mode) to cut drag.", "Grip at the back keeps the car stable under braking and lets the driver accelerate early out of corners."], ["Floor", 55, 85, "The carefully shaped underside of the car.", "Air rushing through tunnels under the floor sucks the car towards the track. It's the biggest single source of downforce.", "Floor damage from a kerb or a bump with another car can cost a lot of lap time, even when you can barely see it."], ["Diffuser", 7, 77, "The upswept section at the very back of the floor.", "Lets the fast-moving air under the car slow down and spread out smoothly, which helps the floor suck the car down.", "It's part of why teams run the car as low as they dare, and why a car set too low can be disqualified for wearing out the plank under the floor."], ["Tyres", 19, 71, "Four tyres on 18-inch wheels, all from one supplier.", "They are the only parts touching the ground. Every bit of grip, braking and acceleration goes through four small patches of rubber.", "They wear out. Choosing which tyres to use, and when to change them, decides a lot of races."], ["Brakes", 76, 72, "Carbon discs and pads inside each wheel.", "Slow the car from over 300 km/h in a few seconds. The electric motor helps slow the rear wheels while recharging the battery.", "Braking zones are where most overtakes happen. If the brakes overheat, the driver has to back off."], ["Power unit", 38, 36, "A 1.6-litre V6 turbo engine, an electric motor and a battery, behind the driver.", "Together they make around 1,000 horsepower. In 2026, nearly half of it can come from the electric side.", "How and when drivers spend their battery energy (Boost and Overtake Mode) decides who can attack and defend on the straights."], ["Steering wheel", 64, 43, "A small computer packed with buttons, dials and a screen.", "Drivers use it to change brake balance, energy deployment, engine settings and more, and the screen shows gears and lap information.", "Drivers adjust settings many times a lap while racing. Getting one wrong can cost time, or even a race."], ["Halo", 57, 27, "A titanium hoop above the cockpit.", "Protects the driver's head from flying debris and in crashes. It's strong enough to hold the weight of a double-decker bus.", "You hardly notice it during a race, but it has been credited with saving drivers in several big crashes."], ["Sidepods", 40, 58, "The bodywork on either side of the driver.", "They hold the radiators that cool the engine and battery, and they're shaped to guide air towards the back of the car.", "Hot races force teams to run more cooling, which costs a little speed. Too little cooling and the engine overheats."]];
+    const box = document.getElementById('explain'), glow = document.getElementById('part-glow');
+    const spots = [...document.querySelectorAll('.hotspot')];
+    function show(i) {
+      const [n, x, y, what, does, why] = PARTS[i];
+      spots.forEach((b, k) => b.classList.toggle('on', k === i));
+      glow.style.left = x + '%'; glow.style.top = y + '%'; glow.classList.remove('pulse'); void glow.offsetWidth; glow.classList.add('pulse');
+      box.innerHTML = `<b>${i + 1} · ${n}</b><dl><dt>What is it?</dt><dd>${what}</dd><dt>What does it do?</dt><dd>${does}</dd><dt>Why it matters in a race</dt><dd>${why}</dd></dl>`;
+    }
+    spots.forEach((b, i) => {
+      b.addEventListener('click', () => show(i));
+      b.addEventListener('focus', () => show(i));
+      b.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault(); e.stopPropagation();
+          spots[(i + (e.key === 'ArrowRight' ? 1 : spots.length - 1)) % spots.length].focus();
+        }
+      });
     });
+    show(0);
   })();
   </script>
 </body>

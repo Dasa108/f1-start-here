@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game: Are You Race-Ready?</title>
+  <meta name="description" content="Twelve real race-watching moments. Work out what's going on, and find out if you're ready for your first Grand Prix.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Game: Are You Race-Ready?">
+  <meta property="og:description" content="Twelve real race-watching moments. Work out what's going on, and find out if you're ready for your first Grand Prix.">
+  <meta property="og:image" content="https://dasa108.github.io/f1-start-here/assets/img/og-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .rr { padding: 22px; min-height: 0; }
+    .rr-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .rr-step { font-family: var(--display); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; color: var(--muted); }
+    .rr-step b { color: var(--fg); }
+    .rr-dots { display: flex; gap: 5px; flex-wrap: wrap; }
+    .rr-dots i { width: 10px; height: 10px; border-radius: 3px; background: #262633; }
+    .rr-dots i.now { background: var(--fg); }
+    .rr-dots i.ok { background: #3ddc84; }
+    .rr-dots i.miss { background: #ff9a1f; }
+    .rr-scene { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+    .rr-icon { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: #1c1c26; border: 1px solid var(--line); font-size: 2rem; }
+    .rr-scene .where { display: block; color: var(--accent, #3ddc84); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+    .rr-scene p { margin: 0; font-size: clamp(1.1rem, 2.4vw, 1.35rem); line-height: 1.45; color: var(--fg); }
+    .rr-opts { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 640px) { .rr-opts { grid-template-columns: 1fr; } .rr-icon { width: 52px; height: 52px; font-size: 1.6rem; } }
+    .rr-opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #15151e; color: var(--fg); font-size: 1rem; line-height: 1.4; transition: border-color .15s, background .15s, transform .15s; }
+    .rr-opt:hover:not(:disabled) { border-color: var(--muted); transform: translateY(-1px); }
+    .rr-opt kbd { flex: none; }
+    .rr-opt.right { border-color: #3ddc84; background: #3ddc8418; }
+    .rr-opt.wrong { border-color: #ff9a1f; background: #ff9a1f14; }
+    .rr-opt:disabled { cursor: default; }
+    .rr-opt:disabled:not(.right):not(.wrong) { opacity: .45; }
+    .rr-fb { margin-top: 16px; padding: 16px 18px; border-radius: 14px; border-left: 4px solid #3ddc84; background: #3ddc8410; }
+    .rr-fb.miss { border-left-color: #ff9a1f; background: #ff9a1f0d; }
+    .rr-fb h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.3rem; margin-bottom: 4px; }
+    .rr-fb p { margin: 0 0 10px; line-height: 1.55; color: #e4e4ea; }
+    .rr-fb .learn { color: var(--muted); font-size: .92rem; }
+    .rr-fb .learn a { color: var(--fg); }
+    .rr-fb .row { display: flex; justify-content: flex-end; margin-top: 6px; }
+    .rr-end { text-align: center; padding: 18px 4px 6px; }
+    .rr-end .big { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 10vw, 4.6rem); line-height: 1; }
+    .rr-end h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 4vw, 2.2rem); margin: .4rem 0 .5rem; }
+    .rr-end h3 em { color: var(--accent, #3ddc84); font-style: normal; }
+    .rr-end p { max-width: 560px; margin: 0 auto 1rem; color: #e4e4ea; line-height: 1.55; }
+    .rr-revisit { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 1.2rem; max-width: 640px; }
+    .rr-revisit a { display: inline-block; padding: .45em .95em; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font-size: .92rem; }
+    .rr-revisit a:hover { border-color: var(--muted); }
+    .rr-intro { text-align: center; padding: 26px 6px 10px; }
+    .rr-intro h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: .5rem; }
+    .rr-intro p { max-width: 560px; margin: 0 auto 1.2rem; color: #e4e4ea; line-height: 1.55; }
+    .game-wrap h1 em { font-style: normal; }
+  </style>
+</head>
+<body class="game" data-id="game-ready" data-root="../">
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <main class="game-wrap">
+    <p class="kicker">Game</p>
+    <h1>Are you <em>race-ready?</em></h1>
+    <p class="lead">Twelve moments you'll see in a real Grand Prix. For each one, work out what's going on. There's no timer and nothing to fail: every answer comes with a quick explanation and a link to the chapter that covers it.</p>
+    <div class="keys-hint"><span>Pick with <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> or a tap</span><span><kbd>Enter</kbd> next moment</span></div>
+
+    <div class="arena rr" id="rr" aria-live="polite"></div>
+
+    <div class="next-row">
+      <a class="btn btn-ghost" data-guide-prev></a>
+      <a class="btn btn-primary" data-guide-next></a>
+    </div>
+  </main>
+
+  <script src="../assets/js/guide.js"></script>
+  <script src="../assets/js/ambient.js"></script>
+  <script>
+  (() => {
+    const CH = {
+      race:      ['the-race.html', 'The start & the race'],
+      broadcast: ['broadcast.html', 'Reading the TV broadcast'],
+      flags:     ['flags.html', 'Flags & the safety car'],
+      tyres:     ['tyres-and-pit-stops.html', 'Tyres & pit stops'],
+      points:    ['points.html', 'Points & championships'],
+      quali:     ['qualifying.html', 'Practice & qualifying'],
+      overtake:  ['overtaking.html', 'Overtaking'],
+      teams:     ['teams-and-drivers.html', 'Teams & drivers'],
+    };
+    // Each moment: the first option is the right one (options are shuffled when shown).
+    const MOMENTS = [
+      { icon: '🚦', where: 'The start', ch: 'race',
+        text: 'Five red lights are glowing above the grid and 22 cars are revving. When does the race actually start?',
+        opts: ['The moment all five lights go out', 'When a green light comes on', 'As soon as the fifth light comes on', 'When the safety car pulls into the pits'],
+        why: 'Lights out and away we go! After a random pause, all five red lights go out together. Move before that and it\'s a jump start, which earns a penalty.' },
+      { icon: '🟣', where: 'Qualifying on TV', ch: 'broadcast',
+        text: 'The commentator shouts "Purple sector!" What has the driver just done?',
+        opts: ['Gone through that part of the lap faster than anyone else so far', 'Beaten their own personal best', 'Been given a warning by race control', 'Switched to a softer tyre'],
+        why: 'Purple means the fastest anyone has gone through that sector. Green is a driver\'s own personal best, and yellow is slower than their best.' },
+      { icon: '🟨', where: 'Turn 4', ch: 'flags',
+        text: 'A car has spun into the gravel and yellow flags are waving at Turn 4. What must the drivers do there?',
+        opts: ['Slow down and not overtake', 'Stop racing and drive into the pit lane', 'Let the car behind them through', 'Carry on exactly as before'],
+        why: 'Yellow means danger ahead: slow down, no overtaking. Double waved yellows mean slow right down and be ready to stop. Overtaking under yellows earns a penalty.' },
+      { icon: '📻', where: 'Team radio', ch: 'tyres',
+        text: 'The race engineer comes on the radio: "Box, box." What happens next?',
+        opts: ['The driver comes into the pits this lap', 'The driver should defend their position', 'The race is about to be stopped', 'The driver has to save fuel'],
+        why: '"Box, box" means come into the pits this lap, usually for fresh tyres. The whole stop takes only a couple of seconds, but driving through the pit lane costs around 20 seconds in total.' },
+      { icon: '⏱️', where: 'The timing tower', ch: 'broadcast',
+        text: 'The interval between 4th and 5th drops from 1.8 seconds to 0.6 seconds over a few laps. What should you be watching for?',
+        opts: ['A battle: 5th place is catching 4th and may try to pass', 'Nothing: 5th place is falling further behind', 'A pit stop: the interval only shrinks in the pits', 'A red flag'],
+        why: 'The interval is the gap to the car directly in front. When it keeps shrinking, the chasing driver is catching up, and under a second means a real fight.' },
+      { icon: '🔟', where: 'The chequered flag', ch: 'points',
+        text: 'Your favourite driver crosses the line in 10th place. Was it worth anything?',
+        opts: ['Yes: tenth place scores 1 point', 'No: only the podium scores points', 'No: only the top five score', 'Yes: everyone who finishes gets a point'],
+        why: 'The top ten finishers score points: 25, 18, 15, 12, 10, 8, 6, 4, 2 and 1. That single point for 10th can matter a lot, especially to a smaller team.' },
+      { icon: '⏳', where: 'Saturday qualifying', ch: 'quali',
+        text: 'A driver is knocked out in Q1. Where will they start the race?',
+        opts: ['Somewhere from 17th to 22nd', 'Somewhere from 11th to 16th', 'From the pit lane', 'Wherever they finished the last race'],
+        why: 'In Q1 all 22 cars run, and the slowest six are knocked out, filling 17th to 22nd. Six more go out in Q2, and the top ten fight for pole in Q3.' },
+      { icon: '🟡', where: 'The TV graphics', ch: 'flags',
+        text: '"VSC" appears on screen after a car stops beside the track. What does that mean?',
+        opts: ['Virtual safety car: every driver must slow to a set pace, no overtaking', 'A real safety car is leading the field', 'The race has been stopped', 'One driver has been given a warning'],
+        why: 'There\'s no actual car with a virtual safety car. Everyone has to slow to the same pace and can\'t overtake, so the gaps between cars stay roughly the same. With a real safety car the field bunches up behind it.' },
+      { icon: '🟦', where: 'Late in the race', ch: 'flags',
+        text: 'A blue flag is waved at a slow car near the back. What is that driver being told?',
+        opts: ['A faster car is about to lap you: let it past', 'Your car has a mechanical problem', 'The track is slippery ahead', 'You have one lap left'],
+        why: 'Blue means a faster car is about to lap you, so let it through. A black flag with an orange circle is the one for a mechanical problem.' },
+      { icon: '🛞', where: 'Strategy', ch: 'tyres',
+        text: 'It\'s a dry race and a driver started on medium tyres. Which of these must they do before the finish?',
+        opts: ['Use at least one other type of dry tyre, which means at least one pit stop', 'Nothing: they can run mediums all race', 'Switch to wet tyres for at least one lap', 'Stop exactly twice'],
+        why: 'In a dry race every driver must use at least two different types of dry tyre. That rule is why there is at least one pit stop for everyone.' },
+      { icon: '⚡', where: 'Wheel to wheel', ch: 'overtake',
+        text: 'One car is within about a second of the car ahead on a long straight. Under the 2026 rules, what extra help can the chasing driver use?',
+        opts: ['Overtake Mode: an extra boost of electric power', 'DRS: opening a flap in the rear wing', 'A push from a teammate', 'Nothing: overtaking aids were banned'],
+        why: 'DRS is gone in 2026. Every car flattens its wings on the straights (Straight Mode), and a driver close behind another car gets extra electrical energy to attack with, called Overtake Mode.' },
+      { icon: '🤝', where: 'A midfield battle', ch: 'teams',
+        text: 'Two teammates are fighting hard over 6th place. Why do teammates care so much about beating each other?',
+        opts: ['They have the same car, so the teammate is the only fair comparison', 'The team pays only the faster driver', 'Teammates aren\'t allowed to score points together', 'The slower teammate has to retire'],
+        why: 'Teammates drive the same car, so beating your teammate is the clearest way to show you\'re the better driver, and losing to them can put your seat at risk.' },
+    ];
+
+    const box = document.getElementById('rr');
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    let order = [], k = 0, results = [], current = null, answered = false;
+
+    function intro() {
+      box.innerHTML = `<div class="rr-intro">
+        <h3>Twelve moments. No pressure.</h3>
+        <p>Picture yourself on the sofa, race on, snacks out. Each moment is something you'll really see during a Grand Prix.</p>
+        <button class="btn btn-primary" id="rr-go">Lights out ▸</button></div>`;
+      document.getElementById('rr-go').onclick = start;
+    }
+
+    function start() {
+      order = shuffle(MOMENTS); k = 0; results = [];
+      show();
+    }
+
+    function dots() {
+      return '<div class="rr-dots" aria-hidden="true">' + order.map((_, i) =>
+        `<i class="${i < results.length ? (results[i] ? 'ok' : 'miss') : i === k ? 'now' : ''}"></i>`).join('') + '</div>';
+    }
+
+    function show() {
+      const m = order[k];
+      answered = false;
+      current = { m, opts: shuffle(m.opts.map((t, i) => ({ t, ok: i === 0 }))) };
+      box.innerHTML = `<div class="rr-top"><span class="rr-step">Moment <b>${k + 1}</b> of ${order.length}</span>${dots()}</div>
+        <div class="rr-scene"><span class="rr-icon" aria-hidden="true">${m.icon}</span>
+          <div><span class="where">${esc(m.where)}</span><p>${esc(m.text)}</p></div></div>
+        <div class="rr-opts">${current.opts.map((o, i) =>
+          `<button class="rr-opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o.t)}</span></button>`).join('')}</div>
+        <div id="rr-fb"></div>`;
+      box.querySelectorAll('.rr-opt').forEach(b => b.onclick = () => pick(+b.dataset.i));
+    }
+
+    function pick(i) {
+      if (answered || !current) return;
+      answered = true;
+      const ok = current.opts[i].ok, m = current.m, [file, title] = CH[m.ch];
+      results.push(ok);
+      box.querySelectorAll('.rr-opt').forEach((b, j) => {
+        b.disabled = true;
+        if (current.opts[j].ok) b.classList.add('right');
+        else if (j === i) b.classList.add('wrong');
+      });
+      box.querySelector('.rr-dots').outerHTML = dots();
+      const last = k === order.length - 1;
+      document.getElementById('rr-fb').innerHTML = `<div class="rr-fb ${ok ? '' : 'miss'}">
+        <h3>${ok ? 'Spot on!' : 'Not quite, but now you know'}</h3>
+        <p>${esc(m.why)}</p>
+        <p class="learn">Where to learn this: <a href="../chapters/${file}">${esc(title)} →</a></p>
+        <div class="row"><button class="btn btn-primary" id="rr-next">${last ? 'See how you did' : 'Next moment →'}</button></div></div>`;
+      const nb = document.getElementById('rr-next');
+      nb.onclick = next;
+      nb.focus({ preventScroll: true });
+    }
+
+    function next() {
+      if (!answered) return;
+      if (k < order.length - 1) { k++; show(); box.scrollIntoView({ block: 'nearest' }); }
+      else end();
+    }
+
+    function end() {
+      current = null;
+      const right = results.filter(Boolean).length, total = order.length;
+      const missed = [...new Set(order.filter((_, i) => !results[i]).map(m => m.ch))];
+      const msg = right === total ? 'You read every single moment right. Grab a seat: you\'re more than ready for your first Grand Prix.'
+        : right >= total * 0.75 ? 'You\'ve got the hang of it. A quick look at the topics below and you\'ll be following races like a regular.'
+        : right >= total * 0.4 ? 'You already know the important bits. Watching a race will fill in the rest fast, and the chapters below will help.'
+        : 'Everyone starts somewhere, and now you\'ve seen what to look for. A quick read of the chapters below and you\'ll be ready.';
+      box.innerHTML = `<div class="rr-end">
+        <div class="big">${right}<span style="color:var(--muted)">/${total}</span></div>
+        <h3>You're <em>race-ready</em></h3>
+        <p>${msg}</p>
+        ${missed.length ? `<p class="small">Worth a second look:</p><ul class="rr-revisit">${missed.map(c =>
+          `<li><a href="../chapters/${CH[c][0]}">${esc(CH[c][1])} →</a></li>`).join('')}</ul>` : ''}
+        <div class="actions" style="justify-content:center">
+          <button class="btn btn-primary" id="rr-again">↺ Try again</button>
+          <a class="btn btn-ghost" href="../chapters/first-race.html">Plan your first race →</a>
+        </div></div>`;
+      document.getElementById('rr-again').onclick = start;
+    }
+
+    addEventListener('keydown', e => {
+      if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if (current && !answered && /^[1-4]$/.test(e.key)) { e.preventDefault(); pick(+e.key - 1); }
+      else if (current && answered && e.key === 'Enter' && document.activeElement?.id !== 'rr-next') { e.preventDefault(); next(); }
+    });
+
+    window.__raceReady = { MOMENTS, CH, start, pick, next, state: () => ({ k, results, answered, total: order.length }) };
+    intro();
+  })();
+  </script>
+</body>
+</html>

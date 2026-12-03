@@ -24,6 +24,7 @@
     prevBtn.disabled = i === 0;
     nextBtn.textContent = i === slides.length - 1 ? 'Finish ✓' : 'Next →';
     history.replaceState(null, '', '#' + (i + 1));
+    if (i === slides.length - 1 && typeof Guide !== 'undefined' && Guide.markDone) Guide.markDone();
   }
   const next = () => i === slides.length - 1 ? (location.href = nextBtn.dataset.finish) : go(i + 1);
 

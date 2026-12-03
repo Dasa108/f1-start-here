@@ -259,7 +259,7 @@
   $('#go').onclick = () => run(true);
   $('#go-silent').onclick = () => run(false);
   $('#go-skip').onclick = () => showHome();
-  $('#to-home').onclick = () => showHome('part-1');
+  $('#to-home').onclick = () => showHome('journey');
   skipBtn.onclick = skip;
   muteBtn.onclick = () => { muteBtn.textContent = Sound.toggleMute() ? '🔇 Muted' : '🔊 Sound'; };
   document.querySelectorAll('.watch-intro').forEach(b => b.onclick = () => location.assign(location.pathname + '?intro'));
@@ -269,7 +269,7 @@
   let seen = false;
   try { seen = localStorage.getItem('f1-intro-seen') === '1'; } catch (e) {}
   const wantsIntro = new URLSearchParams(location.search).has('intro');
-  if (location.hash === '#chapters') showHome('part-1');
+  if (location.hash === '#chapters') showHome('journey');
   else if (seen && !wantsIntro) showHome();
   else gate.hidden = false;
 })();

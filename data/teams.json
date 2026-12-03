@@ -1,0 +1,83 @@
+{
+  "_note": "Team identities for the 'Teams & rivalries' chapter (chapters/rivals.html). Update for each new season: add, remove or edit teams here; the page reads this file.",
+  "season": 2026,
+  "teams": [
+    {
+      "id": "ferrari",
+      "name": "Ferrari",
+      "colour": "#e8002d",
+      "base": "Maranello, Italy",
+      "story": "The only team to have raced in every Formula 1 season since the championship began in 1950. Its passionate fans are called the tifosi."
+    },
+    {
+      "id": "mclaren",
+      "name": "McLaren",
+      "colour": "#ff8000",
+      "base": "Woking, England",
+      "story": "Founded by New Zealand racer Bruce McLaren and racing in F1 since 1966. Senna, Prost, Häkkinen and Hamilton all won titles here."
+    },
+    {
+      "id": "williams",
+      "name": "Williams",
+      "colour": "#64c4ff",
+      "base": "Grove, England",
+      "story": "Founded by Frank Williams and Patrick Head. Nine Constructors' Championships make it one of the most successful teams in history."
+    },
+    {
+      "id": "mercedes",
+      "name": "Mercedes",
+      "colour": "#27f4d2",
+      "base": "Brackley, England",
+      "story": "Won eight Constructors' Championships in a row, from 2014 to 2021, the most dominant run in F1 history."
+    },
+    {
+      "id": "red_bull",
+      "name": "Red Bull",
+      "colour": "#3671c6",
+      "base": "Milton Keynes, England",
+      "story": "Owned by the energy-drink company and in F1 since 2005. Sebastian Vettel and Max Verstappen won all their titles here."
+    },
+    {
+      "id": "aston_martin",
+      "name": "Aston Martin",
+      "colour": "#229971",
+      "base": "Silverstone, England",
+      "story": "Named after the British sports-car maker, with a new factory beside Silverstone and Honda engines from 2026."
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine",
+      "colour": "#ff87bc",
+      "base": "Enstone, England",
+      "story": "Renault's team, racing from the Enstone factory that won championships in its earlier lives as Benetton and Renault."
+    },
+    {
+      "id": "rb",
+      "name": "Racing Bulls",
+      "colour": "#6692ff",
+      "base": "Faenza, Italy",
+      "story": "Red Bull's second team, where young drivers prove themselves before a possible move up. It began life as Minardi."
+    },
+    {
+      "id": "haas",
+      "name": "Haas",
+      "colour": "#b6babd",
+      "base": "USA and Banbury, England",
+      "story": "An American team that joined in 2016, working closely with Ferrari and using its engines."
+    },
+    {
+      "id": "audi",
+      "name": "Audi",
+      "colour": "#bb0a30",
+      "base": "Hinwil, Switzerland",
+      "story": "The German car maker took over the long-running Sauber team for 2026, building both its own car and its own engine."
+    },
+    {
+      "id": "cadillac",
+      "name": "Cadillac",
+      "colour": "#e6e6e6",
+      "base": "USA and Silverstone, England",
+      "story": "The newest team: an American entry that joined in 2026 as F1's 11th team, using Ferrari engines to begin with."
+    }
+  ]
+}

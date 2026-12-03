@@ -40,6 +40,18 @@
 
   <section class="slide">
     <div class="slide-inner">
+      <p class="kicker">Quick reference</p>
+      <h2>Tap a <em>flag</em></h2>
+      <div class="visual ff">
+        <div class="ff-grid"><button class="ff-btn on" data-i="0" aria-label="Yellow"><i class="flag yellow"></i><span>Yellow</span></button><button class="ff-btn" data-i="1" aria-label="Double yellow"><i class="flag yellow double"></i><span>Double yellow</span></button><button class="ff-btn" data-i="2" aria-label="Green"><i class="flag green"></i><span>Green</span></button><button class="ff-btn" data-i="3" aria-label="Blue"><i class="flag blue"></i><span>Blue</span></button><button class="ff-btn" data-i="4" aria-label="Red"><i class="flag red"></i><span>Red</span></button><button class="ff-btn" data-i="5" aria-label="Chequered"><i class="flag chequered"></i><span>Chequered</span></button><button class="ff-btn" data-i="6" aria-label="Black & white"><i class="flag warn"></i><span>Black & white</span></button><button class="ff-btn" data-i="7" aria-label="Black with orange disc"><i class="flag meatball"></i><span>Black with orange disc</span></button><button class="ff-btn" data-i="8" aria-label="Black"><i class="flag black"></i><span>Black</span></button><button class="ff-btn" data-i="9" aria-label="Safety car"><i class="flag sc"></i><span>Safety car</span></button><button class="ff-btn" data-i="10" aria-label="Virtual safety car"><i class="flag vsc"></i><span>Virtual safety car</span></button></div>
+        <div class="ff-panel" id="ff-panel" aria-live="polite"></div>
+      </div>
+      <p class="note">Marshals wave flags at posts around the track, and electronic light panels show the same signals. The next slides explain the most important ones in more detail.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
       <p class="kicker">Danger</p>
       <h2>Yellow: <em>slow down</em></h2>
       <div class="visual flags"><div class="flag-card pop" style="--i:0"><i class="flag yellow"></i><div><h3>Single waved yellow</h3><p>Danger ahead, for example a car stopped by the track. Slow down, and no overtaking.</p></div></div><div class="flag-card pop" style="--i:1"><i class="flag yellow double"></i><div><h3>Double waved yellow</h3><p>Serious danger. Slow right down and be ready to stop. No overtaking.</p></div></div></div><p class="note">Overtaking under yellow flags earns a penalty, and drivers who don't slow enough get investigated.</p>
@@ -112,5 +124,18 @@
   <script src="../assets/js/guide.js"></script>
   <script src="../assets/js/ambient.js"></script>
   <script src="../assets/js/slides.js"></script>
+  <script>
+  (() => {
+    const F = [["Yellow", "Danger ahead, such as a car stopped beside the track.", "Slow down, no overtaking, and be ready to change direction."], ["Double yellow", "Serious danger: the track may be partly blocked, or marshals are working on it.", "Slow right down and be prepared to stop. No overtaking."], ["Green", "The danger is past and the track is clear.", "Back to racing."], ["Blue", "A faster car is about to lap you.", "Let it past at the first safe chance. Ignoring blue flags earns a penalty."], ["Red", "The session is stopped, for example after a big crash or very heavy rain.", "Slow down, no overtaking, and return to the pit lane."], ["Chequered", "The end of the race or session.", "Finish the lap, then do a slow cool-down lap."], ["Black & white", "A warning for unsporting driving, shown with the driver's number.", "Clean it up: a repeat usually means a penalty."], ["Black with orange disc", "The car has a problem, such as a loose part. Shown with the number.", "Come into the pits to get it fixed."], ["Black", "Disqualification, shown with the driver's number.", "Return to the pits. The race is over for that driver."], ["Safety car", "A safety car has come out, usually after a crash. Shown on boards with yellow flags.", "Slow down, no overtaking, and queue up behind the safety car."], ["Virtual safety car", "A smaller incident: no real car comes out.", "Slow to the set pace shown on the steering wheel. No overtaking."]];
+    const panel = document.getElementById('ff-panel'); if (!panel) return;
+    const show = i => {
+      const [n, m, d] = F[i];
+      panel.innerHTML = `<h3>${n}</h3><p><b>Means</b>${m}</p><p><b>The driver must</b>${d}</p>`;
+      document.querySelectorAll('.ff-btn').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+    };
+    document.querySelectorAll('.ff-btn').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+    show(0);
+  })();
+  </script>
 </body>
 </html>

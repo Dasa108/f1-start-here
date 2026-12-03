@@ -40,14 +40,17 @@
 
   <section class="slide">
     <div class="slide-inner">
-      <p class="kicker">The race weekend</p>
-      <h2>Three days, <em>one goal</em></h2>
-      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-        <div class="card pop" style="--i:0"><h3>Friday · Practice</h3><p>Teams test set-ups and tyres, and drivers learn the track. Nothing is at stake yet.</p></div>
-        <div class="card pop" style="--i:1"><h3>Saturday · Qualifying</h3><p>A shootout to decide the starting order. The fastest lap starts at the front.</p></div>
-        <div class="card pop" style="--i:2"><h3>Sunday · The race</h3><p>About 305 km, usually 50 to 70 laps, and around 90 minutes of racing. This is where the points are.</p></div>
+      <p class="kicker">The weekend at a glance</p>
+      <h2>Three days, <em>tap any session</em></h2>
+      <div class="visual wk" id="wk">
+        <div class="seg wk-mode" role="tablist" aria-label="Weekend type">
+          <button class="on" data-mode="normal" role="tab" aria-selected="true">Normal weekend</button>
+          <button data-mode="sprint" role="tab" aria-selected="false">Sprint weekend</button>
+        </div>
+        <div class="wk-days" id="wk-days"></div>
+        <div class="wk-detail" id="wk-detail" aria-live="polite"></div>
       </div>
-      <p class="note">Some weekends also include a short <strong>Sprint</strong> race on Saturday, which pays out fewer points.</p>
+      <p class="note">Six of the 24 rounds in 2026 are sprint weekends. Exact session times change from race to race.</p>
     </div>
   </section>
 
@@ -70,12 +73,14 @@
     <div class="slide-inner">
       <p class="kicker">Saturday</p>
       <h2>Qualifying: <em>the knockout</em></h2>
-      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-      <div class="card pop" style="--i:0"><h3>Q1 · 18 minutes</h3><p>All 22 cars go out. The slowest six are knocked out and will start from 17th to 22nd.</p></div>
-      <div class="card pop" style="--i:1"><h3>Q2 · 15 minutes</h3><p>The 16 survivors go again. Six more are knocked out, filling 11th to 16th.</p></div>
-      <div class="card pop" style="--i:2"><h3>Q3 · 12 minutes</h3><p>The fastest ten fight for <strong>pole position</strong>, first place on the grid.</p></div>
+      <div class="visual ko" id="ko">
+        <div class="seg ko-steps" role="tablist" aria-label="Qualifying stage">
+          <button class="on" data-step="0">Q1 starts</button><button data-step="1">After Q1</button><button data-step="2">After Q2</button><button data-step="3">Q3</button>
+        </div>
+        <ol class="ko-grid" id="ko-grid" aria-label="22 cars, ordered by lap time"></ol>
+        <p class="explain-small" id="ko-text"></p>
       </div>
-      <p>Only each driver's <strong>single fastest lap</strong> counts, so qualifying is all about one perfect lap.</p>
+      <p class="note">Only each driver's <strong>single fastest lap</strong> counts. Times reset in each session, and the order here is just an example.</p>
     </div>
   </section>
 
@@ -117,5 +122,78 @@
   <script src="../assets/js/guide.js"></script>
   <script src="../assets/js/ambient.js"></script>
   <script src="../assets/js/slides.js"></script>
+  <script>
+  (() => {
+    /* ---- weekend timeline ---- */
+    const S = {
+      fp: { name: 'Practice (FP1, FP2, FP3)', what: 'One-hour sessions where nothing is at stake. Cars run laps with different set-ups, fuel loads and tyres.',
+            why: 'Every track is different, so teams need track time to find the right set-up before it counts.',
+            goal: 'Find the car\'s balance, learn how each tyre behaves, and practise race-length runs on heavy fuel.',
+            watch: 'Don\'t read too much into the timesheet: teams run different fuel loads. Watch who looks comfortable and who keeps spinning.' },
+      quali: { name: 'Qualifying (Q1, Q2, Q3)', what: 'A three-part knockout. Each driver\'s single fastest lap counts. The slowest six drop out in Q1, six more in Q2, and the top ten fight for pole in Q3.',
+            why: 'It sets the starting grid for Sunday, and overtaking is hard, so starting at the front is a huge advantage.',
+            goal: 'One perfect lap on low fuel and fresh soft tyres, at the right moment, because the track gets faster as more rubber goes down.',
+            watch: 'The final minutes of each part, when everyone sets their best lap. Watch for purple sectors and laps deleted for track limits.' },
+      sq: { name: 'Sprint Qualifying (SQ1, SQ2, SQ3)', what: 'A shorter version of the knockout, run on Friday on sprint weekends. It only sets the grid for Saturday\'s Sprint.',
+            why: 'Sprint weekends replace most practice with extra competitive sessions.',
+            goal: 'Get a good Sprint grid position with very little practice time to prepare.',
+            watch: 'Surprises: with only one practice session, some teams arrive with the car not quite right.' },
+      sprint: { name: 'The Sprint', what: 'A short race of about 100 km (roughly a third of a Grand Prix) with no compulsory pit stop.',
+            why: 'Extra racing and extra points on six weekends a season.',
+            goal: 'Score points: 8 for the win down to 1 for 8th, counting towards both championships.',
+            watch: 'The start and first laps. With no pit stops, track position is everything.' },
+      race: { name: 'The Grand Prix', what: 'The main event: about 305 km, usually 50 to 70 laps, with at least one pit stop in a dry race.',
+            why: 'This is where the big points are: 25 for the win, down to 1 for 10th.',
+            goal: 'Turn the grid position into points with the right tyre strategy and a clean race.',
+            watch: 'The start, the pit-stop phase, battles for the last points places, and the final ten laps.' },
+    };
+    const MODES = {
+      normal: [['Friday', ['fp:FP1', 'fp:FP2']], ['Saturday', ['fp:FP3', 'quali:Qualifying']], ['Sunday', ['race:Grand Prix']]],
+      sprint: [['Friday', ['fp:FP1', 'sq:Sprint Qualifying']], ['Saturday', ['sprint:Sprint', 'quali:Qualifying']], ['Sunday', ['race:Grand Prix']]],
+    };
+    const days = document.getElementById('wk-days'), detail = document.getElementById('wk-detail');
+    if (days) {
+      let mode = 'normal', sel = 'quali';
+      const draw = () => {
+        days.innerHTML = MODES[mode].map(([d, ss]) => `<div class="wk-day"><b>${d}</b>${ss.map(x => { const [k, label] = x.split(':');
+          return `<button class="wk-s wk-${k} ${k === sel ? 'on' : ''}" data-k="${k}">${label}</button>`; }).join('')}</div>`).join('');
+        const d = S[sel];
+        detail.innerHTML = `<h3>${d.name}</h3><dl>
+          <dt>What happens</dt><dd>${d.what}</dd><dt>Why</dt><dd>${d.why}</dd>
+          <dt>What teams want</dt><dd>${d.goal}</dd><dt>What to watch</dt><dd>${d.watch}</dd></dl>`;
+        days.querySelectorAll('.wk-s').forEach(b => b.onclick = () => { sel = b.dataset.k; draw(); });
+      };
+      document.querySelectorAll('.wk-mode button').forEach(b => b.onclick = () => {
+        mode = b.dataset.mode;
+        document.querySelectorAll('.wk-mode button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+        if (!MODES[mode].some(([, ss]) => ss.some(x => x.startsWith(sel + ':')))) sel = 'race';
+        draw();
+      });
+      draw();
+    }
+
+    /* ---- qualifying knockout ---- */
+    const grid = document.getElementById('ko-grid'), text = document.getElementById('ko-text');
+    if (grid) {
+      const T = [
+        'All <strong>22 cars</strong> go out in Q1 and set lap times.',
+        'The slowest <strong>six</strong> are knocked out. They will start from <strong>17th to 22nd</strong>.',
+        'Q2: the 16 survivors go again, and six more are out, filling <strong>11th to 16th</strong>.',
+        'Q3: the fastest <strong>ten</strong> fight for <strong>pole position</strong>. The quickest lap starts first on Sunday.',
+      ];
+      grid.innerHTML = Array.from({ length: 22 }, (_, i) => `<li data-p="${i + 1}"><span>${i + 1}</span></li>`).join('');
+      const step = k => {
+        grid.querySelectorAll('li').forEach(li => {
+          const p = +li.dataset.p;
+          li.className = (k >= 1 && p > 16) ? 'out q1' : (k >= 2 && p > 10) ? 'out q2' : (k === 3 && p === 1) ? 'pole' : '';
+        });
+        text.innerHTML = T[k];
+        document.querySelectorAll('.ko-steps button').forEach(b => b.classList.toggle('on', +b.dataset.step === k));
+      };
+      document.querySelectorAll('.ko-steps button').forEach(b => b.onclick = () => step(+b.dataset.step));
+      step(0);
+    }
+  })();
+  </script>
 </body>
 </html>

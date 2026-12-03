@@ -6,12 +6,14 @@ const Ambient = (() => {
     home:  { colors: ['#e10a2a', '#5b1aa8', '#ff8a00'], mix: { tyre: 5, nut: 3, screw: 3, washer: 2 }, count: 18, alpha: 0.17 },
     intro: { colors: ['#e10a2a', '#5b1aa8', '#3a0710'], mix: {}, count: 0, alpha: 0 },
     game:  { colors: ['#1fae4b', '#0f6d8a', '#e10a2a'], mix: { tyre: 4, chequer: 2, nut: 2 }, count: 12, alpha: 0.13 },
-    1: { colors: ['#ff3b52', '#7a1030', '#ff7a36'], mix: { tyre: 4, nut: 3, screw: 3 }, count: 11, alpha: 0.12 },
-    2: { colors: ['#ff9a1f', '#ffd21f', '#e10a2a'], mix: { tyre: 3, chequer: 3, nut: 2 }, count: 11, alpha: 0.12 },
-    3: { colors: ['#2fd27a', '#ffd21f', '#0f8ab0'], mix: { tyre: 6, washer: 2 }, count: 11, alpha: 0.12 },
-    4: { colors: ['#4d8dff', '#7a3cff', '#27f4d2'], mix: { screw: 3, nut: 3, washer: 2, gear: 2 }, count: 11, alpha: 0.12 },
-    5: { colors: ['#e0b43a', '#7a1030', '#5b1aa8'], mix: { tyre: 3, chequer: 3 }, count: 10, alpha: 0.12 },
-    6: { colors: ['#27c2f4', '#1e6bff', '#a020f0'], mix: { gear: 4, nut: 3, screw: 3 }, count: 12, alpha: 0.13 },
+    0: { colors: ['#e10a2a', '#5b1aa8', '#ff7a36'], mix: { tyre: 4, chequer: 2, nut: 2 }, count: 11, alpha: 0.12 },   // Lights out
+    1: { colors: ['#ff3b52', '#7a1030', '#ff7a36'], mix: { tyre: 4, nut: 3, screw: 3 }, count: 11, alpha: 0.12 },       // Meet the sport
+    2: { colors: ['#ff9a1f', '#ffd21f', '#e10a2a'], mix: { tyre: 3, chequer: 3, nut: 2 }, count: 11, alpha: 0.12 },    // The weekend
+    3: { colors: ['#2fd27a', '#ffd21f', '#0f8ab0'], mix: { tyre: 6, washer: 2 }, count: 11, alpha: 0.12 },             // The race
+    4: { colors: ['#4d8dff', '#7a3cff', '#27f4d2'], mix: { screw: 3, nut: 3, washer: 2, gear: 2 }, count: 11, alpha: 0.12 }, // The machine
+    5: { colors: ['#e0b43a', '#7a1030', '#5b1aa8'], mix: { tyre: 3, chequer: 3 }, count: 10, alpha: 0.12 },           // The human side
+    6: { colors: ['#ff3b52', '#e0b43a', '#2fd27a'], mix: { chequer: 4, tyre: 3 }, count: 11, alpha: 0.12 },            // You're ready
+    7: { colors: ['#27c2f4', '#1e6bff', '#a020f0'], mix: { gear: 4, nut: 3, screw: 3 }, count: 12, alpha: 0.13 },     // Deep dive
   };
   const TYRE_BANDS = ['#e10a2a', '#ffd21f', '#f0f0f0', '#2fb84a', '#1e7bff'];
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

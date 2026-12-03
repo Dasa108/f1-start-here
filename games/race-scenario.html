@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game: You're the Driver | F1 Start Here</title>
+  <meta name="description" content="A short, branching race where you make the calls: overtake, save tyres, pit or defend. See what happens and learn the racing idea behind every decision.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .sc-arena { min-height: 520px; padding: 20px; display: grid; align-content: start; gap: 16px; }
+    .sc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .sc-top .kicker { margin: 0; }
+    .sc-title { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.05; }
+    .sc-sit { color: #e4e4ea; font-size: clamp(1rem, 2vw, 1.12rem); line-height: 1.6; max-width: 720px; }
+
+    /* HUD */
+    .sc-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .sc-hud > div { padding: 10px 12px; border-radius: 12px; background: rgba(10, 10, 16, .7); border: 1px solid var(--line); min-width: 0; }
+    .sc-hud span { display: block; color: var(--muted); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+    .sc-hud b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1.25rem, 3.4vw, 1.7rem); line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sc-hud b.up { color: #3ddc84; } .sc-hud b.down { color: var(--red-2); }
+    .sc-tyre { display: flex; align-items: center; gap: 8px; }
+    .sc-tyre .tyre-i { flex: none; }
+    .wear { height: 6px; border-radius: 3px; background: #1c1c26; overflow: hidden; margin-top: 6px; }
+    .wear i { display: block; height: 100%; border-radius: 3px; transition: width .4s, background .4s; }
+    @media (max-width: 560px) { .sc-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* mini track strip */
+    .sc-strip { width: 100%; height: 64px; display: block; }
+
+    .sc-choices { display: grid; gap: 8px; }
+    .sc-choices button { display: flex; gap: 12px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(18, 18, 26, .9); font-size: 1rem; line-height: 1.35; transition: border-color .15s, background .15s; }
+    .sc-choices button:hover:not(:disabled) { border-color: var(--muted); }
+    .sc-choices button kbd { flex: none; }
+    .sc-choices button:disabled { opacity: .45; cursor: default; }
+    .sc-choices button.picked { opacity: 1; border-color: var(--accent, var(--red)); background: #ffffff0a; }
+
+    .sc-result { display: none; padding: 16px 18px; border-radius: 14px; background: rgba(10, 10, 16, .85); border: 1px solid var(--line); border-left: 4px solid var(--g, var(--muted)); }
+    .sc-result.on { display: block; }
+    .sc-result .grade { display: inline-block; padding: .15em .7em; border-radius: 999px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; color: #06060a; background: var(--g); }
+    .sc-result h4 { margin: .8rem 0 .2rem; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .sc-result p { margin: 0; color: #e4e4ea; line-height: 1.55; }
+    .sc-result .concept { display: inline-flex; gap: 8px; align-items: center; margin-top: .9rem; padding: .35em .9em; border-radius: 999px; border: 1px solid var(--line); font-size: .9rem; }
+    .sc-result .concept b { color: var(--fg); }
+    .sc-next { margin-top: 14px; }
+
+    .notes { list-style: none; display: grid; gap: 6px; text-align: left; max-width: 520px; width: 100%; }
+    .notes li { padding: 8px 12px; border-radius: 10px; background: rgba(18, 18, 26, .9); border: 1px solid var(--line); font-size: .92rem; color: #cfcfd6; }
+    .notes li b { color: var(--fg); }
+    .res-pos { font-family: var(--display); font-weight: 800; font-size: clamp(3.5rem, 12vw, 6rem); line-height: 1; }
+    .sc-arena .overlay { overflow-y: auto; align-content: safe center; background: rgba(11, 11, 16, .98); }
+    /* while the start or results screen is up, hide the race underneath completely */
+    .sc-arena.idle > :not(.overlay) { visibility: hidden; }
+    @media (prefers-reduced-motion: reduce) { .wear i { transition: none; } }
+  </style>
+</head>
+<body class="game" data-id="game-scenario" data-root="../">
+  <header class="ch-top">
+    <a class="home" href="../index.html#chapters">F<b>1</b> · Start Here</a>
+    <span class="ch-label"></span>
+  </header>
+
+  <main class="game-wrap">
+    <p class="kicker">Game</p>
+    <h1>You're the <em>driver</em></h1>
+    <p class="lead">A short, made-up race from lights out to the chequered flag. At each key moment you make the call. Then you'll see what happens, why, and the racing idea behind it.</p>
+    <div class="keys-hint"><span><kbd>1</kbd>–<kbd>4</kbd> choose</span><span><kbd>Enter</kbd> continue</span></div>
+
+    <div class="arena sc-arena idle" id="arena">
+      <div class="sc-top">
+        <p class="kicker" id="sc-lap">Lap 1 of 30</p>
+        <span class="small" id="sc-step"></span>
+      </div>
+      <div class="sc-title" id="sc-title"></div>
+      <p class="sc-sit" id="sc-sit"></p>
+
+      <div class="sc-hud" aria-live="polite">
+        <div><span>Position</span><b id="h-pos">P2</b></div>
+        <div><span id="h-gap-l">Gap ahead</span><b id="h-gap">–</b></div>
+        <div><span>Tyres</span><div class="sc-tyre"><span class="tyre-i" id="h-tyre" style="--t:#ffd21f">M</span><b id="h-age">0 laps</b></div></div>
+        <div><span>Tyre wear</span><b id="h-wear">0%</b><div class="wear"><i id="h-wear-bar"></i></div></div>
+      </div>
+      <svg class="sc-strip" id="sc-strip" viewBox="0 0 600 64" aria-hidden="true"></svg>
+
+      <div class="sc-choices" id="sc-choices"></div>
+
+      <div class="sc-result" id="sc-result" aria-live="polite">
+        <span class="grade" id="r-grade"></span>
+        <h4>What happened</h4><p id="r-what"></p>
+        <h4>Why</h4><p id="r-why"></p>
+        <span class="concept">Racing idea: <b id="r-concept"></b></span>
+        <div class="sc-next"><button class="btn btn-primary" id="r-next">Next ▸</button></div>
+      </div>
+
+      <div class="overlay" id="intro">
+        <h3>Lights out in 3… 2… 1…</h3>
+        <p>You start second on medium tyres in a 30-lap race. Eight decisions stand between you and the chequered flag. Some calls are smart, some are costly, and every one teaches you something.</p>
+        <button class="btn btn-primary" id="start">Lights out ▸</button>
+      </div>
+      <div class="overlay" id="final" hidden>
+        <p class="kicker">Chequered flag</p>
+        <div class="res-pos" id="f-pos">P2</div>
+        <p id="f-verdict"></p>
+        <p class="small">Your race engineer's notes:</p>
+        <ul class="notes" id="f-notes"></ul>
+        <button class="btn btn-primary" id="again">↺ Race again</button>
+      </div>
+    </div>
+    <p class="small">A fictional race with made-up gaps and lap counts, built to show how real F1 decisions work. It's not a physics simulation.</p>
+
+    <div class="next-row">
+      <a class="btn btn-ghost" data-guide-prev></a>
+      <a class="btn btn-primary" data-guide-next></a>
+    </div>
+  </main>
+
+  <script src="../assets/js/guide.js"></script>
+  <script src="../assets/js/ambient.js"></script>
+  <script>
+  (() => {
+    const LAPS = 30;
+    const TYRES = {
+      S: { name: 'Soft', col: '#e10a2a', rate: 5.5 },
+      M: { name: 'Medium', col: '#ffd21f', rate: 2.4 },
+      H: { name: 'Hard', col: '#f0f0f0', rate: 1.5 },
+    };
+    const GRADES = {
+      good: { label: 'Great call', col: '#3ddc84' },
+      ok: { label: 'Fair call', col: '#ffd21f' },
+      bad: { label: 'Costly', col: '#ff3b52' },
+    };
+    const clampPos = p => Math.max(1, Math.min(20, p));
+
+    // ---- race state (everything is deterministic: the same choice always gives the same result) ----
+    let s;
+    function fresh() {
+      return { lap: 1, pos: 2, gap: 0.6, comp: 'M', pitLap: 0, extra: 0, stops: 0, used: new Set(['M']),
+               scFresh: false, penalty: 0, notes: [], grades: [] };
+    }
+    const wear = st => Math.max(0, Math.min(100, Math.round((st.lap - st.pitLap) * TYRES[st.comp].rate + st.extra)));
+    const age = st => st.lap - st.pitLap;
+    const ahead = st => `The car in P${st.pos - 1}`;
+    function pit(st, comp, lap) { st.stops++; st.comp = comp; st.pitLap = lap; st.extra = 0; st.used.add(comp); }
+
+    // ---- the race: eight moments, each with choices that change the state ----
+    const MOMENTS = [
+      { lap: 1, title: 'Lights out!',
+        sit: st => 'You get away well from P2. The leader is gone into Turn 1, and the car from P3 pulls alongside you as you approach the braking zone.',
+        choices: st => [
+          { label: 'Dive down the inside of the leader into Turn 1', apply: st => { st.pos = 4; st.gap = 0.9; st.extra += 6; return {
+              grade: 'bad', concept: 'Lap one risk',
+              what: 'You brake too late, lock a front wheel and slide wide. The cars from P3 and P4 both slip past. You drop to P4.',
+              why: 'On lap one the tyres and brakes are still cold and the fuel tank is full, so the car takes longer to stop. A late lunge here rarely works.' }; } },
+          { label: 'Hold your line and cover the inside', apply: st => { st.gap = 1.1; return {
+              grade: 'good', concept: 'Track position',
+              what: 'You keep the inside line. The car alongside has to go around the outside, the long way, and tucks in behind. You hold P2.',
+              why: 'Whoever holds the inside of a corner usually keeps the place. Making one move to defend is allowed.' }; } },
+          { label: 'Back out of it to avoid contact', apply: st => { st.pos = 3; st.gap = 0.7; return {
+              grade: 'ok', concept: 'Surviving Turn 1',
+              what: 'No contact and no damage, but the car alongside takes P2. You’re P3.',
+              why: 'Avoiding a crash is never wrong, but places given away on lap one are hard to win back later.' }; } },
+        ] },
+
+      { lap: 8, title: 'Stuck behind',
+        sit: st => `${ahead(st)} is ${st.gap.toFixed(1)} s ahead on the same medium tyres. Every time you get within a second, your front tyres start sliding through the fast corners.`,
+        choices: st => [
+          { label: 'Push hard and stay within a second', apply: st => { st.extra += 12; st.gap = 0.7; return {
+              grade: 'ok', concept: 'Dirty air',
+              what: 'You stay close, but you can’t get alongside. Your tyre wear climbs quickly.',
+              why: 'The turbulent air behind another car takes grip away from your wings, so your tyres slide and overheat. You pay for following closely.' }; } },
+          { label: 'Drop back to two seconds and look after your tyres', apply: st => { st.extra -= 4; st.gap = 2.0; return {
+              grade: 'good', concept: 'Clean air & tyre management',
+              what: 'In clean air your tyres cool down and stop sliding. You’re two seconds back, with fresher rubber than the car ahead.',
+              why: 'Healthier tyres give you more options when the pit window opens.' }; } },
+          { label: 'Try a move around the outside at the hairpin', apply: st => { st.pos = clampPos(st.pos + 1); st.gap = 0.5; st.extra += 8; return {
+              grade: 'bad', concept: 'Low-percentage moves',
+              what: 'The car ahead defends the inside, you run wide, and the car behind you takes the chance. You lose a place.',
+              why: 'Going around the outside of a slow corner almost never works against a driver who covers the inside.' }; } },
+        ] },
+
+      { lap: 14, title: 'The pit window opens',
+        sit: st => `${ahead(st)} is ${st.gap.toFixed(1)} s ahead and hasn’t pitted yet. Your mediums are ${wear(st)}% worn. Your race engineer asks what you want to do.`,
+        choices: st => [
+          { label: 'Box now for hard tyres: try the undercut', apply: st => {
+              const works = st.gap <= 2.2; pit(st, 'H', 14);
+              if (works) { st.pos = clampPos(st.pos - 1); st.gap = 3.5; } else st.gap = 1.0;
+              return { grade: 'good', concept: 'The undercut',
+                what: works ? 'Your first laps on fresh tyres are much faster than their laps on old ones. When they pit a lap later, they come out behind you. Up a place!'
+                            : 'Fresh tyres make you faster, but you were too far behind to jump them. You close the gap to a second.',
+                why: 'New tyres are quicker than worn ones, so pitting first can win the place in the pits. It only works if you’re close enough.' }; } },
+          { label: 'Stay out longer: try the overcut', apply: st => {
+              const w = wear(st);
+              if (w <= 35) { pit(st, 'H', 18); st.pos = clampPos(st.pos - 1); st.gap = 2.4; return {
+                grade: 'good', concept: 'The overcut',
+                what: 'The car ahead pits. Your tyres still have life, so you set fast laps in clean air and pit four laps later. You come out ahead!',
+                why: 'The overcut works when your old tyres are still healthy and the other car’s new tyres take time to warm up.' }; }
+              pit(st, 'H', 17); st.pos = clampPos(st.pos + 1); st.gap = 1.0; return {
+                grade: 'bad', concept: 'The overcut needs healthy tyres',
+                what: 'Your worn mediums fade badly. You lose seconds per lap, the car behind pits first and gets past, and you stop on lap 17. Down a place.',
+                why: `Your tyres were already ${w}% worn. Staying out on tired tyres hands the advantage to everyone on fresh rubber.` }; } },
+          { label: 'Box for soft tyres to the end: 16 laps', apply: st => {
+              const works = st.gap <= 2.2; pit(st, 'S', 14);
+              if (works) { st.pos = clampPos(st.pos - 1); st.gap = 3.0; } else st.gap = 1.0;
+              return { grade: 'ok', concept: 'Compound choice',
+                what: works ? 'Softs are very fast at first and you jump the car ahead. But you’ve asked a lot from them.' : 'Softs are very fast at first, but you were too far back to jump anyone.',
+                why: 'Softs give the most grip but wear out fastest. Sixteen laps on them is a stretch, and they may be finished before the end.' }; } },
+          { label: 'Stay out and hope for a safety car', apply: st => { st.extra += 15; pit(st, 'H', 17); st.pos = clampPos(st.pos + 1); st.gap = 1.6; return {
+              grade: 'bad', concept: 'Don’t race on hope',
+              what: 'No safety car comes. Your tyres fall away, and you’re forced to stop on lap 17, rejoining in traffic. Down a place.',
+              why: 'Teams do gamble on safety cars, but only when the cost of waiting is small. Waiting on worn tyres is expensive.' }; } },
+        ] },
+
+      { lap: 20, title: 'An opportunity',
+        sit: st => st.pos === 1
+          ? 'You’re leading! The car behind is 0.9 s back on fresher tyres, close enough to use Overtake Mode on the long straight.'
+          : `You’ve caught ${ahead(st).toLowerCase()}. They’re 0.8 s ahead on tyres six laps older than yours, and the longest straight on the lap is coming up.`,
+        choices: st => st.pos === 1 ? [
+          { label: 'Defend the inside before the braking zone', apply: st => ({
+              grade: 'good', concept: 'Defending',
+              what: 'You move to the inside once, before the braking zone. They have to try the outside and can’t make it stick. You stay in the lead.',
+              why: 'A defending driver may make one move to block. Doing it early, before braking, is fair and effective.' }) },
+          { label: 'Weave down the straight to break their tow', apply: st => { st.penalty += 5; return {
+              grade: 'bad', concept: 'The one-move rule',
+              what: 'You keep the lead for now, but race control gives you a 5-second penalty for moving more than once.',
+              why: 'Changing direction more than once to defend is dangerous at these speeds, so it’s against the rules.' }; } },
+          { label: 'Use your own Boost out of the last corner', apply: st => ({
+              grade: 'good', concept: 'Boost & energy management',
+              what: 'You deploy extra electrical energy where it matters. The car behind drops to 1.3 s back, too far for Overtake Mode.',
+              why: 'Every driver can choose when to spend their battery energy. Spent well, it keeps attackers out of range.' }) },
+        ] : [
+          { label: 'Use Overtake Mode on the straight', apply: st => { st.pos = clampPos(st.pos - 1); st.gap = 2.5; return {
+              grade: 'good', concept: 'Overtake Mode',
+              what: 'Within one second, you get an extra boost of electrical energy. You pull alongside on the straight and complete the pass into the next corner.',
+              why: 'In 2026 there’s no DRS. Instead a driver within about a second of the car ahead gets extra energy to attack, and your fresher tyres let you stay ahead in the corners.' }; } },
+          { label: 'Lunge at the slow hairpin instead', apply: st => { st.extra += 6; st.gap = 1.0; return {
+              grade: 'ok', concept: 'Pick your moment',
+              what: 'They cover the inside and you have to back out. No pass, and a little more tyre wear.',
+              why: 'The straight was the better place to attack, because that’s where your energy boost works best.' }; } },
+          { label: 'Wait a few laps, their tyres will fade', apply: st => { st.pos = clampPos(st.pos - 1); st.gap = 3.0; return {
+              grade: 'ok', concept: 'Tyre offset',
+              what: 'Three laps later their tyres drop off and you pass them easily. But the car ahead of them has pulled away.',
+              why: 'Being on newer tyres than a rival (a tyre offset) means time is on your side. Patience works, but it costs laps.' }; } },
+          { label: 'Box again for fresh soft tyres', apply: st => { pit(st, 'S', 20); st.pos = clampPos(st.pos + 2); st.gap = 1.5; return {
+              grade: 'bad', concept: 'The cost of a pit stop',
+              what: 'The stop costs you about 20 seconds. You rejoin two places down.',
+              why: 'An extra stop is only worth it if fresh tyres can win back all the time you lose in the pit lane.' }; } },
+        ] },
+
+      { lap: 23, title: 'Blue flags',
+        sit: st => 'You catch a backmarker, a slower car about to be lapped. The marshals start waving blue flags at them.',
+        choices: st => [
+          { label: 'Stay patient: they have to let you through', apply: st => ({
+              grade: 'good', concept: 'Blue flags',
+              what: 'Two corners later they move aside on the straight. You lose barely a few tenths.',
+              why: 'Blue flags tell a car being lapped to let the faster car past. Ignoring them earns a penalty, so they will move over.' }) },
+          { label: 'Force your way past into a tight corner', apply: st => { pit(st, st.comp === 'H' ? 'H' : 'M', 23); st.pos = clampPos(st.pos + 2); st.gap = 2.0; return {
+              grade: 'bad', concept: 'Risk vs. reward',
+              what: 'They didn’t see you coming. You clip their rear wheel and break your front wing. An extra pit stop for a new nose drops you two places.',
+              why: 'The backmarker was always going to let you through. Taking a risk for a few tenths cost you seconds.' }; } },
+          { label: 'Complain to your engineer on the radio', apply: st => ({
+              grade: 'ok', concept: 'Race control decides',
+              what: 'Your engineer passes it on. You lose about a second behind them before they move over.',
+              why: 'Teams can report it, but it’s race control and the stewards who enforce blue flags.' }) },
+        ] },
+
+      { lap: 25, title: 'Safety car!',
+        sit: st => `A car has stopped on track. The safety car comes out and everyone slows down and bunches up behind it. Your ${TYRES[st.comp].name.toLowerCase()} tyres are ${age(st)} laps old and ${wear(st)}% worn.`,
+        choices: st => [
+          { label: 'Box for fresh soft tyres: a cheap stop', apply: st => { pit(st, 'S', 25); st.pos = clampPos(st.pos + 1); st.scFresh = true; st.gap = 0.6; return {
+              grade: 'good', concept: 'The safety car cheap stop',
+              what: 'Because everyone is driving slowly, your stop costs only about half the usual time. You drop one place, but you’ll restart on brand-new softs.',
+              why: 'A stop under the safety car is the cheapest you’ll ever get. Cars that stay out keep track position, but on old tyres.' }; } },
+          { label: 'Stay out for track position', apply: st => { st.scFresh = false; st.gap = 0.6; const w = wear(st); return {
+              grade: w >= 70 ? 'bad' : 'ok', concept: 'Track position vs. fresh tyres',
+              what: w >= 70 ? 'You keep your place, but your tyres are nearly finished, and the cars behind just fitted new ones.' : 'You keep your place in the queue behind the safety car.',
+              why: 'Staying out keeps your position, but at the restart you’ll be on older tyres than the cars that pitted.' }; } },
+          { label: 'Box for hard tyres', apply: st => { pit(st, 'H', 25); st.pos = clampPos(st.pos + 1); st.scFresh = false; st.gap = 0.6; return {
+              grade: 'ok', concept: 'Tyre warm-up',
+              what: 'A cheap stop, but hard tyres take a long time to warm up. With only a few laps left, you won’t get the best out of them.',
+              why: 'For a short sprint to the finish, the softest tyre is usually the best choice: it grips straight away.' }; } },
+        ] },
+
+      { lap: 27, title: 'Restart',
+        sit: st => st.pos === 1
+          ? 'The safety car pulls in at the end of this lap. You’re leading, so you decide when to accelerate.'
+          : `The safety car pulls in. You’re P${st.pos}, right behind ${ahead(st).toLowerCase()} as the field gets ready to race again.`,
+        choices: st => st.pos === 1 ? [
+          { label: 'Wait, then accelerate hard at a moment of your choosing', apply: st => {
+              if (!st.scFresh && wear(st) >= 70) { st.pos = clampPos(st.pos + 1); return {
+                grade: 'bad', concept: 'The tyre cliff',
+                what: 'You time the restart well, but your old tyres have nothing left. The car behind on fresh softs passes you within a lap.',
+                why: 'Once tyres pass their limit, lap times drop dramatically: teams call it the cliff.' }; }
+              return { grade: 'good', concept: 'The leader controls the restart',
+                what: 'You back the pack up and then go. The car behind is caught by surprise. You keep the lead.',
+                why: 'The leader sets the pace before the restart, so surprising the cars behind is part of the skill.' }; } },
+          { label: 'Brake suddenly to catch them out', apply: st => { st.penalty += 5; return {
+              grade: 'bad', concept: 'Restart rules',
+              what: 'The stewards don’t like it: erratic braking at a restart earns a 5-second penalty.',
+              why: 'Sudden, unpredictable braking can cause crashes, so it’s penalised.' }; } },
+        ] : [
+          { label: 'Pass them before the control line', apply: st => { st.penalty += 5; return {
+              grade: 'bad', concept: 'Restart rules',
+              what: 'You get past, but overtaking before the control line isn’t allowed at a safety car restart. 5-second penalty.',
+              why: 'Racing only resumes once the cars cross the control line.' }; } },
+          { label: 'Use Boost out of the last corner, then Overtake Mode', apply: st => {
+              const w = wear(st);
+              if (st.scFresh || w < 40) { st.pos = clampPos(st.pos - 1); st.gap = 1.2; return {
+                grade: 'good', concept: 'Restart: tyres + energy',
+                what: 'Your fresh tyres give you the better exit, Boost gets you alongside and Overtake Mode completes the move. Up a place!',
+                why: 'At a restart, grip and energy matter most. Fresher tyres and a well-timed boost are a winning combination.' }; }
+              if (w >= 70) { st.pos = clampPos(st.pos + 2); return {
+                grade: 'bad', concept: 'The tyre cliff',
+                what: 'Your worn tyres can’t put the power down. Two cars on fresh rubber pass you before the next corner.',
+                why: 'Once tyres pass their limit, lap times drop dramatically: teams call it the cliff.' }; }
+              return { grade: 'ok', concept: 'Restart: tyres + energy',
+                what: 'You get alongside, but your older tyres can’t hold the outside line. You stay where you are.',
+                why: 'Energy helps, but at a restart the car with fresher tyres usually wins the fight.' }; } },
+          { label: 'Sit tight and defend from the car behind', apply: st => {
+              if (!st.scFresh && wear(st) >= 70) { st.pos = clampPos(st.pos + 2); return {
+                grade: 'bad', concept: 'The tyre cliff',
+                what: 'You try to defend, but on worn-out tyres it’s hopeless. Two cars on fresh rubber sweep past.',
+                why: 'Once tyres pass their limit, lap times drop dramatically: teams call it the cliff.' }; }
+              return { grade: 'ok', concept: 'Defending',
+                what: 'You hold your position. Safe, but you didn’t attack.',
+                why: 'Sometimes keeping your place is the right call, especially with a penalty or old tyres to manage.' }; } },
+        ] },
+
+      { lap: 30, title: 'Last lap',
+        sit: st => 'Final lap! The car behind is 0.6 s back. Close enough to use Overtake Mode on the main straight.',
+        choices: st => [
+          { label: 'Cover the inside into the last braking zone', apply: st => ({
+              grade: 'good', concept: 'Defending',
+              what: 'One clean move to the inside, and they have nowhere to go. You hold on to the line.',
+              why: 'One defensive move, made before braking, is fair and usually enough.' }) },
+          { label: 'Move twice to block them on the straight', apply: st => { st.penalty += 5; return {
+              grade: 'bad', concept: 'The one-move rule',
+              what: 'You cross the line ahead, but the stewards add 5 seconds to your race time for moving more than once.',
+              why: 'Changing direction more than once to defend is not allowed.' }; } },
+          { label: 'Save your Boost for the final straight', apply: st => ({
+              grade: 'good', concept: 'Boost & energy management',
+              what: 'You deploy your stored energy on the run to the line. They can’t get close enough. You hold position.',
+              why: 'Saving energy for the moment that matters most is a key skill under the 2026 rules.' }) },
+        ] },
+    ];
+
+    // ---- UI ----
+    const $ = id => document.getElementById(id);
+    let step = 0, answered = false, current = [];
+
+    function hud(prev) {
+      $('h-pos').textContent = 'P' + s.pos;
+      $('h-pos').className = prev && s.pos < prev.pos ? 'up' : prev && s.pos > prev.pos ? 'down' : '';
+      $('h-gap-l').textContent = s.pos === 1 ? 'Gap behind' : 'Gap ahead';
+      $('h-gap').textContent = s.pos === 1 ? 'Leading' : s.gap.toFixed(1) + ' s';
+      const t = TYRES[s.comp], w = wear(s);
+      $('h-tyre').textContent = s.comp; $('h-tyre').style.setProperty('--t', t.col);
+      $('h-age').textContent = age(s) + (age(s) === 1 ? ' lap' : ' laps');
+      $('h-wear').textContent = w + '%';
+      $('h-wear-bar').style.width = w + '%';
+      $('h-wear-bar').style.background = w >= 70 ? '#ff3b52' : w >= 40 ? '#ffd21f' : '#3ddc84';
+      $('sc-lap').textContent = `Lap ${s.lap} of ${LAPS}`;
+      strip();
+    }
+
+    // top-down strip: you (red) and the car ahead (blue) or behind, spaced by the gap
+    function strip() {
+      const me = 360, px = 70;
+      let other = '';
+      if (s.pos === 1) other = car(me - 0.9 * px, '#4d8dff', 'P2');
+      else other = car(Math.min(570, me + s.gap * px), '#4d8dff', 'P' + (s.pos - 1));
+      $('sc-strip').innerHTML = `<rect x="0" y="20" width="600" height="28" rx="6" fill="#16161e"/>
+        <line x1="0" y1="34" x2="600" y2="34" stroke="#ffffff22" stroke-dasharray="14 12"/>
+        <rect x="0" y="16" width="600" height="4" fill="#e10a2a" opacity=".6"/><rect x="0" y="48" width="600" height="4" fill="#e10a2a" opacity=".6"/>
+        ${other}${car(me, '#e10a2a', 'YOU')}
+        <text x="596" y="12" text-anchor="end" fill="#9b9ba8" font-size="10">direction →</text>`;
+    }
+    function car(x, col, label) {
+      return `<g transform="translate(${x} 34)"><rect x="-16" y="-6" width="32" height="12" rx="4" fill="${col}"/><rect x="10" y="-9" width="6" height="18" rx="1" fill="#222"/><rect x="-16" y="-9" width="5" height="18" rx="1" fill="#222"/>
+        <text x="0" y="-12" text-anchor="middle" fill="#cfcfd6" font-size="10" font-weight="700">${label}</text></g>`;
+    }
+
+    function show() {
+      const m = MOMENTS[step];
+      s.lap = m.lap;
+      answered = false;
+      $('sc-title').textContent = m.title;
+      $('sc-sit').textContent = m.sit(s);
+      $('sc-step').textContent = `Decision ${step + 1} of ${MOMENTS.length}`;
+      current = m.choices(s);
+      $('sc-choices').innerHTML = current.map((c, i) => `<button data-i="${i}"><kbd>${i + 1}</kbd><span>${c.label}</span></button>`).join('');
+      $('sc-choices').querySelectorAll('button').forEach(b => b.onclick = () => choose(+b.dataset.i));
+      $('sc-result').classList.remove('on');
+      hud();
+    }
+
+    function choose(i) {
+      if (answered || !current[i]) return;
+      answered = true;
+      const prev = { pos: s.pos };
+      const r = current[i].apply(s);
+      s.notes.push(r.concept); s.grades.push(r.grade);
+      $('sc-choices').querySelectorAll('button').forEach((b, k) => { b.disabled = true; b.classList.toggle('picked', k === i); });
+      const g = GRADES[r.grade];
+      $('sc-result').style.setProperty('--g', g.col);
+      $('r-grade').textContent = g.label;
+      $('r-what').textContent = r.what;
+      $('r-why').textContent = r.why;
+      $('r-concept').textContent = r.concept;
+      $('r-next').textContent = step === MOMENTS.length - 1 ? 'See the result ▸' : 'Next ▸';
+      $('sc-result').classList.add('on');
+      hud(prev);
+      $('r-next').focus({ preventScroll: true });
+      $('sc-result').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    function next() {
+      if (!answered) return;
+      if (step < MOMENTS.length - 1) { step++; show(); }
+      else finish();
+    }
+
+    function finish() {
+      // penalties: each 5 s penalty costs one place in this close finish
+      const before = s.pos;
+      s.pos = clampPos(s.pos + Math.round(s.penalty / 5));
+      $('f-pos').textContent = 'P' + s.pos;
+      const good = s.grades.filter(g => g === 'good').length;
+      $('f-verdict').textContent = (s.penalty ? `Your ${s.penalty} s of penalties dropped you from P${before} to P${s.pos}. ` : '')
+        + (s.pos === 1 ? 'Victory! Your engineer is screaming on the radio.' : s.pos <= 3 ? 'A podium finish. Champagne time.' : s.pos <= 10 ? 'Points on the board. Solid work.' : 'A tough day. Every great driver has them.')
+        + ` You made ${good} great call${good === 1 ? '' : 's'} out of ${s.grades.length}.`;
+      const seen = new Set();
+      $('f-notes').innerHTML = s.notes.map((n, i) => ({ n, g: s.grades[i] })).filter(x => !seen.has(x.n) && seen.add(x.n))
+        .map(x => `<li><b>${x.n}</b>${x.g === 'bad' ? ' · learned the hard way' : ''}</li>`).join('');
+      $('final').hidden = false;
+      $('arena').classList.add('idle');
+    }
+
+    function start() {
+      s = fresh(); step = 0;
+      $('intro').hidden = true; $('final').hidden = true;
+      $('arena').classList.remove('idle');
+      show();
+    }
+
+    $('start').onclick = start;
+    $('again').onclick = start;
+    $('r-next').onclick = next;
+    addEventListener('keydown', e => {
+      if (!$('intro').hidden || !$('final').hidden) return;
+      if (/^[1-4]$/.test(e.key)) { choose(+e.key - 1); e.preventDefault(); }
+      else if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && answered) { next(); e.preventDefault(); }
+    });
+
+    // initial HUD behind the intro overlay
+    s = fresh(); hud();
+
+    // exposed for automated testing only
+    window.__scenario = { MOMENTS, fresh, wear, finishPos: st => clampPos(st.pos + Math.round(st.penalty / 5)) };
+  })();
+  </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Overtaking | F1 Start Here</title>
+  <title>Overtaking &amp; Racing Lines | F1 Start Here</title>
   <meta name="description" content="A beginner's guide to Formula 1: slipstreams, dirty air, overtaking aids and the rules of wheel-to-wheel racing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +40,55 @@
 
   <section class="slide">
     <div class="slide-inner">
+      <p class="kicker">The basics</p>
+      <h2>The racing <em>line</em></h2>
+      <div class="visual two-col">
+        <svg class="rl" viewBox="0 0 420 270" role="img" aria-label="A right-hand corner. The racing line starts on the outside, clips the apex on the inside, then runs back out wide on the exit.">
+          <path d="M120 270 L120 150 Q120 70 200 70 L420 70" fill="none" stroke="#24242e" stroke-width="92"/>
+          <path d="M74 270 L74 150 Q74 24 200 24 L420 24" fill="none" stroke="#e10a2a" stroke-width="5" stroke-dasharray="12 12"/>
+          <path d="M166 270 L166 150 Q166 116 200 116 L420 116" fill="none" stroke="#eee" stroke-width="5" stroke-dasharray="12 12"/>
+          <path class="rl-line" d="M84 270 C84 200 104 140 168 122 C230 104 270 40 420 32" fill="none" stroke="var(--accent, #2fd27a)" stroke-width="5" stroke-linecap="round"/>
+          <g font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="15" text-anchor="middle">
+            <circle cx="86" cy="222" r="13" fill="#fff"/><text x="86" y="227" fill="#000">1</text>
+            <circle cx="168" cy="122" r="13" fill="#ffd21f"/><text x="168" y="127" fill="#000">2</text>
+            <circle cx="350" cy="36" r="13" fill="#fff"/><text x="350" y="41" fill="#000">3</text>
+          </g>
+          <text x="196" y="170" fill="#9b9ba8" font-size="13">inside of the corner</text>
+          <text x="24" y="14" fill="#9b9ba8" font-size="13">outside</text>
+        </svg>
+        <div>
+          <ol class="rl-steps"><li><b>1</b> Turn in from the <strong>outside</strong></li><li><b>2</b> Clip the <strong>apex</strong> on the inside</li><li><b>3</b> Run wide on the <strong>exit</strong></li></ol>
+          <p>The fastest way round a corner isn't the shortest. Using the whole width of the track makes the curve as gentle as possible, so the car carries more speed.</p>
+          <p>A good <strong>exit</strong> matters most before a long straight, because that speed carries all the way down it.</p>
+        </div>
+      </div>
+      <p class="note">That's why passing is hard: the car in front is on the fast line, and the car behind has to find another way.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="kicker">Where passes happen</p>
+      <h2>The braking <em>zone</em></h2>
+      <div class="visual"><svg class="bz" viewBox="0 0 560 150" role="img" aria-label="Two cars on a straight approaching a hairpin. The attacker on the inside brakes later, after the 50 metre board.">
+          <rect x="0" y="40" width="470" height="80" fill="#24242e"/>
+          <path d="M470 40 H505 A40 40 0 0 1 505 120 H470 Z" fill="#24242e"/><path d="M470 62 H505 A18 18 0 0 1 505 98 H470 Z" fill="#06060a"/>
+          <rect x="300" y="18" width="16" height="18" rx="2" fill="#eee"/><text x="302" y="31" font-size="9" font-weight="700">150</text>
+          <rect x="350" y="18" width="16" height="18" rx="2" fill="#eee"/><text x="352" y="31" font-size="9" font-weight="700">100</text>
+          <rect x="400" y="18" width="16" height="18" rx="2" fill="#eee"/><text x="404" y="31" font-size="9" font-weight="700">50</text>
+          <rect class="bz-zone" x="330" y="40" width="140" height="80" fill="#ff7a1a" opacity=".16"/>
+          <text x="334" y="135" fill="#ff9a4a" font-size="12" font-weight="700">BRAKING ZONE</text>
+          <g class="bz-a"><rect x="180" y="58" width="46" height="18" rx="6" fill="#3671c6"/><text x="190" y="71" fill="#fff" font-size="10" font-weight="700">AHEAD</text></g>
+          <g class="bz-b"><rect x="160" y="86" width="46" height="18" rx="6" fill="#e10a2a"/><text x="166" y="99" fill="#fff" font-size="10" font-weight="700">ATTACK</text></g>
+          <text x="10" y="30" fill="#9b9ba8" font-size="12">Long straight →</text>
+        </svg></div>
+      <p>Picture it: the car behind gets a run down the straight using the slipstream and Overtake Mode. At the end, both drivers brake from over 300 km/h. Boards beside the track count down the distance to the corner.</p>
+      <p>The attacker moves to the <strong>inside</strong> and brakes a few metres <strong>later</strong>. If it works, they're ahead at the apex. Brake too late and they lock up, run wide, and the place is lost again.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
       <p class="kicker">Straights</p>
       <h2>The <em>slipstream</em></h2>
       <div class="visual airflow">
@@ -61,13 +110,14 @@
   <section class="slide">
     <div class="slide-inner">
       <p class="kicker">2026 rules</p>
-      <h2>A little <em>help</em></h2>
-      <p>F1 adds tools to make overtaking possible. Under the 2026 rules:</p>
-      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-      <div class="card pop" style="--i:0"><h3>Moving wings</h3><p>On the long straights, every car flattens its wings to cut drag and go faster.</p></div>
-      <div class="card pop" style="--i:1"><h3>Overtake mode</h3><p>A driver who is close behind another car gets an extra boost of electric power to help attack.</p></div>
+      <h2>The 2026 <em>overtaking tools</em></h2>
+      <p>2026 brought a new set of tools. You'll hear these names on TV:</p>
+      <div class="visual grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card pop" style="--i:0"><h3>Straight Mode</h3><p><strong>Active aero:</strong> on the straights, every car's front and rear wings flatten to cut drag. In the corners they switch back to <strong>Corner Mode</strong> for grip.</p></div>
+      <div class="card pop" style="--i:1"><h3>Overtake Mode</h3><p>A driver running within about <strong>one second</strong> of the car ahead gets an extra helping of electrical energy to attack with.</p></div>
+      <div class="card pop" style="--i:2"><h3>Boost</h3><p>Drivers can also choose when to deploy their stored electrical energy, to attack or to defend. Spend it badly and you're a sitting duck later in the lap.</p></div>
       </div>
-      <p class="note">The old system, called DRS, opened only the rear wing of the chasing car. You'll still hear the name in older races and highlights.</p>
+      <p class="note">Until 2025, the main overtaking aid was <strong>DRS</strong>: a flap on the chasing car's rear wing that opened on certain straights. It no longer exists, but you'll still hear the name in older races and highlights.</p>
     </div>
   </section>
 
@@ -101,7 +151,7 @@
     <div class="slide-inner">
       <p class="kicker">The other way</p>
       <h2>Passing <em>in the pits</em></h2>
-      <p>Plenty of positions change without any wheel-to-wheel action at all. Stopping for fresh tyres at the right moment (the <strong>undercut</strong> or <strong>overcut</strong> from the tyres chapter) can jump a driver ahead of a car they could never pass on track.</p>
+      <p>Plenty of positions change without any wheel-to-wheel action at all. Stopping for fresh tyres at the right moment (the <strong>undercut</strong> or <strong>overcut</strong>, coming up in the Tyres &amp; pit stops chapter) can jump a driver ahead of a car they could never pass on track.</p>
     </div>
   </section>
 
